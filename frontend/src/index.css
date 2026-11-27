@@ -19,10 +19,21 @@
     font-size: 14px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    background:
-      radial-gradient(1100px 640px at 86% -8%, #dcecf2 0%, rgba(220, 236, 242, 0) 64%),
-      linear-gradient(180deg, var(--canvas-cool) 0%, var(--canvas) 48%, #F8FAFC 100%);
-    background-attachment: fixed;
+  }
+
+  /* The root background spans the whole document, so the wash stays continuous on long
+     pages. The previous fixed, viewport-sized gradient faded to near-white partway down
+     tall routes, which showed up as a horizontal seam. */
+  html {
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(1200px 560px at 82% -160px, rgba(196, 223, 233, 0.6) 0%, rgba(196, 223, 233, 0) 72%),
+      linear-gradient(180deg, var(--canvas-cool) 0px, var(--canvas) 720px);
+    background-repeat: no-repeat;
+  }
+
+  body {
+    background: transparent;
   }
 
   h1,

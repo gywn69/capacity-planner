@@ -64,6 +64,16 @@ interface FluidRow {
   yp: number | null;
 }
 
+const INTERVAL_PAGE_SIZE = 7;
+
+function shortLithologyLabel(lith: string | null, status: string, spanM: number): string {
+  if (status === 'overlap_conflict') return 'Conflict 1560–1660 m';
+  if (status === 'uncovered') return spanM >= 25 ? 'Uncovered' : '';
+  if (!lith || spanM < 45) return '';
+  const cleaned = lith.replace(/\s+/g, ' ').trim();
+  return cleaned.length > 26 ? `${cleaned.slice(0, 24)}…` : cleaned;
+}
+
 export const GeologyPage: React.FC = () => {
   const { draftParams, geologyContext, setGeologyContext, applyEstimatedRate } = useScenario();
   const [activeCase, setActiveCase] = useState<'F15' | 'F1C'>('F15');
@@ -77,6 +87,9 @@ export const GeologyPage: React.FC = () => {
 
   const [selectedSourceId, setSelectedSourceId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [intervalFilter, setIntervalFilter] = useState('');
+  const [intervalPage, setIntervalPage] = useState(1);
+  const [showAllIntervals, setShowAllIntervals] = useState(false);
 
   // Geometric rate calculator state (kept separate from scenario draft until explicit Apply)
   const [calcDiam, setCalcDiam] = useState<number>(draftParams?.diam ?? 12.25);
@@ -119,6 +132,24 @@ export const GeologyPage: React.FC = () => {
     () => intervals.filter((r) => r.case_id === activeCase),
     [intervals, activeCase]
   );
+
+  const filteredIntervals = useMemo(() => {
+    const q = intervalFilter.trim().toLowerCase();
+    if (!q) return caseIntervals;
+    return caseIntervals.filter(
+      (r) =>
+        r.source_id.toLowerCase().includes(q) ||
+        `r${r.report_index}:a${r.field_index}`.includes(q) ||
+        `${r.md_start}-${r.md_end}`.includes(q) ||
+        String(r.md_start).includes(q) ||
+        String(r.md_end).includes(q)
+    );
+  }, [caseIntervals, intervalFilter]);
+
+  const intervalTotalPages = Math.max(1, Math.ceil(filteredIntervals.length / INTERVAL_PAGE_SIZE));
+  const visibleIntervals = showAllIntervals
+    ? filteredIntervals
+    : filteredIntervals.slice((intervalPage - 1) * INTERVAL_PAGE_SIZE, intervalPage * INTERVAL_PAGE_SIZE);
 
   const caseTops = useMemo(
     () => formationTops.filter((r) => r.well === activeCase),
@@ -187,14 +218,16 @@ export const GeologyPage: React.FC = () => {
             s.source_id,
             s.lithology ?? 'Uncovered in DDR lithShowInfo',
             s.status,
+            shortLithologyLabel(s.lithology, s.status, s.md_end - s.md_start),
           ])
         : caseIntervals.map((r) => [
             r.md_start,
             r.md_end,
             1,
             r.source_id,
-            'Hordaland Group (Phase 2 marker correlation; not direct lithology)',
+            'Hordaland Group (Phase 2 marker correlation; direct lithology unrecorded)',
             'correlated',
+            '',
           ]);
 
     const makeDepthBlockSeries = (
@@ -202,8 +235,7 @@ export const GeologyPage: React.FC = () => {
       gridIdx: number,
       data: Array<Array<string | number>>,
       fillFn: (statusOrSelected: string | number) => string,
-      strokeFn: (statusOrSelected: string | number) => string,
-      decalFn?: (status: string) => unknown
+      strokeFn: (statusOrSelected: string | number) => string
     ) => ({
       name,
       type: 'custom',
@@ -235,7 +267,6 @@ export const GeologyPage: React.FC = () => {
             fill: fillFn(flagVal),
             stroke: strokeFn(flagVal),
             lineWidth: flagVal === 1 ? 2 : 1,
-            ...(decalFn ? { decal: decalFn(String(flagVal)) } : {}),
           },
         };
       },
@@ -258,8 +289,11 @@ export const GeologyPage: React.FC = () => {
         const mdStart = Number(api.value(0));
         const mdEnd = Number(api.value(1));
         const statusCode = Number(api.value(2));
+        const label = String(api.value(6) ?? '');
         const topLeft = api.coord([0, mdStart]);
         const bottomRight = api.coord([1, mdEnd]);
+        const width = Math.max(10, bottomRight[0] - topLeft[0]);
+        const height = Math.max(3, bottomRight[1] - topLeft[1]);
         const fill =
           statusCode === 2
             ? '#FCE8E8'
@@ -270,14 +304,10 @@ export const GeologyPage: React.FC = () => {
                 : '#EDF2F7';
         const stroke =
           statusCode === 2 ? CHART_COLORS.danger : statusCode === 0 ? CHART_COLORS.inkMuted : CHART_COLORS.physics;
-        return {
+
+        const rectNode = {
           type: 'rect',
-          shape: {
-            x: topLeft[0],
-            y: topLeft[1],
-            width: Math.max(10, bottomRight[0] - topLeft[0]),
-            height: Math.max(3, bottomRight[1] - topLeft[1]),
-          },
+          shape: { x: topLeft[0], y: topLeft[1], width, height },
           style: {
             fill,
             stroke,
@@ -305,28 +335,30 @@ export const GeologyPage: React.FC = () => {
                 : {}),
           },
         };
+
+        if (label && height >= 18) {
+          return {
+            type: 'group',
+            children: [
+              rectNode,
+              {
+                type: 'text',
+                style: {
+                  x: topLeft[0] + width / 2,
+                  y: topLeft[1] + height / 2,
+                  text: label,
+                  textAlign: 'center',
+                  textVerticalAlign: 'middle',
+                  fill: statusCode === 2 ? CHART_COLORS.danger : CHART_COLORS.ink,
+                  font: `${statusCode === 2 ? 600 : 500} 10px "IBM Plex Sans", sans-serif`,
+                },
+              },
+            ],
+          };
+        }
+        return rectNode;
       },
       data: lithBlocks,
-      markArea:
-        activeCase === 'F1C'
-          ? {
-              silent: true,
-              label: {
-                show: true,
-                position: 'inside',
-                color: CHART_COLORS.danger,
-                fontSize: 11,
-                fontWeight: 600,
-              },
-              itemStyle: { color: 'transparent' },
-              data: [
-                [
-                  { yAxis: 1560, name: 'Conflict\n1560-1660 m' },
-                  { yAxis: 1660 },
-                ],
-              ],
-            }
-          : undefined,
     };
 
     const yAxisShared = {
@@ -356,9 +388,9 @@ export const GeologyPage: React.FC = () => {
         },
       },
       grid: [
-        { left: 86, width: '25%', top: 36, bottom: 42 },
-        { left: '42%', width: '24%', top: 36, bottom: 42 },
-        { left: '72%', right: 20, top: 36, bottom: 42 },
+        { left: 86, width: '25%', top: 28, bottom: 42 },
+        { left: '42%', width: '24%', top: 28, bottom: 42 },
+        { left: '72%', right: 20, top: 28, bottom: 42 },
       ],
       xAxis: [
         { ...BASE_AXIS, gridIndex: 0, type: 'value', min: 0, max: 36, interval: 12, name: 'Interval ROP (m/h)', nameLocation: 'middle', nameGap: 26 },
@@ -372,7 +404,7 @@ export const GeologyPage: React.FC = () => {
           axisLabel: { show: false },
           axisTick: { show: false },
           splitLine: { show: false },
-          name: activeCase === 'F1C' ? 'Lithology & conflict' : 'Phase 2 correlation',
+          name: activeCase === 'F1C' ? 'Lithology & conflict' : 'Phase 2 correlation (no direct lith.)',
           nameLocation: 'middle',
           nameGap: 26,
         },
@@ -401,6 +433,14 @@ export const GeologyPage: React.FC = () => {
       ],
     };
   }, [caseIntervals, lithSegments, activeCase, selectedSourceId]);
+
+  const handleSelectInterval = (sid: string) => {
+    setSelectedSourceId(sid);
+    const idx = filteredIntervals.findIndex((r) => r.source_id === sid);
+    if (idx >= 0) {
+      setIntervalPage(Math.floor(idx / INTERVAL_PAGE_SIZE) + 1);
+    }
+  };
 
   const handleLoadIntervalToCalc = (row: DrillingIntervalRow) => {
     setSelectedSourceId(row.source_id);
@@ -454,10 +494,14 @@ export const GeologyPage: React.FC = () => {
   };
 
   const diamMismatch = Math.abs(calcDiam - caseSummary.diam) > 0.05;
+  const startRow = filteredIntervals.length === 0 ? 0 : showAllIntervals ? 1 : (intervalPage - 1) * INTERVAL_PAGE_SIZE + 1;
+  const endRow = showAllIntervals
+    ? filteredIntervals.length
+    : Math.min(filteredIntervals.length, intervalPage * INTERVAL_PAGE_SIZE);
 
   if (loading) {
     return (
-      <div className="space-y-5">
+      <div className="space-y-4">
         <RouteHeading title="Geology" subtitle="Historical drilling intervals and geometric cuttings rate" />
         <EmptyErrorState
           variant="loading"
@@ -470,7 +514,7 @@ export const GeologyPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="space-y-5">
+      <div className="space-y-4">
         <RouteHeading title="Geology" subtitle="Historical drilling intervals and geometric cuttings rate" />
         <EmptyErrorState variant="error" title="Failed to load geology datasets" description={error} />
       </div>
@@ -478,16 +522,16 @@ export const GeologyPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <RouteHeading
         title="Geology"
-        subtitle="Historical Volve well-log intervals (Measured Depth MD) and geometric rate calculator"
+        subtitle="Historical Volve well-log intervals (Measured Depth MD) and explicit geometric rate calculator"
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone="neutral" icon="info">
-              Historical record (does not auto-edit scenario)
+              Historical record (never auto-edits scenario)
             </StatusBadge>
-            <div role="group" aria-label="Select historical well case" className="inline-flex rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] p-0.5">
+            <div role="group" aria-label="Select historical well case" className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5">
               {(['F15', 'F1C'] as const).map((well) => (
                 <button
                   key={well}
@@ -496,8 +540,10 @@ export const GeologyPage: React.FC = () => {
                   onClick={() => {
                     setActiveCase(well);
                     setSelectedSourceId(null);
+                    setIntervalFilter('');
+                    setIntervalPage(1);
                   }}
-                  className={`min-h-[38px] rounded-[8px] px-4 py-1.5 text-sm font-semibold ${
+                  className={`min-h-[38px] rounded-[6px] px-4 py-1.5 text-sm font-semibold ${
                     activeCase === well
                       ? 'bg-[var(--brand)] text-white'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
@@ -515,17 +561,17 @@ export const GeologyPage: React.FC = () => {
       <section className="panel-surface grid grid-cols-2 gap-4 p-4 sm:grid-cols-4">
         <div>
           <p className="text-xs font-semibold text-[var(--ink-muted)]">Hole diameter ({activeCase})</p>
-          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--ink)]">{caseSummary.diam} in</p>
+          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">{caseSummary.diam} in</p>
         </div>
         <div>
           <p className="text-xs font-semibold text-[var(--ink-muted)]">Drilling intervals</p>
-          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--ink)]">
+          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
             {caseSummary.count} <span className="text-xs font-normal text-[var(--ink-muted)]">(27 total F15+F1C)</span>
           </p>
         </div>
         <div>
           <p className="text-xs font-semibold text-[var(--ink-muted)]">Nominal rock volume</p>
-          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--ink)]">
+          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
             {caseSummary.totalVol.toFixed(2)} m3{' '}
             <span className="text-xs font-normal text-[var(--ink-muted)]">
               ({allTotalNominalVol.toFixed(2)} m3 combined)
@@ -534,7 +580,7 @@ export const GeologyPage: React.FC = () => {
         </div>
         <div>
           <p className="text-xs font-semibold text-[var(--ink-muted)]">Measured depth span</p>
-          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--ink)]">
+          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
             {caseSummary.minMd} to {caseSummary.maxMd} m MD
           </p>
         </div>
@@ -543,7 +589,7 @@ export const GeologyPage: React.FC = () => {
       {activeCase === 'F1C' && (
         <div
           role="note"
-          className="rounded-[var(--radius-control)] border border-[#E7B6BC] bg-[var(--danger-soft)] px-4 py-3 text-xs text-[var(--danger)]"
+          className="rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-2.5 text-xs text-[var(--danger)]"
         >
           <strong>F1C lithology conflict &amp; uncovered interval:</strong> Reports 8 and 10 overlap at{' '}
           <strong>1560 to 1660 m MD</strong> (<em>Claystone with thin limestone stringers</em> vs{' '}
@@ -552,18 +598,23 @@ export const GeologyPage: React.FC = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="min-w-0 space-y-6 xl:col-span-8">
+      {/* Upper 8/4 split: Well log chart + Geometric rate calculator */}
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
+        <div className="min-w-0 xl:col-span-8">
           <ChartFrame
             title={`${activeCase === 'F15' ? '15/9-F-15' : '15/9-F-1 C'} Well-log tracks (Measured Depth MD)`}
-            caption="Downward Measured Depth (m MD, not TVD). Click any ROP or nominal rock interval block to select its source row below."
+            caption={
+              activeCase === 'F15'
+                ? 'Downward Measured Depth (m MD, not TVD). F15 shows Phase 2 formation marker correlation only (direct lithology is not recorded). Click any interval block to highlight below.'
+                : 'Downward Measured Depth (m MD, not TVD). Reported F1C lithologies are labelled directly where segment thickness allows. Click any interval block to highlight below.'
+            }
             sourceFootnote="Sources: evidence/phase3/drilling_intervals.csv, lithology_segments.csv, formation_tops.csv. Nominal hole volume uses cylinder geometry without washout/bulk adjustments."
             option={wellLogOption}
-            height={440}
+            height={430}
             onChartClick={(raw) => {
               const p = raw as { data?: Array<string | number> };
               const sid = p?.data?.[3];
-              if (typeof sid === 'string') setSelectedSourceId(sid);
+              if (typeof sid === 'string') handleSelectInterval(sid);
             }}
             legendContent={
               <>
@@ -575,17 +626,22 @@ export const GeologyPage: React.FC = () => {
                   <span className="inline-block h-3 w-4 border border-[var(--hybrid)] bg-[rgba(148,96,11,0.22)]" aria-hidden="true" />
                   Nominal rock per interval (m3)
                 </span>
-                {activeCase === 'F1C' && (
+                {activeCase === 'F1C' ? (
                   <>
                     <span className="inline-flex items-center gap-2 text-xs text-[var(--danger)]">
                       <span className="inline-block h-3 w-4 border border-[var(--danger)] bg-[#FCE8E8]" aria-hidden="true" />
-                      Overlap conflict (1560-1660 m)
+                      Overlap conflict (1560–1660 m)
                     </span>
                     <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)]">
                       <span className="inline-block h-3 w-4 border border-[var(--ink-muted)] bg-[#E2E8F0]" aria-hidden="true" />
-                      Uncovered (1364-1380 m)
+                      Uncovered (1364–1380 m)
                     </span>
                   </>
+                ) : (
+                  <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-secondary)]">
+                    <span className="inline-block h-3 w-4 border border-[var(--physics)] bg-[#EDF2F7]" aria-hidden="true" />
+                    Phase 2 correlation only (no direct lithology)
+                  </span>
                 )}
               </>
             }
@@ -614,102 +670,10 @@ export const GeologyPage: React.FC = () => {
               </table>
             }
           />
-
-          {/* Drilling Intervals Table */}
-          <section className="panel-surface p-5">
-            <h2 className="text-lg font-semibold text-[var(--ink)]">
-              Historical drilling intervals ({activeCase})
-            </h2>
-            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Click &quot;Load to calc&quot; to transfer an interval&apos;s diameter and interval ROP into the calculator. Scenario rate updates only on explicit Apply.
-            </p>
-            <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
-              <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-                <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
-                  <tr>
-                    <th className="px-3 py-2.5 font-semibold">Locator</th>
-                    <th className="px-3 py-2.5 font-semibold">MD (m)</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Progress (m)</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Interval ROP</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Operator ROP</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Nominal (m3)</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {caseIntervals.map((row) => {
-                    const isSelected = selectedSourceId === row.source_id;
-                    const opRop =
-                      row.operator_rop_min !== null && row.operator_rop_max !== null
-                        ? `${row.operator_rop_min.toFixed(1)}–${row.operator_rop_max.toFixed(1)}`
-                        : 'Unknown';
-                    return (
-                      <tr
-                        key={row.source_id}
-                        onClick={() => setSelectedSourceId(row.source_id)}
-                        className={`border-t border-[var(--line)] cursor-pointer ${
-                          isSelected ? 'bg-[var(--brand-soft)]/50' : 'hover:bg-[var(--surface-subtle)]'
-                        }`}
-                      >
-                        <td className="px-3 py-2.5">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono-id font-medium text-[var(--ink)]">
-                              R{row.report_index}:A{row.field_index}
-                            </span>
-                            <button
-                              type="button"
-                              aria-label={`Copy full source ID ${row.source_id}`}
-                              title={row.source_id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                void copyLocator(row.source_id);
-                              }}
-                              className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
-                            >
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
-                            {copiedId === row.source_id && (
-                              <span className="text-[11px] font-semibold text-[var(--brand)]">Copied</span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="tabular-nums px-3 py-2.5">
-                          {row.md_start}–{row.md_end} m
-                        </td>
-                        <td className="tabular-nums px-3 py-2.5 text-right">{row.progress_m} m</td>
-                        <td className="tabular-nums px-3 py-2.5 text-right font-semibold">
-                          {row.interval_rop_m_h.toFixed(2)} m/h
-                        </td>
-                        <td className="tabular-nums px-3 py-2.5 text-right text-[var(--ink-secondary)]">
-                          {opRop}
-                        </td>
-                        <td className="tabular-nums px-3 py-2.5 text-right font-semibold">
-                          {row.nominal_m3.toFixed(2)} m3
-                        </td>
-                        <td className="px-3 py-2.5 text-right">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleLoadIntervalToCalc(row);
-                            }}
-                            className="min-h-[34px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
-                          >
-                            Load to calc
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
         </div>
 
-        {/* Right rail: Geometric Rate Calculator & Mud / Formation references */}
-        <aside className="space-y-5 xl:col-span-4">
-          <section className="panel-surface p-5 space-y-4">
+        <aside className="space-y-4 xl:col-span-4">
+          <section className="panel-surface space-y-3.5 p-4 sm:p-5">
             <div className="flex items-start justify-between gap-2 border-b border-[var(--line)] pb-3">
               <div>
                 <h2 className="text-base font-semibold text-[var(--ink)]">Geometric rate calculator</h2>
@@ -720,25 +684,34 @@ export const GeologyPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetCalcToScenario}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)]"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Defaults</span>
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge tone={geologyContext.source === 'historical_interval' ? 'brand' : 'neutral'}>
-                {geologyContext.source === 'historical_interval'
-                  ? `Loaded historical interval (${geologyContext.caseId} ${geologyContext.depthSpanLabel})`
-                  : 'Scenario defaults'}
-              </StatusBadge>
+            {/* Compact provenance strip */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2 text-xs">
+              <span className="font-medium text-[var(--ink-secondary)]">
+                Input source:{' '}
+                <strong className="text-[var(--ink)]">
+                  {geologyContext.source === 'historical_interval'
+                    ? `Loaded historical interval (${geologyContext.caseId} ${geologyContext.depthSpanLabel})`
+                    : 'Scenario defaults'}
+                </strong>
+              </span>
+              {geologyContext.intervalSourceId && (
+                <span className="font-mono-id text-[11px] text-[var(--ink-muted)]">
+                  {geologyContext.intervalSourceId}
+                </span>
+              )}
             </div>
 
             {diamMismatch && (
               <div
                 role="note"
-                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[#E9C98E] bg-[var(--warning-soft)] p-3 text-xs text-[var(--warning)]"
+                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] p-3 text-xs text-[var(--warning)]"
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -837,7 +810,7 @@ export const GeologyPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="subtle-surface space-y-2 p-3.5 text-xs">
+            <div className="subtle-surface space-y-2 p-3 text-xs">
               <div className="flex items-baseline justify-between">
                 <span className="text-[var(--ink-secondary)]">Nominal rock rate (cylinder):</span>
                 <span className="tabular-nums font-semibold text-[var(--ink)]">
@@ -864,7 +837,7 @@ export const GeologyPage: React.FC = () => {
             {applyFeedback && (
               <div
                 role="status"
-                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[#B4DEC6] bg-[var(--success-soft)] p-3 text-xs text-[var(--success)]"
+                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--success-line)] bg-[var(--success-soft)] p-3 text-xs text-[var(--success)]"
               >
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{applyFeedback}</span>
@@ -901,6 +874,151 @@ export const GeologyPage: React.FC = () => {
           </Disclosure>
         </aside>
       </div>
+
+      {/* Full-width Drilling Intervals Table directly below upper 8/4 grid */}
+      <section className="panel-surface p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+              Historical drilling intervals ({activeCase}: {caseIntervals.length} rows · 27 total across F15 &amp; F1C)
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+              Click &quot;Load to calc&quot; to transfer an interval&apos;s diameter and interval ROP into the calculator. Scenario rate updates only on explicit Apply.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <label htmlFor="geo-interval-filter" className="sr-only">
+              Filter by locator or MD
+            </label>
+            <input
+              id="geo-interval-filter"
+              type="search"
+              value={intervalFilter}
+              onChange={(e) => {
+                setIntervalFilter(e.target.value);
+                setIntervalPage(1);
+              }}
+              placeholder="Filter MD or locator…"
+              className="min-h-[38px] w-44 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)]"
+            />
+            <button
+              type="button"
+              onClick={() => setShowAllIntervals((v) => !v)}
+              className="min-h-[38px] rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+            >
+              {showAllIntervals ? 'Paginate (7/page)' : `Show all (${filteredIntervals.length})`}
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
+          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+            <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+              <tr>
+                <th className="px-3 py-2.5 font-semibold">Locator</th>
+                <th className="px-3 py-2.5 font-semibold">MD (m)</th>
+                <th className="px-3 py-2.5 text-right font-semibold">Progress (m)</th>
+                <th className="px-3 py-2.5 text-right font-semibold">Interval ROP</th>
+                <th className="px-3 py-2.5 text-right font-semibold">Operator ROP</th>
+                <th className="px-3 py-2.5 text-right font-semibold">Nominal (m3)</th>
+                <th className="px-3 py-2.5 text-right font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleIntervals.map((row) => {
+                const isSelected = selectedSourceId === row.source_id;
+                const opRop =
+                  row.operator_rop_min !== null && row.operator_rop_max !== null
+                    ? `${row.operator_rop_min.toFixed(1)}–${row.operator_rop_max.toFixed(1)}`
+                    : 'Unknown';
+                return (
+                  <tr
+                    key={row.source_id}
+                    onClick={() => setSelectedSourceId(row.source_id)}
+                    className={`border-t border-[var(--line)] cursor-pointer ${
+                      isSelected ? 'bg-[var(--brand-soft)]/50' : 'hover:bg-[var(--surface-subtle)]'
+                    }`}
+                  >
+                    <td className="px-3 py-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono-id font-medium text-[var(--ink)]">
+                          R{row.report_index}:A{row.field_index}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Copy full source ID ${row.source_id}`}
+                          title={row.source_id}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void copyLocator(row.source_id);
+                          }}
+                          className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+                        >
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        {copiedId === row.source_id && (
+                          <span className="text-[11px] font-semibold text-[var(--brand)]">Copied</span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="tabular-nums px-3 py-2">
+                      {row.md_start}–{row.md_end} m
+                    </td>
+                    <td className="tabular-nums px-3 py-2 text-right">{row.progress_m} m</td>
+                    <td className="tabular-nums px-3 py-2 text-right font-semibold">
+                      {row.interval_rop_m_h.toFixed(2)} m/h
+                    </td>
+                    <td className="tabular-nums px-3 py-2 text-right text-[var(--ink-secondary)]">
+                      {opRop}
+                    </td>
+                    <td className="tabular-nums px-3 py-2 text-right font-semibold">
+                      {row.nominal_m3.toFixed(2)} m3
+                    </td>
+                    <td className="px-3 py-2 text-right">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleLoadIntervalToCalc(row);
+                        }}
+                        className="min-h-[34px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
+                      >
+                        Load to calc
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {!showAllIntervals && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
+            <span className="tabular-nums">
+              Showing {startRow}–{endRow} of {filteredIntervals.length} ({activeCase} intervals)
+            </span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={intervalPage <= 1}
+                onClick={() => setIntervalPage((p) => Math.max(1, p - 1))}
+                className="min-h-[36px] rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 font-semibold disabled:opacity-45"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                disabled={intervalPage >= intervalTotalPages}
+                onClick={() => setIntervalPage((p) => Math.min(intervalTotalPages, p + 1))}
+                className="min-h-[36px] rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 font-semibold disabled:opacity-45"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 };

@@ -5,11 +5,11 @@ export type BadgeTone = 'neutral' | 'brand' | 'warning' | 'danger' | 'success' |
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral: 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] border-[var(--line)]',
-  brand: 'bg-[var(--brand-soft)] text-[var(--brand)] border-[#B7DDE3]',
-  warning: 'bg-[var(--warning-soft)] text-[var(--warning)] border-[#E9C98E]',
-  danger: 'bg-[var(--danger-soft)] text-[var(--danger)] border-[#E7B6BC]',
-  success: 'bg-[var(--success-soft)] text-[var(--success)] border-[#B4DEC6]',
-  ml: 'bg-[#EFEAF8] text-[var(--pure-ml)] border-[#D1C4EE]',
+  brand: 'bg-[var(--brand-soft)] text-[var(--brand)] border-[var(--brand-line)]',
+  warning: 'bg-[var(--warning-soft)] text-[var(--warning)] border-[var(--warning-line)]',
+  danger: 'bg-[var(--danger-soft)] text-[var(--danger)] border-[var(--danger-line)]',
+  success: 'bg-[var(--success-soft)] text-[var(--success)] border-[var(--success-line)]',
+  ml: 'bg-[var(--pure-ml-soft)] text-[var(--pure-ml)] border-[var(--pure-ml-line)]',
 };
 
 interface StatusBadgeProps {

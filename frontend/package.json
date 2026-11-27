@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
+    "test": "node --test tests/format.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

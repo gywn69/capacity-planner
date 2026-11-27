@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useScenario } from '../../context/ScenarioContext';
-import { formatUtcTimestamp } from '../../lib/format';
+import { formatUtcTime, formatUtcTimestamp } from '../../lib/format';
 import { StatusBadge } from '../ui/StatusBadge';
 
 interface NavGroup {
@@ -187,7 +187,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
         {/* Top frosted utility ContextBar */}
         <header className="glass-surface sticky top-0 z-30 border-b">
-          <div className="mx-auto flex min-h-[64px] max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
+          <div className="mx-auto flex min-h-[56px] max-w-[1600px] flex-wrap items-center justify-between gap-2.5 px-4 py-1.5 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               {/* Mobile/tablet drawer trigger (<1024px) */}
               <Dialog.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -254,19 +254,23 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   {activePreset.label}
                 </span>
               )}
-              <span className="hidden text-xs text-[var(--ink-muted)] xl:inline tabular-nums">
-                Last run: {formatUtcTimestamp(lastRun?.evaluated_at_utc)}
-                {isStale ? ' (Stale)' : ''}
+              <span
+                title={`Last evaluated: ${formatUtcTimestamp(lastRun?.evaluated_at_utc)}${isStale ? ' (Stale)' : ''}`}
+                aria-label={`Last evaluated ${formatUtcTimestamp(lastRun?.evaluated_at_utc)}${isStale ? ', stale' : ''}`}
+                className="hidden text-xs text-[var(--ink-muted)] xl:inline tabular-nums"
+              >
+                Run {formatUtcTime(lastRun?.evaluated_at_utc)}
+                {isStale ? ' · Stale' : ''}
               </span>
             </div>
           </div>
         </header>
 
-        <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-6 px-4 py-5 sm:px-6 lg:px-7 xl:px-8">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-5 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-7 xl:px-8">
           {/* Compact rail (1024px - 1279px) */}
           <aside
             aria-label="Primary compact navigation"
-            className="glass-surface hidden w-[68px] shrink-0 flex-col rounded-[var(--radius-panel)] border p-2 lg:flex xl:hidden sticky top-[84px] self-start max-h-[calc(100vh-104px)] overflow-y-auto"
+            className="glass-surface hidden w-[64px] shrink-0 flex-col rounded-[var(--radius-panel)] border p-2 lg:flex xl:hidden sticky top-[72px] self-start max-h-[calc(100vh-88px)] overflow-y-auto"
           >
             {renderNavLinks(true)}
           </aside>
@@ -274,7 +278,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           {/* Full left rail (>=1280px) */}
           <aside
             aria-label="Primary navigation"
-            className="glass-surface hidden w-[228px] shrink-0 flex-col rounded-[var(--radius-panel)] border p-3.5 xl:flex sticky top-[84px] self-start max-h-[calc(100vh-104px)] overflow-y-auto"
+            className="glass-surface hidden w-[212px] shrink-0 flex-col rounded-[var(--radius-panel)] border p-3 xl:flex sticky top-[72px] self-start max-h-[calc(100vh-88px)] overflow-y-auto"
           >
             {renderNavLinks(false)}
             {engineDetailsBlock}

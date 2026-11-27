@@ -17,8 +17,10 @@ import {
   formatHorizonHours,
   formatSignedDelta,
   formatUtcTimestamp,
+  OPTION_DESCRIPTIONS,
   OPTION_LABELS,
   OPTION_SHORT_LABELS,
+  optionDelta,
 } from '../lib/format';
 import type { HsseStatus, OptionId } from '../types/api';
 import { ChartFrame } from '../components/ui/ChartFrame';
@@ -47,6 +49,8 @@ export const DecisionsPage: React.FC = () => {
   } = useScenario();
 
   const [expandedOpt, setExpandedOpt] = useState<Record<string, boolean>>({});
+  const [expandedHsse, setExpandedHsse] = useState<Record<string, boolean>>({});
+  const [chartView, setChartView] = useState<'pareto' | 'delta'>('pareto');
   const [exportConfirmation, setExportConfirmation] = useState<string | null>(null);
 
   const result = lastRun?.result ?? null;
@@ -60,8 +64,9 @@ export const DecisionsPage: React.FC = () => {
 
     return ordered.map((opt) => {
       const isBaseline = opt.option === 'baseline';
-      const deltaCost = isBaseline ? 0 : opt.physics_cost_proxy_million - baseline.physics_cost_proxy_million;
-      const deltaCo2 = isBaseline ? 0 : opt.physics_co2_proxy_kg - baseline.physics_co2_proxy_kg;
+      const deltaCost = optionDelta(opt.physics_cost_proxy_million, baseline.physics_cost_proxy_million, isBaseline);
+      const deltaCo2 = optionDelta(opt.physics_co2_proxy_kg, baseline.physics_co2_proxy_kg, isBaseline);
+      const deltaBlockedH = optionDelta(opt.physics_blocked_h, baseline.physics_blocked_h, isBaseline);
       // Strict Pareto check: equal vectors do NOT strictly dominate
       const dominated = ordered.some(
         (other) =>
@@ -75,6 +80,7 @@ export const DecisionsPage: React.FC = () => {
         ...opt,
         deltaCost,
         deltaCo2,
+        deltaBlockedH,
         paretoNonDominated: !dominated,
       };
     });
@@ -99,12 +105,15 @@ export const DecisionsPage: React.FC = () => {
     });
     const base = computed.find((r) => r.option === 'baseline') ?? computed[0];
     const minCost = Math.min(...computed.map((r) => r.costMillion));
-    return computed.map((r) => ({
-      ...r,
-      deltaCost: r.option === 'baseline' ? 0 : r.costMillion - base.costMillion,
-      deltaCo2: r.option === 'baseline' ? 0 : r.co2Kg - base.co2Kg,
-      isLowestCost: Math.abs(r.costMillion - minCost) < 1e-9,
-    }));
+    return computed.map((r) => {
+      const isBase = r.option === 'baseline';
+      return {
+        ...r,
+        deltaCost: optionDelta(r.costMillion, base.costMillion, isBase),
+        deltaCo2: optionDelta(r.co2Kg, base.co2Kg, isBase),
+        isLowestCost: Math.abs(r.costMillion - minCost) < 1e-9,
+      };
+    });
   }, [result, sensitivity]);
 
   const paretoOption = useMemo<echarts.EChartsCoreOption>(() => {
@@ -118,14 +127,9 @@ export const DecisionsPage: React.FC = () => {
       isGuarded: r.option === result?.guarded_sandbox_option,
     }));
 
-    const frontier = [...points]
-      .filter((p) => p.paretoNonDominated)
-      .sort((a, b) => a.value[0] - b.value[0])
-      .map((p) => p.value);
-
     return {
       textStyle: BASE_TEXT_STYLE,
-      grid: { left: 72, right: 32, top: 34, bottom: 48 },
+      grid: { left: 76, right: 32, top: 28, bottom: 48 },
       tooltip: {
         ...BASE_TOOLTIP,
         trigger: 'item',
@@ -141,7 +145,7 @@ export const DecisionsPage: React.FC = () => {
         }) => {
           const d = raw.data;
           if (!d) return '';
-          return `<strong>${OPTION_LABELS[d.option]}</strong>${d.isGuarded ? ' (Guarded pick)' : ''}<br/>Proxy Cost: <b>${d.value[0].toFixed(2)} M IDR</b> (Delta ${formatSignedDelta(d.deltaCost, 2, 'M IDR')})<br/>Proxy CO2: <b>${d.value[1].toFixed(1)} kg</b> (Delta ${formatSignedDelta(d.deltaCo2, 1, 'kg')})<br/>Pareto non-dominated: ${d.paretoNonDominated ? 'Yes' : 'No'}<br/><span style="color:#A12A35">Actual status: HOLD</span>`;
+          return `<strong>${OPTION_LABELS[d.option]}</strong>${d.isGuarded ? ' (Guarded pick)' : ''}<br/>Proxy Cost: <b>${d.value[0].toFixed(2)} M IDR</b> (Delta ${formatSignedDelta(d.deltaCost, 2, 'M IDR')})<br/>Proxy CO2e: <b>${d.value[1].toFixed(1)} kg</b> (Delta ${formatSignedDelta(d.deltaCo2, 1, 'kg')})<br/>Pareto non-dominated: ${d.paretoNonDominated ? 'Yes' : 'No'}<br/><span style="color:#A12A35">Actual status: HOLD</span>`;
         },
       },
       xAxis: {
@@ -156,26 +160,16 @@ export const DecisionsPage: React.FC = () => {
         ...BASE_AXIS,
         type: 'value',
         scale: true,
-        name: 'Proxy CO2 (kg · zoomed)',
+        name: 'Proxy CO2e (kg · zoomed)',
         nameLocation: 'middle',
-        nameGap: 52,
+        nameGap: 56,
       },
       series: [
-        ...(frontier.length > 1
-          ? [
-              {
-                name: 'Pareto frontier',
-                type: 'line',
-                lineStyle: { color: CHART_COLORS.brand, type: 'dashed', width: 1.5 },
-                symbol: 'none',
-                silent: true,
-                data: frontier,
-              },
-            ]
-          : []),
         {
-          name: 'Options',
+          name: 'Discrete options',
           type: 'scatter',
+          symbol: (_val: unknown, params: { data?: { paretoNonDominated?: boolean } }) =>
+            params?.data?.paretoNonDominated ? 'circle' : 'diamond',
           symbolSize: (_val: unknown, params: { data?: { isGuarded?: boolean } }) =>
             params?.data?.isGuarded ? 16 : 12,
           label: {
@@ -205,6 +199,110 @@ export const DecisionsPage: React.FC = () => {
     };
   }, [frozenRows, result]);
 
+  const signedDeltaOption = useMemo<echarts.EChartsCoreOption>(() => {
+    if (frozenRows.length === 0) return {};
+    const ordered = [...frozenRows].reverse();
+    const labels = ordered.map((r) => OPTION_SHORT_LABELS[r.option]);
+
+    return {
+      textStyle: BASE_TEXT_STYLE,
+      tooltip: {
+        ...BASE_TOOLTIP,
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (items: Array<{ axisValue?: string; seriesName?: string; value?: number }>) => {
+          const title = items[0]?.axisValue ?? '';
+          const lines = items.map((it) => {
+            const val = Number(it.value ?? 0);
+            const isCost = it.seriesName?.includes('Cost');
+            return `${it.seriesName}: <b>${formatSignedDelta(val, isCost ? 2 : 1, isCost ? 'M IDR' : 'kg')}</b>`;
+          });
+          return `<strong>${title}</strong><br/>${lines.join('<br/>')}<br/><span style="color:#52677B">Delta = option minus Baseline schedule</span>`;
+        },
+      },
+      grid: [
+        { left: 108, right: '54%', top: 24, bottom: 42 },
+        { left: '54%', right: 28, top: 24, bottom: 42 },
+      ],
+      xAxis: [
+        {
+          ...BASE_AXIS,
+          gridIndex: 0,
+          type: 'value',
+          name: 'Delta Proxy Cost (M IDR)',
+          nameLocation: 'middle',
+          nameGap: 26,
+        },
+        {
+          ...BASE_AXIS,
+          gridIndex: 1,
+          type: 'value',
+          name: 'Delta Proxy CO2e (kg)',
+          nameLocation: 'middle',
+          nameGap: 26,
+        },
+      ],
+      yAxis: [
+        {
+          ...BASE_AXIS,
+          gridIndex: 0,
+          type: 'category',
+          data: labels,
+          splitLine: { show: false },
+          axisLabel: { color: CHART_COLORS.ink, fontWeight: 600, fontSize: 12 },
+        },
+        {
+          ...BASE_AXIS,
+          gridIndex: 1,
+          type: 'category',
+          data: labels,
+          splitLine: { show: false },
+          axisLabel: { show: false },
+        },
+      ],
+      series: [
+        {
+          name: 'Delta Cost (M IDR)',
+          type: 'bar',
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+          barWidth: 16,
+          data: ordered.map((r) => ({
+            value: Number(r.deltaCost.toFixed(4)),
+            itemStyle: {
+              color: r.deltaCost < -1e-6 ? CHART_COLORS.success : r.deltaCost > 1e-6 ? CHART_COLORS.danger : CHART_COLORS.inkMuted,
+              borderRadius: 4,
+            },
+          })),
+          markLine: {
+            symbol: ['none', 'none'],
+            silent: true,
+            data: [{ xAxis: 0, lineStyle: { color: CHART_COLORS.ink, width: 1.5 } }],
+          },
+        },
+        {
+          name: 'Delta CO2e (kg)',
+          type: 'bar',
+          xAxisIndex: 1,
+          yAxisIndex: 1,
+          barWidth: 16,
+          data: ordered.map((r) => ({
+            value: Number(r.deltaCo2.toFixed(3)),
+            itemStyle: {
+              color: r.deltaCo2 < -1e-6 ? CHART_COLORS.success : r.deltaCo2 > 1e-6 ? CHART_COLORS.danger : CHART_COLORS.inkMuted,
+              borderRadius: 4,
+            },
+          })),
+          markLine: {
+            symbol: ['none', 'none'],
+            silent: true,
+            data: [{ xAxis: 0, lineStyle: { color: CHART_COLORS.ink, width: 1.5 } }],
+          },
+        },
+      ],
+    };
+  }, [frozenRows]);
+
   const hsseCounts = useMemo(() => {
     const fulfilled = hsseChecklist.filter((c) => c.status === 'fulfilled').length;
     const notFulfilled = hsseChecklist.filter((c) => c.status === 'not_fulfilled').length;
@@ -229,7 +327,7 @@ export const DecisionsPage: React.FC = () => {
 
   if (isBooting && !lastRun) {
     return (
-      <div className="space-y-5">
+      <div className="space-y-4">
         <RouteHeading title="Decisions & HSSE" subtitle="Frozen four-option comparison, sensitivity, and HSSE hold" />
         <EmptyErrorState
           variant="loading"
@@ -242,7 +340,7 @@ export const DecisionsPage: React.FC = () => {
 
   if (bootError && !lastRun) {
     return (
-      <div className="space-y-5">
+      <div className="space-y-4">
         <RouteHeading title="Decisions & HSSE" subtitle="Frozen four-option comparison, sensitivity, and HSSE hold" />
         <EmptyErrorState variant="error" title="Backend unavailable" description={bootError} onRetry={retryBoot} />
       </div>
@@ -251,7 +349,7 @@ export const DecisionsPage: React.FC = () => {
 
   if (!result || !lastRun) {
     return (
-      <div className="space-y-5">
+      <div className="space-y-4">
         <RouteHeading title="Decisions & HSSE" subtitle="Frozen four-option comparison, sensitivity, and HSSE hold" />
         <EmptyErrorState
           variant="empty"
@@ -266,9 +364,10 @@ export const DecisionsPage: React.FC = () => {
   const hasDisagreement =
     result.conditional_cost_min.pure_ml !== result.conditional_cost_min.physics ||
     result.conditional_cost_min.hybrid !== result.conditional_cost_min.physics;
+  const isOod = result.outside_training_marginal_range.length > 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <RouteHeading
         title="Decisions & HSSE"
         subtitle="Frozen proxy option ranking, separate economic sensitivity, hypothetical HSSE checklist, and snapshot export"
@@ -277,7 +376,7 @@ export const DecisionsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleExport('json')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Export JSON</span>
@@ -285,7 +384,7 @@ export const DecisionsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleExport('csv')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Export CSV</span>
@@ -297,7 +396,7 @@ export const DecisionsPage: React.FC = () => {
       {exportConfirmation && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[#B4DEC6] bg-[var(--success-soft)] px-4 py-2.5 text-xs font-medium text-[var(--success)]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--success-line)] bg-[var(--success-soft)] px-4 py-2 text-xs font-medium text-[var(--success)]"
         >
           <span>{exportConfirmation}</span>
           <button
@@ -313,7 +412,7 @@ export const DecisionsPage: React.FC = () => {
       {isStale && (
         <div
           role="status"
-          className="rounded-[var(--radius-control)] border border-[#E9C98E] bg-[var(--warning-soft)] px-4 py-2.5 text-sm font-medium text-[var(--warning)]"
+          className="rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] px-4 py-2 text-sm font-medium text-[var(--warning)]"
         >
           Stale warning: draft parameters changed after {formatUtcTimestamp(lastRun.evaluated_at_utc)}. Exports will be labelled stale until you re-run on{' '}
           <Link to="/" className="font-semibold underline">
@@ -323,49 +422,76 @@ export const DecisionsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Top Guarded Decision Summary (Actual HOLD always visible above the fold) */}
-      <section className="panel-surface p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge tone="brand">
-                Guarded sandbox pick: {OPTION_LABELS[result.guarded_sandbox_option]}
-              </StatusBadge>
-              <StatusBadge tone="danger" icon="alert">
-                Actual decision: HOLD (Actual HSSE: unknown)
-              </StatusBadge>
-              {hasDisagreement && (
-                <StatusBadge tone="warning" icon="warning">
-                  Model disagreement (Pure ML: {OPTION_SHORT_LABELS[result.conditional_cost_min.pure_ml]})
-                </StatusBadge>
-              )}
-            </div>
-
-            <h2 className="mt-3 text-lg font-semibold text-[var(--ink)]">
-              {OPTION_LABELS[result.guarded_sandbox_option]} achieves lowest guarded proxy cost, while actual operation remains HOLD
+      {/* First Visual Read: Guarded Selection + 3 Result Metrics + Why Selected + Actual HOLD */}
+      <section aria-label="Guarded decision summary" className="panel-surface p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Guarded sandbox pick (no operational authority)</p>
+            <h2 className="mt-0.5 text-xl font-semibold text-[var(--ink)]">
+              {OPTION_LABELS[result.guarded_sandbox_option]}
             </h2>
-            {guardedRow && (
-              <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                Versus Baseline Schedule: Delta Cost{' '}
-                <strong className="tabular-nums text-[var(--ink)]">
-                  {formatSignedDelta(guardedRow.deltaCost, 2, 'M IDR')}
-                </strong>
-                , Delta CO2{' '}
-                <strong className="tabular-nums text-[var(--ink)]">
-                  {formatSignedDelta(guardedRow.deltaCo2, 1, 'kg')}
-                </strong>
-                , Blocked inflow equiv.{' '}
-                <strong className="tabular-nums text-[var(--ink)]">
-                  {guardedRow.physics_blocked_h.toFixed(2)} h
-                </strong>
-                . Proxy metrics are illustrative only, not verified cash savings or NPT.
-              </p>
-            )}
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge tone="danger" icon="alert">
+              Actual decision: HOLD (Actual HSSE: unknown)
+            </StatusBadge>
+          </div>
+        </div>
+
+        {guardedRow && (
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="subtle-surface p-3">
+              <p className="text-xs font-semibold text-[var(--ink-muted)]">Delta proxy cost (vs Baseline)</p>
+              <p className="tabular-nums mt-0.5 text-2xl font-semibold text-[var(--ink)]">
+                {formatSignedDelta(guardedRow.deltaCost, 2, 'M IDR')}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+                Absolute proxy: {guardedRow.physics_cost_proxy_million.toFixed(2)} M IDR (not cash savings)
+              </p>
+            </div>
+            <div className="subtle-surface p-3">
+              <p className="text-xs font-semibold text-[var(--ink-muted)]">Delta proxy CO2e (vs Baseline)</p>
+              <p className="tabular-nums mt-0.5 text-2xl font-semibold text-[var(--ink)]">
+                {formatSignedDelta(guardedRow.deltaCo2, 1, 'kg')}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+                Absolute proxy: {guardedRow.physics_co2_proxy_kg.toFixed(1)} kg CO2e
+              </p>
+            </div>
+            <div className="subtle-surface p-3">
+              <p className="text-xs font-semibold text-[var(--ink-muted)]">Blocked inflow equivalent</p>
+              <p className="tabular-nums mt-0.5 text-2xl font-semibold text-[var(--ink)]">
+                {guardedRow.physics_blocked_h.toFixed(2)} h
+                <span className="ml-2 text-sm font-medium text-[var(--ink-secondary)]">
+                  ({formatSignedDelta(guardedRow.deltaBlockedH, 2, 'h')})
+                </span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+                Rejected inflow / rate (not rig NPT)
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-t border-[var(--line)] pt-2.5 text-xs text-[var(--ink-secondary)]">
+          <span>
+            <strong>Why selected:</strong>{' '}
+            {result.ai_policy_switch
+              ? 'Locked policy switch applied (Pure ML & Hybrid agreed within margin/allowance).'
+              : isOod
+                ? 'Physics lowest-cost retained; AI policy switch locked out (inputs outside F15 marginal bounds).'
+                : 'Physics lowest-cost retained (locked policy gate conditions not met for switching).'}
+          </span>
+          <span>
+            <strong>Model disagreement:</strong>{' '}
+            {hasDisagreement
+              ? `Physics=${OPTION_SHORT_LABELS[result.conditional_cost_min.physics]}, Pure ML=${OPTION_SHORT_LABELS[result.conditional_cost_min.pure_ml]}, Hybrid=${OPTION_SHORT_LABELS[result.conditional_cost_min.hybrid]}`
+              : `All models pick ${OPTION_SHORT_LABELS[result.conditional_cost_min.physics]}`}
+          </span>
         </div>
       </section>
 
-      {/* Main Comparison + Pareto Tabs */}
+      {/* Main Comparison + Pareto / Delta / Sensitivity Tabs */}
       <Tabs.Root defaultValue="frozen" className="space-y-4">
         <Tabs.List
           aria-label="Decision analysis sections"
@@ -385,29 +511,33 @@ export const DecisionsPage: React.FC = () => {
           </Tabs.Trigger>
         </Tabs.List>
 
-        <Tabs.Content value="frozen" className="space-y-6">
+        <Tabs.Content value="frozen" className="space-y-5">
           {/* Desktop 4-option table */}
-          <section className="panel-surface p-5 sm:p-6">
-            <h2 className="text-lg font-semibold text-[var(--ink)]">
+          <section className="panel-surface p-4 sm:p-5">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
               Frozen four-option comparison (Physics policy baseline)
             </h2>
-            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Delta = option minus baseline (Baseline delta is 0.00 M IDR and 0.0 kg). Expand any row to inspect response cost/fuel and Pure ML / Hybrid estimates.
+            <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+              Absolute columns show total simulated proxy cost and CO2e; Delta columns show option minus Baseline schedule (Baseline delta = 0).
             </p>
 
-            <div className="mt-4 hidden overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)] md:block">
-              <table className="w-full min-w-[820px] border-collapse text-left text-[13px]">
+            <div className="mt-3 hidden overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)] md:block">
+              <table className="w-full min-w-[840px] border-collapse text-left text-[13px]">
                 <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                   <tr>
                     <th className="px-3 py-2.5 font-semibold">Option</th>
                     <th className="px-3 py-2.5 font-semibold">Full</th>
                     <th className="px-3 py-2.5 font-semibold">Discharge</th>
                     <th className="px-3 py-2.5 font-semibold">Blocked</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Proxy Cost</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Delta Cost</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Proxy CO2</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Delta CO2</th>
-                    <th className="px-3 py-2.5 font-semibold">Pareto</th>
+                    <th className="border-l border-[var(--line)] px-3 py-2.5 text-right font-semibold">
+                      Abs. Cost
+                    </th>
+                    <th className="px-3 py-2.5 text-right font-semibold">Abs. CO2e</th>
+                    <th className="border-l border-[var(--line)] px-3 py-2.5 text-right font-semibold">
+                      Delta Cost
+                    </th>
+                    <th className="px-3 py-2.5 text-right font-semibold">Delta CO2e</th>
+                    <th className="border-l border-[var(--line)] px-3 py-2.5 font-semibold">Pareto</th>
                     <th className="px-3 py-2.5 font-semibold">Actual</th>
                     <th className="px-3 py-2.5">
                       <span className="sr-only">Details</span>
@@ -421,20 +551,23 @@ export const DecisionsPage: React.FC = () => {
                     return (
                       <React.Fragment key={row.option}>
                         <tr className={`border-t border-[var(--line)] ${isGuarded ? 'bg-[var(--brand-soft)]/45' : ''}`}>
-                          <td className="px-3 py-3 font-semibold text-[var(--ink)]">
+                          <td className="px-3 py-2.5 font-semibold text-[var(--ink)]">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span>{OPTION_LABELS[row.option]}</span>
                               {isGuarded && <StatusBadge tone="brand">Guarded</StatusBadge>}
                             </div>
                           </td>
-                          <td className="tabular-nums px-3 py-3">{formatHorizonHours(row.physics_full_h)}</td>
-                          <td className="tabular-nums px-3 py-3">{formatHorizonHours(row.physics_release_h)}</td>
-                          <td className="tabular-nums px-3 py-3">{row.physics_blocked_h.toFixed(2)} h</td>
-                          <td className="tabular-nums px-3 py-3 text-right">
+                          <td className="tabular-nums px-3 py-2.5">{formatHorizonHours(row.physics_full_h)}</td>
+                          <td className="tabular-nums px-3 py-2.5">{formatHorizonHours(row.physics_release_h)}</td>
+                          <td className="tabular-nums px-3 py-2.5">{row.physics_blocked_h.toFixed(2)} h</td>
+                          <td className="tabular-nums border-l border-[var(--line)] px-3 py-2.5 text-right">
                             {row.physics_cost_proxy_million.toFixed(2)} M
                           </td>
+                          <td className="tabular-nums px-3 py-2.5 text-right">
+                            {row.physics_co2_proxy_kg.toFixed(1)} kg
+                          </td>
                           <td
-                            className={`tabular-nums px-3 py-3 text-right font-semibold ${
+                            className={`tabular-nums border-l border-[var(--line)] px-3 py-2.5 text-right font-semibold ${
                               row.deltaCost < -1e-6
                                 ? 'text-[var(--success)]'
                                 : row.deltaCost > 1e-6
@@ -444,11 +577,8 @@ export const DecisionsPage: React.FC = () => {
                           >
                             {formatSignedDelta(row.deltaCost, 2, 'M')}
                           </td>
-                          <td className="tabular-nums px-3 py-3 text-right">
-                            {row.physics_co2_proxy_kg.toFixed(1)} kg
-                          </td>
                           <td
-                            className={`tabular-nums px-3 py-3 text-right font-semibold ${
+                            className={`tabular-nums px-3 py-2.5 text-right font-semibold ${
                               row.deltaCo2 < -1e-6
                                 ? 'text-[var(--success)]'
                                 : row.deltaCo2 > 1e-6
@@ -458,15 +588,15 @@ export const DecisionsPage: React.FC = () => {
                           >
                             {formatSignedDelta(row.deltaCo2, 1, 'kg')}
                           </td>
-                          <td className="px-3 py-3">
+                          <td className="border-l border-[var(--line)] px-3 py-2.5">
                             <StatusBadge tone={row.paretoNonDominated ? 'brand' : 'neutral'}>
                               {row.paretoNonDominated ? 'Non-dominated' : 'Dominated'}
                             </StatusBadge>
                           </td>
-                          <td className="px-3 py-3">
+                          <td className="px-3 py-2.5">
                             <StatusBadge tone="danger">{row.actual_decision}</StatusBadge>
                           </td>
-                          <td className="px-3 py-3 text-right">
+                          <td className="px-3 py-2.5 text-right">
                             <button
                               type="button"
                               aria-expanded={isExp}
@@ -485,18 +615,19 @@ export const DecisionsPage: React.FC = () => {
                         {isExp && (
                           <tr className="border-t border-[var(--line)] bg-[var(--surface-subtle)]">
                             <td colSpan={11} className="px-4 py-3 text-xs text-[var(--ink-secondary)]">
+                              <p className="mb-1.5 text-[var(--ink)]">{OPTION_DESCRIPTIONS[row.option]}</p>
                               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                                 <div>
                                   <strong className="text-[var(--ink)]">Response proxy:</strong>{' '}
                                   {row.response_cost_proxy_million.toFixed(2)} M IDR · {row.response_fuel_proxy_L} L
                                 </div>
                                 <div>
-                                  <strong className="text-[var(--pure-ml)]">Pure ML:</strong>{' '}
-                                  Cost {row.pure_ml_cost_proxy_million.toFixed(2)} M · CO2 {row.pure_ml_co2_proxy_kg.toFixed(1)} kg
+                                  <strong className="text-[var(--pure-ml)]">Pure ML (research):</strong>{' '}
+                                  Cost {row.pure_ml_cost_proxy_million.toFixed(2)} M · CO2e {row.pure_ml_co2_proxy_kg.toFixed(1)} kg
                                 </div>
                                 <div>
-                                  <strong className="text-[var(--hybrid)]">Hybrid:</strong>{' '}
-                                  Cost {row.hybrid_cost_proxy_million.toFixed(2)} M · CO2 {row.hybrid_co2_proxy_kg.toFixed(1)} kg
+                                  <strong className="text-[var(--hybrid)]">Hybrid (research):</strong>{' '}
+                                  Cost {row.hybrid_cost_proxy_million.toFixed(2)} M · CO2e {row.hybrid_co2_proxy_kg.toFixed(1)} kg
                                 </div>
                               </div>
                             </td>
@@ -510,13 +641,13 @@ export const DecisionsPage: React.FC = () => {
             </div>
 
             {/* Mobile stacked option cards (<768px) */}
-            <div className="mt-4 space-y-3 md:hidden">
+            <div className="mt-3 space-y-2.5 md:hidden">
               {frozenRows.map((row) => {
                 const isGuarded = row.option === result.guarded_sandbox_option;
                 return (
                   <div
                     key={row.option}
-                    className={`rounded-[var(--radius-control)] border p-3.5 ${
+                    className={`rounded-[var(--radius-control)] border p-3 ${
                       isGuarded ? 'border-[var(--brand)] bg-[var(--brand-soft)]/35' : 'border-[var(--line)]'
                     }`}
                   >
@@ -524,22 +655,24 @@ export const DecisionsPage: React.FC = () => {
                       <span className="text-sm font-semibold text-[var(--ink)]">{OPTION_LABELS[row.option]}</span>
                       <StatusBadge tone="danger">{row.actual_decision}</StatusBadge>
                     </div>
-                    <dl className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
+                    <dl className="mt-2 grid grid-cols-2 gap-2 text-xs">
                       <div>
-                        <dt className="text-[var(--ink-muted)]">Proxy Cost (Delta)</dt>
+                        <dt className="text-[var(--ink-muted)]">Abs. Cost (Delta)</dt>
                         <dd className="tabular-nums font-semibold">
                           {row.physics_cost_proxy_million.toFixed(2)} M ({formatSignedDelta(row.deltaCost, 2, 'M')})
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[var(--ink-muted)]">Proxy CO2 (Delta)</dt>
+                        <dt className="text-[var(--ink-muted)]">Abs. CO2e (Delta)</dt>
                         <dd className="tabular-nums font-semibold">
                           {row.physics_co2_proxy_kg.toFixed(1)} kg ({formatSignedDelta(row.deltaCo2, 1, 'kg')})
                         </dd>
                       </div>
                       <div>
                         <dt className="text-[var(--ink-muted)]">Blocked equiv.</dt>
-                        <dd className="tabular-nums font-semibold">{row.physics_blocked_h.toFixed(2)} h</dd>
+                        <dd className="tabular-nums font-semibold">
+                          {row.physics_blocked_h.toFixed(2)} h ({formatSignedDelta(row.deltaBlockedH, 2, 'h')})
+                        </dd>
                       </div>
                       <div>
                         <dt className="text-[var(--ink-muted)]">Pareto</dt>
@@ -553,18 +686,81 @@ export const DecisionsPage: React.FC = () => {
           </section>
 
           <ChartFrame
-            title="Cost vs CO2 proxy Pareto frontier (zoomed non-zero axes)"
-            caption="Notice: axes are zoomed to option range (non-zero origin) to inspect Cost vs CO2 trade-offs. Non-dominated options are NOT safety-qualified or approved."
-            sourceFootnote="Source: Frozen Phase 6 physics proxy outputs (4 M IDR/h blocked, 60 L/h, 2.7 kg CO2e/L). Proxy dimensions only."
-            option={paretoOption}
-            height={310}
+            title={
+              chartView === 'pareto'
+                ? 'Cost vs CO2e proxy scatter (zoomed non-zero axes)'
+                : 'Signed proxy deltas vs Baseline schedule (zero reference)'
+            }
+            caption={
+              chartView === 'pareto'
+                ? 'Warning: axes are zoomed to option range (non-zero origin). Discrete options are not connected as a continuous frontier; non-dominated is NOT safety-qualified or approved.'
+                : 'Signed delta = option minus Baseline schedule (Baseline is fixed at 0). Negative bars indicate lower proxy cost or CO2e than Baseline.'
+            }
+            sourceFootnote="Source: Frozen Phase 6 physics proxy outputs (4 M IDR/h blocked, 60 L/h, 2.7 kg CO2e/L). Illustrative proxies only."
+            option={chartView === 'pareto' ? paretoOption : signedDeltaOption}
+            height={300}
+            headerActions={
+              <div className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5" role="group" aria-label="Trade-off chart view">
+                <button
+                  type="button"
+                  aria-pressed={chartView === 'pareto'}
+                  onClick={() => setChartView('pareto')}
+                  className={`min-h-[34px] rounded-[6px] px-3 py-1 text-xs font-semibold ${
+                    chartView === 'pareto'
+                      ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                  }`}
+                >
+                  Pareto scatter
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={chartView === 'delta'}
+                  onClick={() => setChartView('delta')}
+                  className={`min-h-[34px] rounded-[6px] px-3 py-1 text-xs font-semibold ${
+                    chartView === 'delta'
+                      ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                  }`}
+                >
+                  Signed delta bars
+                </button>
+              </div>
+            }
+            legendContent={
+              chartView === 'pareto' ? (
+                <>
+                  <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">
+                    <span className="inline-block h-3 w-3 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    Guarded pick (circle = non-dominated)
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">
+                    <span className="inline-block h-2.5 w-2.5 rotate-45 bg-[var(--ink-muted)]" aria-hidden="true" />
+                    Dominated option
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="inline-flex items-center gap-2 text-xs text-[var(--success)]">
+                    <span className="inline-block h-3 w-3 rounded-sm bg-[var(--success)]" aria-hidden="true" />
+                    Negative delta (proxy reduction vs Baseline)
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-xs text-[var(--danger)]">
+                    <span className="inline-block h-3 w-3 rounded-sm bg-[var(--danger)]" aria-hidden="true" />
+                    Positive delta (higher proxy than Baseline)
+                  </span>
+                </>
+              )
+            }
             fallbackTable={
               <table className="w-full border-collapse text-left text-xs">
                 <thead className="bg-[var(--surface-subtle)]">
                   <tr>
                     <th className="px-3 py-2 font-semibold">Option</th>
-                    <th className="px-3 py-2 text-right font-semibold">Proxy Cost (M IDR)</th>
-                    <th className="px-3 py-2 text-right font-semibold">Proxy CO2 (kg)</th>
+                    <th className="px-3 py-2 text-right font-semibold">Abs. Cost (M IDR)</th>
+                    <th className="px-3 py-2 text-right font-semibold">Delta Cost</th>
+                    <th className="px-3 py-2 text-right font-semibold">Abs. CO2e (kg)</th>
+                    <th className="px-3 py-2 text-right font-semibold">Delta CO2e</th>
                     <th className="px-3 py-2 font-semibold">Pareto status</th>
                   </tr>
                 </thead>
@@ -573,7 +769,9 @@ export const DecisionsPage: React.FC = () => {
                     <tr key={r.option} className="border-t border-[var(--line)]">
                       <td className="px-3 py-2 font-medium">{OPTION_LABELS[r.option]}</td>
                       <td className="tabular-nums px-3 py-2 text-right">{r.physics_cost_proxy_million.toFixed(2)}</td>
+                      <td className="tabular-nums px-3 py-2 text-right">{formatSignedDelta(r.deltaCost, 2, 'M')}</td>
                       <td className="tabular-nums px-3 py-2 text-right">{r.physics_co2_proxy_kg.toFixed(1)}</td>
+                      <td className="tabular-nums px-3 py-2 text-right">{formatSignedDelta(r.deltaCo2, 1, 'kg')}</td>
                       <td className="px-3 py-2">{r.paretoNonDominated ? 'Non-dominated' : 'Dominated'}</td>
                     </tr>
                   ))}
@@ -583,22 +781,22 @@ export const DecisionsPage: React.FC = () => {
           />
         </Tabs.Content>
 
-        <Tabs.Content value="sensitivity" className="space-y-5">
-          <section className="panel-surface p-5 sm:p-6 space-y-4">
+        <Tabs.Content value="sensitivity" className="space-y-4">
+          <section className="panel-surface space-y-4 p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-3">
               <div>
-                <h2 className="text-lg font-semibold text-[var(--ink)]">
+                <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
                   Hypothetical economic sensitivity (separate from frozen policy)
                 </h2>
                 <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-                  Edits below recompute proxy cost and CO2 over the same physics blocked-equivalent hours. Frozen guarded sandbox pick (
+                  Edits below recompute proxy cost and CO2e over the same physics blocked-equivalent hours. Frozen guarded sandbox pick (
                   <strong>{OPTION_LABELS[result.guarded_sandbox_option]}</strong>) and actual HOLD never change.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={resetSensitivity}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset defaults</span>
@@ -674,8 +872,8 @@ export const DecisionsPage: React.FC = () => {
                     <th className="px-3 py-2.5 font-semibold">Response fuel (L)</th>
                     <th className="px-3 py-2.5 text-right font-semibold">Sensitivity Cost</th>
                     <th className="px-3 py-2.5 text-right font-semibold">Delta Cost</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Sensitivity CO2</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Delta CO2</th>
+                    <th className="px-3 py-2.5 text-right font-semibold">Sensitivity CO2e</th>
+                    <th className="px-3 py-2.5 text-right font-semibold">Delta CO2e</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -706,7 +904,7 @@ export const DecisionsPage: React.FC = () => {
                               optionCosts: { ...p.optionCosts, [row.option]: val },
                             }));
                           }}
-                          className="tabular-nums min-h-[34px] w-24 rounded border border-[var(--control-line)] px-2 text-xs"
+                          className="tabular-nums min-h-[36px] w-24 rounded border border-[var(--control-line)] px-2 text-xs"
                         />
                       </td>
                       <td className="px-3 py-2.5">
@@ -723,7 +921,7 @@ export const DecisionsPage: React.FC = () => {
                               optionFuels: { ...p.optionFuels, [row.option]: val },
                             }));
                           }}
-                          className="tabular-nums min-h-[34px] w-24 rounded border border-[var(--control-line)] px-2 text-xs"
+                          className="tabular-nums min-h-[36px] w-24 rounded border border-[var(--control-line)] px-2 text-xs"
                         />
                       </td>
                       <td className="tabular-nums px-3 py-2.5 text-right font-semibold">
@@ -747,12 +945,12 @@ export const DecisionsPage: React.FC = () => {
         </Tabs.Content>
       </Tabs.Root>
 
-      {/* 7-Row Hypothetical HSSE Checklist (Always keeps actual HOLD) */}
-      <section className="panel-surface p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
+      {/* 7-Row Condensed Hypothetical HSSE Checklist (Always keeps actual HOLD) */}
+      <section className="panel-surface space-y-3 p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold text-[var(--ink)]">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
                 Hypothetical HSSE readiness checklist (7 criteria)
               </h2>
               <StatusBadge tone="danger" icon="alert">
@@ -760,7 +958,7 @@ export const DecisionsPage: React.FC = () => {
               </StatusBadge>
             </div>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-              Simulated review aid only; actual field evidence is unavailable in this sandbox. Checking criteria never grants operational transfer clearance.
+              Simulated review aid only; field evidence is unavailable in this sandbox. Checking criteria never grants operational transfer clearance.
             </p>
           </div>
 
@@ -769,12 +967,12 @@ export const DecisionsPage: React.FC = () => {
               tone={hsseCounts.fulfilled === hsseCounts.total ? 'success' : 'neutral'}
               icon={hsseCounts.fulfilled === hsseCounts.total ? 'check' : 'info'}
             >
-              Hypothetically fulfilled {hsseCounts.fulfilled}/{hsseCounts.total} · Unknown {hsseCounts.unknown} · Not fulfilled {hsseCounts.notFulfilled}
+              Fulfilled {hsseCounts.fulfilled}/{hsseCounts.total} · Unknown {hsseCounts.unknown} · Not fulfilled {hsseCounts.notFulfilled}
             </StatusBadge>
             <button
               type="button"
               onClick={resetHsseChecklist}
-              className="min-h-[38px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+              className="min-h-[38px] rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
             >
               Reset checklist
             </button>
@@ -784,7 +982,7 @@ export const DecisionsPage: React.FC = () => {
         {hsseCounts.fulfilled === hsseCounts.total && (
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-[#B4DEC6] bg-[var(--success-soft)] px-4 py-3 text-sm text-[var(--ink)]"
+            className="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-[var(--success-line)] bg-[var(--success-soft)] px-4 py-2.5 text-sm text-[var(--ink)]"
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--success)]" aria-hidden="true" />
             <div>
@@ -796,64 +994,79 @@ export const DecisionsPage: React.FC = () => {
           </div>
         )}
 
-        <div className="space-y-3">
-          {hsseChecklist.map((item, idx) => (
-            <div
-              key={item.id}
-              className="flex flex-col gap-3 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] p-4 lg:flex-row lg:items-center lg:justify-between"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[var(--ink)]">
-                  {idx + 1}. {item.label}
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  <strong>Required field evidence:</strong> {item.requiredEvidence}
-                </p>
-              </div>
-
+        <div className="divide-y divide-[var(--line)] rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface)]">
+          {hsseChecklist.map((item, idx) => {
+            const showReq = Boolean(expandedHsse[item.id]);
+            return (
               <div
-                role="radiogroup"
-                aria-label={`Simulated status for ${item.label}`}
-                className="flex flex-wrap gap-1.5 shrink-0"
+                key={item.id}
+                className="flex flex-col gap-2.5 px-3.5 py-2.5 lg:flex-row lg:items-center lg:justify-between"
               >
-                {(
-                  [
-                    { val: 'unknown', label: 'Unknown' },
-                    { val: 'fulfilled', label: 'Fulfilled' },
-                    { val: 'not_fulfilled', label: 'Not fulfilled' },
-                  ] as Array<{ val: HsseStatus; label: string }>
-                ).map((opt) => {
-                  const active = item.status === opt.val;
-                  const activeClasses =
-                    opt.val === 'fulfilled'
-                      ? 'border-[var(--success)] bg-[var(--success-soft)] text-[var(--success)]'
-                      : opt.val === 'not_fulfilled'
-                        ? 'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]'
-                        : 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]';
-
-                  return (
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-semibold text-[var(--ink)]">
+                      {idx + 1}. {item.label}
+                    </p>
                     <button
-                      key={opt.val}
                       type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setCriterionStatus(item.id, opt.val)}
-                      className={`min-h-[40px] rounded-[var(--radius-control)] border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                        active
-                          ? activeClasses
-                          : 'border-[var(--control-line)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:bg-[var(--surface)]'
-                      }`}
+                      aria-expanded={showReq}
+                      onClick={() => setExpandedHsse((p) => ({ ...p, [item.id]: !p[item.id] }))}
+                      className="text-[11px] font-semibold text-[var(--brand)] underline hover:no-underline"
                     >
-                      {opt.label}
+                      {showReq ? 'Hide evidence' : 'Evidence'}
                     </button>
-                  );
-                })}
+                  </div>
+                  {showReq && (
+                    <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                      <strong>Required field evidence:</strong> {item.requiredEvidence}
+                    </p>
+                  )}
+                </div>
+
+                <div
+                  role="radiogroup"
+                  aria-label={`Simulated status for ${item.label}`}
+                  className="flex shrink-0 flex-wrap gap-1.5"
+                >
+                  {(
+                    [
+                      { val: 'unknown', label: 'Unknown' },
+                      { val: 'fulfilled', label: 'Fulfilled' },
+                      { val: 'not_fulfilled', label: 'Not fulfilled' },
+                    ] as Array<{ val: HsseStatus; label: string }>
+                  ).map((opt) => {
+                    const active = item.status === opt.val;
+                    const activeClasses =
+                      opt.val === 'fulfilled'
+                        ? 'border-[var(--success)] bg-[var(--success-soft)] text-[var(--success)]'
+                        : opt.val === 'not_fulfilled'
+                          ? 'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]'
+                          : 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]';
+
+                    return (
+                      <button
+                        key={opt.val}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setCriterionStatus(item.id, opt.val)}
+                        className={`min-h-[38px] rounded-[var(--radius-control)] border px-3 py-1 text-xs font-semibold transition-colors ${
+                          active
+                            ? activeClasses
+                            : 'border-[var(--control-line)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        <div className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[#E7B6BC] bg-[var(--danger-soft)] px-4 py-3 text-xs text-[var(--danger)]">
+        <div className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-2.5 text-xs text-[var(--danger)]">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
             <strong>Safety invariant:</strong> All four response options remain on <strong>Actual decision: HOLD</strong> with <strong>Actual HSSE: unknown</strong> regardless of simulated checklist selections.

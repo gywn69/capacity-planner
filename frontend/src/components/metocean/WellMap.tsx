@@ -24,6 +24,7 @@ interface WellMapProps {
 
 export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
   const [useOsm, setUseOsm] = useState(false);
+  const [osmScope, setOsmScope] = useState<'platform' | 'regional'>('platform');
   const [tileError, setTileError] = useState(false);
   const mapRef = useRef<HTMLDivElement | null>(null);
   const leafletRef = useRef<L.Map | null>(null);
@@ -37,7 +38,7 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
 
     const map = L.map(mapRef.current, {
       center: [centerLat, centerLon],
-      zoom: 13,
+      zoom: osmScope === 'regional' ? 7 : 13,
       attributionControl: true,
     });
     leafletRef.current = map;
@@ -68,7 +69,7 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
       map.remove();
       leafletRef.current = null;
     };
-  }, [useOsm, wells, activeCase]);
+  }, [useOsm, osmScope, wells, activeCase]);
 
   const f15 = wells.find((w) => w.case === 'F15');
   const f1c = wells.find((w) => w.case === 'F1C');
@@ -78,23 +79,47 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
       : null;
 
   return (
-    <section className="panel-surface p-5 space-y-4">
+    <section className="panel-surface space-y-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-[var(--ink)]">
+          <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
             Spatial wellbore context (Volve field, North Sea)
           </h2>
-          <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Location context only from SODIR FactPages; no AIS vessel tracks, routes, or port distances are invented.
+          <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+            SODIR FactPages slot context only (CRS: ED50 UTM Zone 31N). No vessel routes, ports, or live AIS positions are invented.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone="neutral">{useOsm ? 'Optional OSM basemap' : 'Offline graticule default'}</StatusBadge>
+          {useOsm && (
+            <div role="group" aria-label="Basemap zoom scope" className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5">
+              <button
+                type="button"
+                aria-pressed={osmScope === 'platform'}
+                onClick={() => setOsmScope('platform')}
+                className={`min-h-[34px] rounded-[6px] px-2.5 py-1 text-xs font-semibold ${
+                  osmScope === 'platform' ? 'bg-[var(--brand-soft)] text-[var(--brand)]' : 'text-[var(--ink-secondary)]'
+                }`}
+              >
+                Platform
+              </button>
+              <button
+                type="button"
+                aria-pressed={osmScope === 'regional'}
+                onClick={() => setOsmScope('regional')}
+                className={`min-h-[34px] rounded-[6px] px-2.5 py-1 text-xs font-semibold ${
+                  osmScope === 'regional' ? 'bg-[var(--brand-soft)] text-[var(--brand)]' : 'text-[var(--ink-secondary)]'
+                }`}
+              >
+                Regional North Sea
+              </button>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => setUseOsm((v) => !v)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
           >
             {useOsm ? <Grid className="h-3.5 w-3.5" aria-hidden="true" /> : <Globe className="h-3.5 w-3.5" aria-hidden="true" />}
             <span>{useOsm ? 'Switch to offline graticule' : 'Load OpenStreetMap basemap'}</span>
@@ -103,8 +128,8 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
       </div>
 
       {tileError && useOsm && (
-        <div role="status" className="rounded-[var(--radius-control)] border border-[#E9C98E] bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)]">
-          External map tiles could not be reached offline. Coordinates remain accurate; switch back to offline graticule if needed.
+        <div role="status" className="rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] px-3 py-2 text-xs text-[var(--warning)]">
+          External OpenStreetMap tiles could not be reached offline. Coordinates remain accurate; switch back to the offline graticule if needed.
         </div>
       )}
 
@@ -119,11 +144,10 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
           ) : (
             <div
               role="img"
-              aria-label="Offline ED50 UTM Zone 31N coordinate graticule showing Volve 15/9-F-15 and 15/9-F-1 C separated by ~9.5 m"
+              aria-label="Offline ED50 UTM Zone 31N coordinate graticule showing Volve 15/9-F-15 and 15/9-F-1 C separated by ~9.4 m"
               className="rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] p-4"
             >
               <svg viewBox="0 0 420 220" className="h-[220px] w-full">
-                {/* Clean engineering graticule grid */}
                 {[40, 100, 160].map((y) => (
                   <line key={`h-${y}`} x1="56" y1={y} x2="395" y2={y} stroke="#D6E0E9" strokeDasharray="3 3" />
                 ))}
@@ -133,7 +157,6 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
                 <line x1="56" y1="20" x2="56" y2="185" stroke="#52677B" strokeWidth="1.2" />
                 <line x1="56" y1="185" x2="395" y2="185" stroke="#52677B" strokeWidth="1.2" />
 
-                {/* Axis labels */}
                 <text x="225" y="208" textAnchor="middle" fill="#40566C" fontSize="11" fontFamily="IBM Plex Sans">
                   ED50 UTM Zone 31N Easting (m): 435,040 to 435,060 E
                 </text>
@@ -158,13 +181,11 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
                   6478570
                 </text>
 
-                {/* Separation connector */}
                 <line x1="168" y1="72" x2="275" y2="136" stroke="#71869A" strokeDasharray="4 3" strokeWidth="1.5" />
                 <text x="236" y="96" fill="#40566C" fontSize="11" fontWeight="600">
-                  {separationM ? `~${separationM.toFixed(1)} m separation` : '~9.5 m separation'}
+                  {separationM ? `~${separationM.toFixed(1)} m separation` : '~9.4 m separation'}
                 </text>
 
-                {/* F-1 C */}
                 <circle
                   cx="168"
                   cy="72"
@@ -177,7 +198,6 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
                   15/9-F-1 C (NPD 7405)
                 </text>
 
-                {/* F-15 */}
                 <circle
                   cx="275"
                   cy="136"
@@ -194,7 +214,7 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
           )}
         </div>
 
-        <div className="lg:col-span-6 overflow-x-auto">
+        <div className="overflow-x-auto lg:col-span-6">
           <table className="w-full border-collapse text-left text-xs">
             <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
               <tr>
@@ -234,7 +254,7 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
             </tbody>
           </table>
           <p className="mt-2 text-xs text-[var(--ink-muted)]">
-            Near-coincident slot coordinates ({separationM ? `${separationM.toFixed(2)} m` : '~9.5 m'} apart on the Volve platform) share ERA5 grid extraction.
+            Near-coincident slot coordinates ({separationM ? `${separationM.toFixed(2)} m` : '~9.4 m'} apart on the Volve platform) share ERA5 grid extraction.
           </p>
         </div>
       </div>

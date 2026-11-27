@@ -1,33 +1,59 @@
 :root {
   color-scheme: light;
+
+  /* Canvas and surfaces: cool slate canvas, near-solid white data surfaces. */
   --canvas: #F1F5F9;
-  --canvas-cool: #E7EFF4;
+  --canvas-cool: #E8EFF4;
   --surface: #FFFFFF;
   --surface-subtle: #F7FAFC;
-  --glass: rgba(255, 255, 255, 0.82);
+  --surface-sunken: #EEF3F7;
+  --glass: rgba(255, 255, 255, 0.84);
   --glass-strong: rgba(255, 255, 255, 0.94);
+
+  /* Lines */
   --line: #D6E0E9;
+  --line-strong: #B9C8D5;
   --control-line: #71869A;
+
+  /* Ink */
   --ink: #13263A;
   --ink-secondary: #40566C;
   --ink-muted: #52677B;
+
+  /* Brand and model identity */
   --brand: #086E80;
   --brand-hover: #065B6B;
   --brand-soft: #E3F1F3;
+  --brand-line: #B7DDE3;
   --physics: #08788A;
   --pure-ml: #6250AE;
+  --pure-ml-soft: #EFEAF8;
+  --pure-ml-line: #D1C4EE;
   --hybrid: #94600B;
   --discharge: #94600B;
+
+  /* Semantic state. Text-on-soft pairs are AA on their soft fill. */
+  --caution: #94600B;
   --danger: #A12A35;
   --danger-soft: #FCEAEC;
+  --danger-line: #E7B6BC;
   --warning: #855108;
   --warning-soft: #FFF3DA;
+  --warning-line: #E9C98E;
   --success: #176849;
   --success-soft: #E7F4ED;
+  --success-line: #B4DEC6;
   --focus: #185ED0;
-  --radius-panel: 16px;
-  --radius-control: 10px;
+
+  /* Shape: one radius per role. */
+  --radius-panel: 12px;
+  --radius-control: 8px;
   --radius-badge: 6px;
-  --shadow-panel: 0 2px 8px rgba(19, 38, 58, 0.045), 0 12px 32px rgba(19, 38, 58, 0.04);
-  --shadow-overlay: 0 8px 28px rgba(19, 38, 58, 0.12), 0 2px 8px rgba(19, 38, 58, 0.06);
+
+  /* Elevation: panels sit almost flat; overlays lift clearly. */
+  --shadow-panel: 0 1px 2px rgba(19, 38, 58, 0.04), 0 4px 14px rgba(19, 38, 58, 0.035);
+  --shadow-overlay: 0 12px 32px rgba(19, 38, 58, 0.14), 0 2px 8px rgba(19, 38, 58, 0.06);
+
+  /* Layout */
+  --header-h: 56px;
 }

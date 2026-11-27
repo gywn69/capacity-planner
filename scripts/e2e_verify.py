@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -19,7 +18,7 @@ SCREENSHOT_DIR = ROOT_DIR / "docs" / "screenshots"
 BASE_URL = "http://127.0.0.1:8000"
 
 
-def wait_for_health(timeout_s: float = 45.0) -> None:
+def wait_for_health(timeout_s: float = 90.0) -> None:
     deadline = time.time() + timeout_s
     last_err = ""
     while time.time() < deadline:
@@ -97,7 +96,6 @@ def main() -> None:
 
             context = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
 
-            # Enforce offline capability by blocking all non-local network requests
             def block_external(route):
                 url = route.request.url
                 if url.startswith(BASE_URL) or url.startswith("data:") or url.startswith("blob:"):
@@ -118,6 +116,10 @@ def main() -> None:
             page.get_by_text("0.95 h").first.wait_for(timeout=15000)
             page.get_by_text("8.50 h").first.wait_for(timeout=10000)
             page.get_by_text("Actual decision: HOLD").first.wait_for(timeout=5000)
+            page.get_by_text("90th-percentile synthetic validation residual range; not a confidence interval").first.wait_for(timeout=5000)
+            page.get_by_text("Advance vessel ETA by 2 h (scenario)").first.wait_for(timeout=5000)
+            assert page.get_by_text("historical validation", exact=False).count() == 0, "Banned wording 'historical validation' found"
+            assert page.get_by_text("Advance Transfer", exact=False).count() == 0, "Banned wording 'Advance Transfer' found"
             page.wait_for_timeout(450)
 
             check_no_page_overflow(page, "ops-1440")
@@ -145,13 +147,18 @@ def main() -> None:
             page.set_viewport_size({"width": 1440, "height": 900})
             page.wait_for_timeout(300)
 
-            # Keyboard Escape on Import JSON dialog
+            # Keyboard Escape + axe on Import JSON dialog
             page.get_by_role("button", name="Import JSON").click()
             page.get_by_role("heading", name="Import 20-key scenario JSON").wait_for(timeout=3000)
+            run_axe(page, "Import JSON dialog", axe_source)
             page.keyboard.press("Escape")
             page.wait_for_timeout(200)
 
-            # Edit fill -> Stale -> Run real POST -> Reset
+            # Open Edit scenario drawer -> axe -> edit fill -> Stale -> Apply & run forecast
+            page.get_by_role("button", name="Edit scenario").first.click()
+            page.get_by_role("heading", name="Edit scenario inputs (20 keys)").wait_for(timeout=3000)
+            run_axe(page, "Edit scenario drawer", axe_source)
+
             fill_input = page.locator("#scenario-field-fill")
             fill_input.click()
             fill_input.fill("4.5")
@@ -159,15 +166,18 @@ def main() -> None:
             page.get_by_text("Stale result:").wait_for(timeout=3000)
 
             with page.expect_response(lambda r: r.url.endswith("/api/forecast") and r.request.method == "POST"):
-                page.get_by_role("button", name="Run forecast").first.click()
+                page.get_by_role("button", name="Apply & run forecast").click()
             page.wait_for_timeout(300)
             assert page.get_by_text("0.95 h").count() == 0, "Expected full time to change after editing fill=4.5"
 
-            # Invalid fill >= cap blocks run & preserves previous run
+            # Optional Dock editor toggle + invalid fill >= cap blocks run & preserves previous run
+            page.get_by_role("button", name="Dock editor").click()
+            fill_input = page.locator("#scenario-field-fill")
             fill_input.click()
             fill_input.fill("20")
             fill_input.blur()
             page.get_by_text("Fill must be strictly less than capacity").wait_for(timeout=3000)
+            page.get_by_role("button", name="Collapse editor").click()
 
             # Reset restores exact preset
             page.get_by_role("button", name="Reset", exact=True).click()
@@ -186,6 +196,9 @@ def main() -> None:
             page.get_by_text("Physics fallback active: AI outputs are research only").wait_for(timeout=5000)
             page.get_by_text("wind, wave, wind_slope, wave_slope").wait_for(timeout=5000)
             page.get_by_text("Uncalibrated model score").wait_for(timeout=5000)
+            page.get_by_text("24.00 h (capped)").first.wait_for(timeout=5000)
+            page.get_by_text("No 4 h alert").first.wait_for(timeout=5000)
+            assert page.get_by_text("Physics: Clear").count() == 0, "Banned alert state 'Clear' found on Forecast Lab"
             page.wait_for_timeout(400)
             check_no_page_overflow(page, "forecast-1440")
             run_axe(page, "AI Forecast Lab (/forecast)", axe_source)
@@ -217,7 +230,7 @@ def main() -> None:
 
             # Load interval to calc and apply explicitly
             page.get_by_role("button", name="Load to calc").first.click()
-            page.get_by_text("Loaded historical interval").wait_for(timeout=3000)
+            page.get_by_text("Loaded historical interval").first.wait_for(timeout=3000)
             page.get_by_role("button", name="Apply estimated rate to scenario").click()
             page.get_by_text("Run forecast on Operations to update engine results").wait_for(timeout=3000)
 
@@ -231,12 +244,15 @@ def main() -> None:
             # 4. Offshore Metocean (/metocean)
             page.get_by_role("link", name="Offshore Metocean", exact=True).click()
             page.get_by_text("(274 total)").wait_for(timeout=5000)
+            page.get_by_text("0 logged WOW hours; see partial coverage").wait_for(timeout=5000)
             page.get_by_text("Offline graticule default").wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "metocean-1440")
             run_axe(page, "Offshore Metocean (/metocean)", axe_source)
             page.screenshot(path=str(SCREENSHOT_DIR / "metocean-1440.png"), full_page=True)
 
+            page.get_by_role("button", name="Zoom to event").first.click()
+            page.get_by_text("Focused event window:").wait_for(timeout=3000)
             page.get_by_role("button", name="LOCAL").click()
             page.locator("#metocean-envelope").select_option("15_4")
             page.get_by_text("Hypothetical threshold (15 m/s, 4 m)").wait_for(timeout=3000)
@@ -244,10 +260,16 @@ def main() -> None:
             # 5. Decisions & HSSE (/decisions)
             page.get_by_role("link", name="Decisions & HSSE", exact=True).click()
             page.get_by_text("Frozen four-option comparison").wait_for(timeout=5000)
+            page.get_by_text("0.00 M").first.wait_for(timeout=5000)
+            page.get_by_text("0.0 kg").first.wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "decisions-1440")
             run_axe(page, "Decisions & HSSE (/decisions)", axe_source)
             page.screenshot(path=str(SCREENSHOT_DIR / "decisions-1440.png"), full_page=True)
+
+            # Toggle signed delta bars
+            page.get_by_role("button", name="Signed delta bars").click()
+            page.get_by_text("Signed proxy deltas vs Baseline schedule").wait_for(timeout=3000)
 
             # Test separate sensitivity
             page.get_by_role("tab", name="Hypothetical economic sensitivity").click()
@@ -277,10 +299,15 @@ def main() -> None:
             # 6. Evidence Center (/evidence)
             page.get_by_role("link", name="Evidence Center", exact=True).click()
             page.get_by_text("Physics leads MAE on all 3 fresh F1C targets").wait_for(timeout=5000)
+            page.get_by_text("Showing 1–12 of 36").first.wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "evidence-1440")
             run_axe(page, "Evidence Center (/evidence)", axe_source)
             page.screenshot(path=str(SCREENSHOT_DIR / "evidence-1440.png"), full_page=True)
+
+            # Check split filter updates chart title without pooling
+            page.locator("#bench-split-select").select_option("structural")
+            page.get_by_text("split: structural").first.wait_for(timeout=3000)
 
             # Check 200% font/text scaling reflow on Operations
             page.get_by_role("link", name="Operations", exact=True).click()
@@ -306,7 +333,7 @@ def main() -> None:
             if page_errors:
                 raise AssertionError(f"Uncaught page errors detected:\n" + "\n".join(page_errors))
 
-            print("E2E verification, offline axe-core WCAG 2.1 AA, responsive overflow, and 9 screenshots: PASS")
+            print("E2E verification, offline axe-core WCAG 2.1 AA, responsive overflow, and screenshots: PASS")
             browser.close()
     finally:
         server_proc.terminate()

@@ -4,8 +4,8 @@ import { Table } from 'lucide-react';
 
 interface ChartFrameProps {
   title: string;
-  caption: string;
-  sourceFootnote: string;
+  caption?: React.ReactNode;
+  sourceFootnote: React.ReactNode;
   option: echarts.EChartsCoreOption;
   height?: number;
   headerActions?: React.ReactNode;
@@ -13,6 +13,9 @@ interface ChartFrameProps {
   fallbackTable?: React.ReactNode;
   onChartClick?: (params: unknown) => void;
   ariaLabel?: string;
+  /** Lets callers reach the ECharts instance (e.g. dataZoom actions) without re-initialising it. */
+  onChartReady?: (chart: echarts.ECharts | null) => void;
+  className?: string;
 }
 
 export const ChartFrame: React.FC<ChartFrameProps> = ({
@@ -26,6 +29,8 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
   fallbackTable,
   onChartClick,
   ariaLabel,
+  onChartReady,
+  className = '',
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<echarts.ECharts | null>(null);
@@ -36,6 +41,7 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
     if (!el || showTable) return;
     const chart = echarts.init(el, undefined, { renderer: 'canvas' });
     instanceRef.current = chart;
+    onChartReady?.(chart);
 
     const ro = new ResizeObserver(() => {
       chart.resize();
@@ -46,7 +52,10 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
       ro.disconnect();
       chart.dispose();
       instanceRef.current = null;
+      onChartReady?.(null);
     };
+    // onChartReady is intentionally excluded: re-initialising the canvas on every parent render would drop zoom state.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showTable]);
 
   useEffect(() => {
@@ -65,12 +74,14 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
     };
   }, [onChartClick, showTable]);
 
+  const computedAria = ariaLabel ?? (typeof caption === 'string' ? `${title}. ${caption}` : title);
+
   return (
-    <section className="panel-surface p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="text-lg font-semibold leading-[1.35] text-[var(--ink)]">{title}</h2>
-          <p className="mt-1 text-[13px] text-[var(--ink-secondary)]">{caption}</p>
+    <section className={`panel-surface p-4 sm:p-5 ${className}`}>
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0 flex-1 basis-[260px]">
+          <h2 className="text-base font-semibold leading-snug text-[var(--ink)]">{title}</h2>
+          {caption && <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">{caption}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {headerActions}
@@ -79,7 +90,7 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
               type="button"
               onClick={() => setShowTable((prev) => !prev)}
               aria-pressed={showTable}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
             >
               <Table className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{showTable ? 'Show chart' : 'Data table'}</span>
@@ -88,9 +99,9 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
         </div>
       </div>
 
-      {legendContent && <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">{legendContent}</div>}
+      {legendContent && <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5">{legendContent}</div>}
 
-      <div className="mt-3">
+      <div className="mt-2">
         {showTable && fallbackTable ? (
           <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface)]">
             {fallbackTable}
@@ -99,13 +110,13 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
           <div
             ref={containerRef}
             role="img"
-            aria-label={ariaLabel ?? `${title}. ${caption}`}
+            aria-label={computedAria}
             style={{ height: `${height}px`, width: '100%' }}
           />
         )}
       </div>
 
-      <p className="mt-3 border-t border-[var(--line)] pt-2.5 text-xs text-[var(--ink-muted)]">{sourceFootnote}</p>
+      <div className="mt-2 border-t border-[var(--line)] pt-2 text-xs leading-relaxed text-[var(--ink-muted)]">{sourceFootnote}</div>
     </section>
   );
 };

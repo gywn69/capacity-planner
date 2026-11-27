@@ -216,8 +216,8 @@ def get_schema() -> dict[str, Any]:
             },
             {
                 "option": "advance_2h",
-                "label": "Advance Transfer (-2 h)",
-                "description": "Pull scheduled vessel transfer window 2 h earlier.",
+                "label": "Advance vessel ETA by 2 h (scenario)",
+                "description": "Scenario: shift planned vessel ETA 2 h earlier (still requires 1.5 h setup inside weather limits).",
                 "response_cost_proxy_million": 0.5,
                 "response_fuel_proxy_L": 15.0,
             },
@@ -231,7 +231,7 @@ def get_schema() -> dict[str, Any]:
             {
                 "option": "combined",
                 "label": "Combined (-2 h + 2 m3)",
-                "description": "Advance transfer by 2 h and add 2 m3 buffer capacity.",
+                "description": "Scenario: shift planned vessel ETA 2 h earlier and add 2 m3 buffer capacity.",
                 "response_cost_proxy_million": 1.7,
                 "response_fuel_proxy_L": 35.0,
             },
@@ -247,6 +247,6 @@ def get_schema() -> dict[str, Any]:
             "Time-to-full assumes no waste transfer and is capped at 24 h.",
             "First simulated discharge requires eta (minus 2 h if advanced) plus 1.5 h setup inside hypothetical weather limits, capped at 24 h.",
             "Blocked inflow equivalent is rejected potential inflow divided by potential rate, not rig downtime or NPT.",
-            "Validation residual bands are 90th-percentile historical synthetic residuals (full 2.95 h, release 14.0 h, blocked 7.26 h), not calibrated confidence intervals.",
+            "Validation residual ranges are 90th-percentile synthetic validation residuals (full +/-2.95 h, release +/-14.00 h, blocked +/-7.26 h); not calibrated confidence intervals.",
         ],
     }

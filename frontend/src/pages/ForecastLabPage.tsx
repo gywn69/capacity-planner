@@ -7,10 +7,13 @@ import { useScenario } from '../context/ScenarioContext';
 import { api } from '../lib/api';
 import { BASE_AXIS, BASE_TEXT_STYLE, BASE_TOOLTIP, CHART_COLORS } from '../lib/chartTheme';
 import {
+  formatAlertState,
   formatHorizonHours,
   formatScore,
+  formatUtcTimestamp,
   OPTION_LABELS,
   OPTION_SHORT_LABELS,
+  RESIDUAL_RANGE_NOTE,
 } from '../lib/format';
 import type { EvidenceDatasetResponse, OptionId } from '../types/api';
 import { ChartFrame } from '../components/ui/ChartFrame';
@@ -33,7 +36,7 @@ const SHAP_LABELS: Record<string, string> = {
   reserve: 'Reserve +2 m3 option flag',
   eta: 'Planned vessel ETA (h)',
   age: 'Hours since reference ROP (h)',
-  advance: 'Advance -2 h option flag',
+  advance: 'Advance option flag (ETA -2 h)',
   wave_slope: 'Wave height trend slope (m/h)',
   diam: 'Hole diameter (in)',
   transfer_rate: 'Nominal transfer rate (m3/h)',
@@ -107,16 +110,19 @@ export const ForecastLabPage: React.FC = () => {
         ...BASE_TOOLTIP,
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
-        formatter: (items: Array<{ seriesName: string; value: number | number[] }>) => {
+        formatter: (items: Array<{ axisValue?: string; seriesName: string; value: number | number[] }>) => {
+          const targetLabel = items[0]?.axisValue ?? '';
+          const isCensoredTarget = targetLabel !== 'Blocked equiv.';
           const lines = items
             .map((item) => {
               if (Array.isArray(item.value)) {
-                return `Physics 90th residual band: ${Number(item.value[1]).toFixed(2)} to ${Number(item.value[2]).toFixed(2)} h`;
+                return `Physics 90th synth. residual range (not CI): ${Number(item.value[1]).toFixed(2)} to ${Number(item.value[2]).toFixed(2)} h`;
               }
-              return `${item.seriesName}: <strong>${Number(item.value).toFixed(2)} h</strong>`;
+              const formatted = formatHorizonHours(Number(item.value), isCensoredTarget);
+              return `${item.seriesName}: <strong>${formatted}</strong>`;
             })
             .join('<br/>');
-          return `<strong>${OPTION_LABELS[activeOptionRow.option]}</strong><br/>${lines}`;
+          return `<strong>${OPTION_LABELS[activeOptionRow.option]} · ${targetLabel}</strong><br/>${lines}`;
         },
       },
       xAxis: {
@@ -139,7 +145,7 @@ export const ForecastLabPage: React.FC = () => {
       },
       series: [
         {
-          name: 'Physics residual band',
+          name: 'Physics residual range',
           type: 'custom',
           z: 1,
           renderItem: (
@@ -158,7 +164,7 @@ export const ForecastLabPage: React.FC = () => {
           data: bandRows,
         },
         {
-          name: 'Physics',
+          name: 'Physics (primary)',
           type: 'bar',
           barWidth: 10,
           z: 3,
@@ -254,8 +260,8 @@ export const ForecastLabPage: React.FC = () => {
 
   if (isBooting && !lastRun) {
     return (
-      <div className="space-y-5">
-        <RouteHeading title="AI Forecast Lab" subtitle="Model comparison, support audit, and policy gate" />
+      <div className="space-y-4">
+        <RouteHeading title="AI Forecast Lab" subtitle="Active model, support screening, disagreement, and evidence" />
         <EmptyErrorState
           variant="loading"
           title="Loading forecast audit"
@@ -267,8 +273,8 @@ export const ForecastLabPage: React.FC = () => {
 
   if (bootError && !lastRun) {
     return (
-      <div className="space-y-5">
-        <RouteHeading title="AI Forecast Lab" subtitle="Model comparison, support audit, and policy gate" />
+      <div className="space-y-4">
+        <RouteHeading title="AI Forecast Lab" subtitle="Active model, support screening, disagreement, and evidence" />
         <EmptyErrorState variant="error" title="Backend unavailable" description={bootError} onRetry={retryBoot} />
       </div>
     );
@@ -276,8 +282,8 @@ export const ForecastLabPage: React.FC = () => {
 
   if (!result || !lastRun || !schema) {
     return (
-      <div className="space-y-5">
-        <RouteHeading title="AI Forecast Lab" subtitle="Model comparison, support audit, and policy gate" />
+      <div className="space-y-4">
+        <RouteHeading title="AI Forecast Lab" subtitle="Active model, support screening, disagreement, and evidence" />
         <EmptyErrorState
           variant="empty"
           title="No scenario run evaluated yet"
@@ -288,16 +294,22 @@ export const ForecastLabPage: React.FC = () => {
   }
 
   const isOod = result.outside_training_marginal_range.length > 0;
+  const activeModelLabel = result.ai_policy_switch
+    ? 'AI policy switch applied (Pure ML & Hybrid consensus)'
+    : 'Physics discrete simulator (primary predictor)';
+  const hasDisagreement =
+    result.conditional_cost_min.pure_ml !== result.conditional_cost_min.physics ||
+    result.conditional_cost_min.hybrid !== result.conditional_cost_min.physics;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <RouteHeading
         title="AI Forecast Lab"
-        subtitle="Inspect model reliability, marginal training support, locked policy gate, and global Phase 5 reference"
+        subtitle="Active model selection, marginal support screening, model disagreement, and benchmark evidence"
         actions={
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+            className="inline-flex min-h-[40px] items-center rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-1.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
           >
             Back to Operations
           </Link>
@@ -307,41 +319,41 @@ export const ForecastLabPage: React.FC = () => {
       {isStale && (
         <div
           role="status"
-          className="rounded-[var(--radius-control)] border border-[#E9C98E] bg-[var(--warning-soft)] px-4 py-2.5 text-sm font-medium text-[var(--warning)]"
+          className="rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] px-4 py-2.5 text-sm font-medium text-[var(--warning)]"
         >
-          Viewing stale forecast from {lastRun.evaluated_at_utc}. Return to Operations to run the updated draft.
+          Viewing stale forecast from {formatUtcTimestamp(lastRun.evaluated_at_utc)}. Return to Operations to run the updated draft.
         </div>
       )}
 
-      {/* OOD Physics fallback banner when outside support */}
+      {/* 1. Active model & support status */}
       {isOod ? (
         <section
           role="region"
           aria-label="Out of training support fallback notice"
-          className="rounded-[var(--radius-panel)] border border-[#E9C98E] bg-[var(--warning-soft)] p-5 text-[var(--warning)]"
+          className="rounded-[var(--radius-panel)] border border-[var(--warning-line)] bg-[var(--warning-soft)] p-4 sm:p-5 text-[var(--ink)]"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--warning)]" aria-hidden="true" />
               <div>
                 <h2 className="text-base font-semibold text-[var(--ink)]">
                   Physics fallback active: AI outputs are research only
                 </h2>
                 <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                  {result.outside_training_marginal_range.length} input feature(s) fall outside marginal F15 training bounds:{' '}
+                  {result.outside_training_marginal_range.length} input feature(s) exceed F15 marginal min/max training bounds:{' '}
                   <span className="font-mono-id font-semibold text-[var(--ink)]">
                     {result.outside_training_marginal_range.join(', ')}
                   </span>
-                  . Policy switching and AI alert rescue are disabled by the frozen Phase 6 gate.
+                  . Policy switching and AI rescue are locked out; marginal range screening is a heuristic check, not validated OOD detection.
                 </p>
               </div>
             </div>
-            <StatusBadge tone="warning">research_only_outside_training_support</StatusBadge>
+            <span className="font-mono-id rounded-[var(--radius-badge)] border border-[var(--warning-line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--warning)]">
+              {result.ai_advisory_status}
+            </span>
           </div>
-          <Disclosure
-            title="Inspect violating features vs training bounds"
-            className="mt-3"
-          >
+
+          <Disclosure title="Inspect violating features vs F15 marginal bounds" className="mt-3">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
@@ -375,15 +387,15 @@ export const ForecastLabPage: React.FC = () => {
           </Disclosure>
         </section>
       ) : (
-        <section className="panel-surface flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <section className="panel-surface flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand)]" aria-hidden="true" />
             <div>
               <h2 className="text-base font-semibold text-[var(--ink)]">
-                Inside marginal F15 training support ({result.ai_advisory_status})
+                Active predictor: {activeModelLabel} · Inside F15 marginal bounds
               </h2>
               <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                Marginal min/max screening only; not a certified model reliability guarantee or operational clearance.
+                0 / 20 marginal range violations (<span className="font-mono-id">{result.ai_advisory_status}</span>). Marginal screening is not validated OOD detection or operational authorization; Actual remains HOLD.
               </p>
             </div>
           </div>
@@ -391,66 +403,96 @@ export const ForecastLabPage: React.FC = () => {
         </section>
       )}
 
-      {/* Top 3-card reliability summary (Uncalibrated score kept directly beside label) */}
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="panel-surface p-4">
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">4 h t0 Risk Alert</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <StatusBadge tone={result.risk4.physics_alert ? 'danger' : 'neutral'}>
-              Physics: {result.risk4.physics_alert ? 'ALERT' : 'Clear'}
-            </StatusBadge>
-            <StatusBadge tone={result.risk4.guarded_alert ? 'danger' : 'neutral'}>
-              Guarded: {result.risk4.guarded_alert ? 'ALERT' : 'Clear'}
-            </StatusBadge>
+      {/* 2. Why it was chosen: Active predictor, risk screening, demoted uncalibrated score & model disagreement */}
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="panel-surface p-4 lg:col-span-7">
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--line)] pb-3">
+            <div>
+              <p className="text-xs font-semibold text-[var(--ink-muted)]">Why this model &amp; alert state were chosen</p>
+              <h3 className="mt-0.5 text-base font-semibold text-[var(--ink)]">{activeModelLabel}</h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <StatusBadge tone={result.risk4.physics_alert ? 'danger' : 'neutral'}>
+                Physics: {formatAlertState(result.risk4.physics_alert)}
+              </StatusBadge>
+              <StatusBadge tone={result.risk4.guarded_alert ? 'danger' : 'neutral'}>
+                Guarded: {formatAlertState(result.risk4.guarded_alert)}
+              </StatusBadge>
+            </div>
           </div>
-          <p className="mt-2 text-xs text-[var(--ink-secondary)]">
-            AI rescue used: <strong>{result.risk4.ai_rescue_used ? 'Yes' : 'No'}</strong> (rescue threshold{' '}
-            {schema.locked_policy.rescue_threshold.toFixed(2)}; never cancels Physics alert).
-          </p>
+
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="subtle-surface p-3 text-xs">
+              <p className="font-semibold text-[var(--ink)]">Policy gate &amp; rescue summary</p>
+              <p className="mt-1 text-[var(--ink-secondary)]">
+                Guarded option:{' '}
+                <strong className="text-[var(--brand)]">{OPTION_LABELS[result.guarded_sandbox_option]}</strong>.{' '}
+                {result.ai_policy_switch
+                  ? 'All four locked policy checks passed.'
+                  : isOod
+                    ? 'Locked out because inputs fall outside F15 marginal bounds.'
+                    : 'Physics selection retained by locked Phase 6 gate.'}
+              </p>
+              <p className="mt-1 text-[var(--ink-muted)]">
+                AI rescue used: <strong>{result.risk4.ai_rescue_used ? 'Yes' : 'No'}</strong> · &quot;No 4 h alert&quot; never implies operational clearance or no risk beyond 4 h.
+              </p>
+            </div>
+
+            <div className="subtle-surface p-3 text-xs">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-semibold text-[var(--ink)]">Uncalibrated model score</span>
+                <span className="tabular-nums text-base font-semibold text-[var(--pure-ml)]">
+                  {formatScore(result.risk4.ai_score_uncalibrated_research)}
+                </span>
+              </div>
+              <p className="mt-1 text-[var(--ink-secondary)]">
+                Raw LightGBM t0 classifier output (research only; not probability or confidence %).
+              </p>
+              <p className="mt-1 text-[var(--ink-muted)]">
+                Frozen thresholds: rescue {schema.locked_policy.rescue_threshold.toFixed(2)}, balanced{' '}
+                {schema.locked_policy.balanced_threshold.toFixed(3)} (never cancels Physics alert).
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="panel-surface p-4">
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">
-            Uncalibrated model score (0 to 1, not probability)
-          </p>
-          <p className="tabular-nums mt-1 text-[32px] font-semibold leading-tight text-[var(--pure-ml)]">
-            {formatScore(result.risk4.ai_score_uncalibrated_research)}
-          </p>
-          <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-            Raw LightGBM t0 classifier output; never interpret as calibrated failure probability or confidence %.
-          </p>
-        </div>
-
-        <div className="panel-surface p-4">
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Model conditional picks &amp; disagreement</p>
-          <dl className="mt-2 space-y-1 text-xs">
-            <div className="flex justify-between">
-              <dt className="text-[var(--ink-secondary)]">Physics min cost:</dt>
+        <div className="panel-surface p-4 lg:col-span-5">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+            <div>
+              <p className="text-xs font-semibold text-[var(--ink-muted)]">Model disagreement (conditional min cost)</p>
+              <h3 className="mt-0.5 text-base font-semibold text-[var(--ink)]">
+                {hasDisagreement ? 'Models disagree on lowest proxy cost' : 'All three models pick the same option'}
+              </h3>
+            </div>
+            {isOod && <StatusBadge tone="warning">AI research only</StatusBadge>}
+          </div>
+          <dl className="mt-3 space-y-2 text-xs">
+            <div className="flex items-center justify-between">
+              <dt className="text-[var(--ink-secondary)]">Physics (primary predictor)</dt>
               <dd className="font-semibold text-[var(--physics)]">
-                {OPTION_SHORT_LABELS[result.conditional_cost_min.physics]}
+                {OPTION_LABELS[result.conditional_cost_min.physics]}
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-[var(--ink-secondary)]">Pure ML min cost:</dt>
+            <div className="flex items-center justify-between">
+              <dt className="text-[var(--ink-secondary)]">Pure ML (research only)</dt>
               <dd className="font-semibold text-[var(--pure-ml)]">
-                {OPTION_SHORT_LABELS[result.conditional_cost_min.pure_ml]}
+                {OPTION_LABELS[result.conditional_cost_min.pure_ml]}
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-[var(--ink-secondary)]">Hybrid min cost:</dt>
+            <div className="flex items-center justify-between">
+              <dt className="text-[var(--ink-secondary)]">Hybrid (research only)</dt>
               <dd className="font-semibold text-[var(--hybrid)]">
-                {OPTION_SHORT_LABELS[result.conditional_cost_min.hybrid]}
+                {OPTION_LABELS[result.conditional_cost_min.hybrid]}
               </dd>
             </div>
           </dl>
-          <p className="mt-2 text-xs font-medium text-[var(--ink)]">
-            Guarded pick: {OPTION_LABELS[result.guarded_sandbox_option]} (Switch:{' '}
-            {result.ai_policy_switch ? 'Applied' : 'Not applied'})
+          <p className="mt-3 border-t border-[var(--line)] pt-2 text-xs text-[var(--ink-muted)]">
+            Policy switch: <strong>{result.ai_policy_switch ? 'Applied' : 'Not applied'}</strong> · Actual decision remains HOLD.
           </p>
         </div>
       </section>
 
-      {/* Main Radix Tabs */}
+      {/* 3 & 4. Comparison & Evidence Tabs */}
       <Tabs.Root defaultValue="comparison" className="space-y-4">
         <Tabs.List
           aria-label="AI Forecast Lab sections"
@@ -471,15 +513,15 @@ export const ForecastLabPage: React.FC = () => {
           ))}
         </Tabs.List>
 
-        <Tabs.Content value="comparison" className="space-y-5">
+        <Tabs.Content value="comparison" className="space-y-4">
           <ChartFrame
             title={`Physics vs Pure ML vs Hybrid (${OPTION_LABELS[selectedOption]})`}
-            caption="Horizontal comparison of predicted targets for the selected option, overlaid against Physics 90th-percentile validation residual ranges."
+            caption={`Predicted targets for the selected option overlaid against Physics ${RESIDUAL_RANGE_NOTE}.`}
             sourceFootnote={`Source: Frozen Phase 6 inference run ${lastRun.run_id}. ${
-              isOod ? 'Out of training support: Pure ML and Hybrid values are research-only estimates.' : 'In marginal support.'
+              isOod ? 'Out of training support: Pure ML and Hybrid values are research-only estimates.' : 'Inside F15 marginal bounds.'
             }`}
             option={comparisonOption}
-            height={290}
+            height={280}
             headerActions={
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select option to plot">
                 {OPTION_ORDER.map((optId) => (
@@ -488,10 +530,10 @@ export const ForecastLabPage: React.FC = () => {
                     type="button"
                     aria-pressed={selectedOption === optId}
                     onClick={() => setSelectedOption(optId)}
-                    className={`min-h-[38px] rounded-[var(--radius-control)] border px-3 py-1.5 text-xs font-semibold ${
+                    className={`min-h-[36px] rounded-[var(--radius-control)] border px-3 py-1 text-xs font-semibold ${
                       selectedOption === optId
                         ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]'
-                        : 'border-[var(--control-line)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                        : 'border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
                     }`}
                   >
                     {OPTION_SHORT_LABELS[optId]}
@@ -507,11 +549,18 @@ export const ForecastLabPage: React.FC = () => {
                 </span>
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
                   <span className="inline-block h-2.5 w-4 rounded-sm bg-[var(--pure-ml)]" aria-hidden="true" />
-                  Pure ML {isOod ? '(research only)' : ''}
+                  Pure ML (research only)
                 </span>
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
                   <span className="inline-block h-2.5 w-4 rounded-sm bg-[var(--hybrid)]" aria-hidden="true" />
-                  Hybrid {isOod ? '(research only)' : ''}
+                  Hybrid (research only)
+                </span>
+                <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-secondary)]">
+                  <span
+                    className="inline-block h-3 w-5 rounded border border-[rgba(8,120,138,0.28)] bg-[rgba(8,120,138,0.08)]"
+                    aria-hidden="true"
+                  />
+                  Physics {RESIDUAL_RANGE_NOTE}
                 </span>
               </>
             }
@@ -521,9 +570,9 @@ export const ForecastLabPage: React.FC = () => {
                   <tr>
                     <th className="px-3 py-2 font-semibold">Target</th>
                     <th className="px-3 py-2 font-semibold">Physics</th>
-                    <th className="px-3 py-2 font-semibold">Pure ML</th>
-                    <th className="px-3 py-2 font-semibold">Hybrid</th>
-                    <th className="px-3 py-2 font-semibold">Physics residual band</th>
+                    <th className="px-3 py-2 font-semibold">Pure ML (research)</th>
+                    <th className="px-3 py-2 font-semibold">Hybrid (research)</th>
+                    <th className="px-3 py-2 font-semibold">Physics synth. residual range</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -566,19 +615,26 @@ export const ForecastLabPage: React.FC = () => {
             }
           />
 
-          <section className="panel-surface p-5 sm:p-6">
+          <section className="panel-surface p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-[var(--ink)]">All 4 options: raw model output matrix</h2>
+              <div>
+                <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+                  All 4 options: raw model output matrix
+                </h2>
+                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  Targets at 24.00 h are explicitly labelled (capped). Costs are illustrative proxies only.
+                </p>
+              </div>
               {isOod && <StatusBadge tone="warning">Pure ML &amp; Hybrid columns: Research only (OOD)</StatusBadge>}
             </div>
-            <div className="mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
-              <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+            <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
+              <table className="w-full min-w-[820px] border-collapse text-left text-xs">
                 <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                   <tr>
                     <th className="px-3 py-2.5 font-semibold">Option</th>
-                    <th className="px-3 py-2.5 font-semibold">Physics full / rel / blk</th>
-                    <th className="px-3 py-2.5 font-semibold">Pure ML full / rel / blk</th>
-                    <th className="px-3 py-2.5 font-semibold">Hybrid full / rel / blk</th>
+                    <th className="px-3 py-2.5 font-semibold">Physics (full / release / blocked)</th>
+                    <th className="px-3 py-2.5 font-semibold">Pure ML (research)</th>
+                    <th className="px-3 py-2.5 font-semibold">Hybrid (research)</th>
                     <th className="px-3 py-2.5 text-right font-semibold">Physics Cost</th>
                     <th className="px-3 py-2.5 text-right font-semibold">Pure ML Cost</th>
                     <th className="px-3 py-2.5 text-right font-semibold">Hybrid Cost</th>
@@ -589,15 +645,15 @@ export const ForecastLabPage: React.FC = () => {
                     <tr key={opt.option} className="border-t border-[var(--line)]">
                       <td className="px-3 py-2.5 font-semibold text-[var(--ink)]">{OPTION_LABELS[opt.option]}</td>
                       <td className="tabular-nums px-3 py-2.5">
-                        {opt.physics_full_h.toFixed(2)} / {opt.physics_release_h.toFixed(2)} /{' '}
+                        {formatHorizonHours(opt.physics_full_h)} / {formatHorizonHours(opt.physics_release_h)} /{' '}
                         {opt.physics_blocked_h.toFixed(2)} h
                       </td>
                       <td className="tabular-nums px-3 py-2.5 text-[var(--pure-ml)]">
-                        {opt.pure_ml_full_h.toFixed(2)} / {opt.pure_ml_release_h.toFixed(2)} /{' '}
+                        {formatHorizonHours(opt.pure_ml_full_h)} / {formatHorizonHours(opt.pure_ml_release_h)} /{' '}
                         {opt.pure_ml_blocked_h.toFixed(2)} h
                       </td>
                       <td className="tabular-nums px-3 py-2.5 text-[var(--hybrid)]">
-                        {opt.hybrid_full_h.toFixed(2)} / {opt.hybrid_release_h.toFixed(2)} /{' '}
+                        {formatHorizonHours(opt.hybrid_full_h)} / {formatHorizonHours(opt.hybrid_release_h)} /{' '}
                         {opt.hybrid_blocked_h.toFixed(2)} h
                       </td>
                       <td className="tabular-nums px-3 py-2.5 text-right font-semibold">
@@ -617,9 +673,9 @@ export const ForecastLabPage: React.FC = () => {
           </section>
         </Tabs.Content>
 
-        <Tabs.Content value="support" className="space-y-5">
-          <section className="panel-surface p-5 sm:p-6">
-            <h2 className="text-lg font-semibold text-[var(--ink)]">Locked Phase 6 policy gate conditions</h2>
+        <Tabs.Content value="support" className="space-y-4">
+          <section className="panel-surface p-4 sm:p-5">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">Locked Phase 6 policy gate conditions</h2>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               Policy parameters frozen in <span className="font-mono-id">engine/locked_policy.json</span>. Switching from Physics occurs only when all checks pass.
             </p>
@@ -654,7 +710,7 @@ export const ForecastLabPage: React.FC = () => {
               </div>
             </div>
 
-            <h3 className="mt-6 text-sm font-semibold text-[var(--ink)]">
+            <h3 className="mt-5 text-sm font-semibold text-[var(--ink)]">
               20-feature marginal training range audit
             </h3>
             <div className="mt-2 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
@@ -700,12 +756,12 @@ export const ForecastLabPage: React.FC = () => {
         <Tabs.Content value="shap" className="space-y-4">
           <div
             role="note"
-            className="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-[#B7DDE3] bg-[var(--brand-soft)] px-4 py-3 text-xs text-[var(--brand)]"
+            className="flex items-start gap-2.5 rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] px-4 py-3 text-xs text-[var(--brand)]"
           >
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
               <strong>Global Phase 5 aggregate reference only:</strong> mean |SHAP| values below come from{' '}
-              <span className="font-mono-id">evidence/phase5/shap_importance.csv</span> across the Phase 5 test set. They do not represent per-run attribution for the current scenario.
+              <span className="font-mono-id">evidence/phase5/shap_importance.csv</span> across the Phase 5 test set. This is not a per-run explanation for the current scenario, and no per-run attribution is fabricated.
             </span>
           </div>
 
@@ -716,10 +772,10 @@ export const ForecastLabPage: React.FC = () => {
           {shapData && (
             <ChartFrame
               title="Phase 5 global feature importance (top 15 by mean |SHAP|)"
-              caption="Magnitude of global LightGBM contribution in hours across Phase 5 synthetic evaluation."
+              caption="Aggregate LightGBM feature contribution magnitude in hours across the Phase 5 synthetic evaluation set."
               sourceFootnote="Source: evidence/phase5/shap_importance.csv (22 model features, unit: mean |SHAP| hours)."
               option={shapChartOption}
-              height={420}
+              height={400}
               fallbackTable={
                 <table className="w-full border-collapse text-left text-xs">
                   <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">

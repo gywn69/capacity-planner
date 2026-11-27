@@ -121,9 +121,15 @@ const PrecisionField: React.FC<NumericFieldProps> = ({
 
 interface ScenarioEditorBodyProps {
   onRunAndClose?: () => void;
+  hideRunButton?: boolean;
+  runButtonLabel?: string;
 }
 
-export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({ onRunAndClose }) => {
+export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({
+  onRunAndClose,
+  hideRunButton = false,
+  runButtonLabel = 'Run forecast',
+}) => {
   const {
     schema,
     draftParams,
@@ -162,7 +168,7 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({ onRunAnd
       {validationError && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[#E7B6BC] bg-[var(--danger-soft)] p-3 text-xs font-medium text-[var(--danger)]"
+          className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] p-3 text-xs font-medium text-[var(--danger)]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{validationError}</span>
@@ -173,7 +179,7 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({ onRunAnd
         const fields = basicFields.filter((f) => f.group === group);
         if (fields.length === 0 && group !== 'Metocean') return null;
         return (
-          <fieldset key={group} className="space-y-3 border-0 p-0 m-0">
+          <fieldset key={group} className="m-0 space-y-2.5 border-0 p-0">
             <legend className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
               {group}
             </legend>
@@ -249,21 +255,23 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({ onRunAnd
         </div>
       </Disclosure>
 
-      <div className="pt-1">
-        <button
-          type="button"
-          disabled={isRunning || Boolean(validationError)}
-          onClick={() => {
-            void runForecast().then(() => {
-              onRunAndClose?.();
-            });
-          }}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
-        >
-          <Play className="h-4 w-4" aria-hidden="true" />
-          <span>{isRunning ? 'Running Phase 6 engine...' : 'Run forecast'}</span>
-        </button>
-      </div>
+      {!hideRunButton && (
+        <div className="pt-1">
+          <button
+            type="button"
+            disabled={isRunning || Boolean(validationError)}
+            onClick={() => {
+              void runForecast().then(() => {
+                onRunAndClose?.();
+              });
+            }}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
+          >
+            <Play className="h-4 w-4" aria-hidden="true" />
+            <span>{isRunning ? 'Running Phase 6 engine...' : runButtonLabel}</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 };
@@ -271,14 +279,15 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({ onRunAnd
 export const ScenarioEditorSheet: React.FC<{
   open: boolean;
   onOpenChange: (open: boolean) => void;
-}> = ({ open, onOpenChange }) => (
+  triggerClassName?: string;
+}> = ({ open, onOpenChange, triggerClassName = '' }) => (
   <Dialog.Root open={open} onOpenChange={onOpenChange}>
     <Dialog.Trigger asChild>
       <button
         type="button"
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] xl:hidden"
+        className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)] ${triggerClassName}`}
       >
-        <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+        <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Edit scenario</span>
       </button>
     </Dialog.Trigger>
@@ -286,15 +295,15 @@ export const ScenarioEditorSheet: React.FC<{
       <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.35)]" />
       <Dialog.Content
         aria-describedby={undefined}
-        className="glass-surface fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col border-l p-5 shadow-[var(--shadow-overlay)] overflow-y-auto"
+        className="glass-surface fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col overflow-y-auto border-l p-5 shadow-[var(--shadow-overlay)]"
       >
-        <div className="flex items-center justify-between border-b border-[var(--line)] pb-3 mb-4">
+        <div className="mb-4 flex items-center justify-between border-b border-[var(--line)] pb-3">
           <div>
             <Dialog.Title className="text-base font-semibold text-[var(--ink)]">
-              Edit scenario inputs
+              Edit scenario inputs (20 keys)
             </Dialog.Title>
             <p className="text-xs text-[var(--ink-muted)]">
-              Draft changes retain precision and mark prior run stale until executed.
+              Draft changes retain exact precision and mark prior run stale until executed.
             </p>
           </div>
           <Dialog.Close asChild>
@@ -307,14 +316,17 @@ export const ScenarioEditorSheet: React.FC<{
             </button>
           </Dialog.Close>
         </div>
-        <ScenarioEditorBody onRunAndClose={() => onOpenChange(false)} />
+        <ScenarioEditorBody
+          onRunAndClose={() => onOpenChange(false)}
+          runButtonLabel="Apply & run forecast"
+        />
         <div className="mt-3">
           <Dialog.Close asChild>
             <button
               type="button"
-              className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+              className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
             >
-              Keep draft & close
+              Keep draft &amp; close
             </button>
           </Dialog.Close>
         </div>
