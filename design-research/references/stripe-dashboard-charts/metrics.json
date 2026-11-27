@@ -1,0 +1,445 @@
+{
+  "slug": "stripe-dashboard-charts",
+  "requested_url": "https://support.stripe.com/questions/dashboard-home-page-charts-for-business-insights",
+  "final_url": "https://support.stripe.com/questions/dashboard-home-page-charts-for-business-insights",
+  "accessed_at_utc": "2026-11-27T15:07:32.988307+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "Dashboard home page charts for business insights : Stripe: Help & Support",
+  "desktop": {
+    "title": "Dashboard home page charts for business insights : Stripe: Help & Support",
+    "textLength": 3586,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 3070
+    },
+    "loadedFonts": [
+      {
+        "family": "Segoe UI",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Segoe UI",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Segoe UI",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Segoe UI",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "Docs APIs & SDKs Create account Sign in Dashboard home page charts for",
+        "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Ubuntu, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "normal",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(60, 66, 87)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "rect": {
+          "w": 1440,
+          "h": 3070
+        }
+      },
+      "h1": [
+        {
+          "tag": "h1",
+          "text": "Dashboard home page charts for business insights",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": "32px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 32
+          }
+        }
+      ],
+      "h2": [
+        {
+          "tag": "h2",
+          "text": "Important notes about home charts",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": "32px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 32
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "Customize the date range",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "24px",
+          "fontWeight": "400",
+          "lineHeight": "32px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 32
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "Related articles",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 24
+          }
+        }
+      ],
+      "h3": [
+        {
+          "tag": "h3",
+          "text": "Automatic Rounding of Units",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": "28px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 28
+          }
+        }
+      ],
+      "p": [
+        {
+          "tag": "p",
+          "text": "The Stripe Dashboard, has various charts that provide a quick look at ",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 72
+          }
+        },
+        {
+          "tag": "p",
+          "text": "To see all available charts and data available, click Add or Edit to r",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 72
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Change the date range for the charts on your Dashboard:",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(26, 44, 68)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 616,
+            "h": 24
+          }
+        }
+      ],
+      "code": [],
+      "navLink": [
+        {
+          "tag": "a",
+          "text": "",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(83, 58, 253)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 175,
+            "h": 25
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Docs",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(83, 58, 253)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 30,
+            "h": 19
+          }
+        },
+        {
+          "tag": "a",
+          "text": "APIs & SDKs",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(83, 58, 253)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 89,
+            "h": 19
+          }
+        }
+      ],
+      "button": [
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(65, 69, 82)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 22,
+            "h": 36
+          }
+        },
+        {
+          "tag": "button",
+          "text": "Yes",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(60, 66, 87)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 36,
+            "h": 28
+          }
+        },
+        {
+          "tag": "button",
+          "text": "No",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(60, 66, 87)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 35,
+            "h": 28
+          }
+        }
+      ],
+      "th": [],
+      "td": []
+    },
+    "surfaces": {
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "colorScheme": "normal",
+      "topBackgrounds": [
+        [
+          "rgb(255, 255, 255)",
+          6
+        ],
+        [
+          "rgb(247, 250, 252)",
+          3
+        ],
+        [
+          "rgb(84, 111, 208)",
+          1
+        ],
+        [
+          "rgb(164, 218, 252)",
+          1
+        ],
+        [
+          "rgb(19, 31, 65)",
+          1
+        ]
+      ],
+      "topBorders": [
+        [
+          "2px solid rgb(227, 232, 238) | r=0px",
+          1
+        ]
+      ],
+      "boxShadows": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 1px 1px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.08) 0px 2px 5px 0px",
+        "rgb(227, 232, 238) 0px 1px 0px 0px inset"
+      ],
+      "backdropFilters": []
+    },
+    "rootVars": {},
+    "layout": {
+      "headerHeightPx": 36,
+      "sidebarWidthPx": null,
+      "mainRect": {
+        "w": 616,
+        "h": 2048,
+        "padding": "0px"
+      },
+      "visibleNavLinkCount": 10
+    },
+    "tables": [],
+    "inputs": [
+      {
+        "tag": "input",
+        "type": "search",
+        "h": 36,
+        "fontSize": "14px",
+        "borderRadius": "4px",
+        "border": "0px none rgb(60, 66, 87)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": []
+    }
+  },
+  "interactions": {
+    "navLink": {
+      "before": {
+        "text": "",
+        "color": "rgb(83, 58, 253)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(83, 58, 253)",
+        "outline": "rgb(83, 58, 253) none 0px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(83, 58, 253)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(83, 58, 253)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(83, 58, 253) none 0px",
+        "outlineOffset": "1px",
+        "boxShadow": "none",
+        "border": "rgb(83, 58, 253)"
+      }
+    },
+    "button": {
+      "before": {
+        "text": "",
+        "color": "rgb(65, 69, 82)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(65, 69, 82)",
+        "outline": "rgb(65, 69, 82) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(65, 69, 82)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(65, 69, 82)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(65, 69, 82) none 3px",
+        "outlineOffset": "0px",
+        "boxShadow": "none",
+        "border": "rgb(65, 69, 82)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 3917,
+    "headerHeightPx": 80,
+    "visibleNavLinks": 7
+  }
+}

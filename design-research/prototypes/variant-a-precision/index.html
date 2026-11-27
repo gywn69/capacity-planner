@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variant A: Precision | Capacity Planner Operations</title>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../shared/ops-base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <button type="button" id="open-nav-btn" class="mobile-nav-btn" aria-label="Open navigation menu">Menu</button>
+        <span class="wordmark">Capacity Planner</span>
+        <span class="scope-tag">North Sea Daylight · Phase 6 Locked</span>
+      </div>
+      <div class="status-cluster">
+        <span class="badge badge-warning">Synthetic sandbox</span>
+        <span class="badge badge-danger">Actual decision: HOLD</span>
+        <span id="header-preset-label" class="preset-chip">In-Support Synthetic Case (F15-Derived)</span>
+        <span id="header-run-time" class="run-stamp tabular-nums">Run 14:40:00 UTC</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell-frame">
+    <aside class="left-rail" aria-label="Workspace navigation">
+      <nav>
+        <p class="nav-group-label">Work</p>
+        <ul class="nav-list">
+          <li><a href="#operations" class="nav-item active" aria-current="page">Operations</a></li>
+          <li><a href="../index.html#forecast-note" class="nav-item">AI Forecast Lab</a></li>
+          <li><a href="../index.html#decisions-note" class="nav-item">Decisions &amp; HSSE</a></li>
+        </ul>
+        <p class="nav-group-label">Context</p>
+        <ul class="nav-list">
+          <li><a href="../index.html#geology-note" class="nav-item">Geology</a></li>
+          <li><a href="../index.html#metocean-note" class="nav-item">Offshore Metocean</a></li>
+        </ul>
+        <p class="nav-group-label">Research</p>
+        <ul class="nav-list">
+          <li><a href="../index.html#evidence-note" class="nav-item">Evidence Center</a></li>
+        </ul>
+      </nav>
+      <div class="rail-footer">
+        <button type="button" id="engine-details-toggle" class="engine-toggle" aria-expanded="false">
+          <span>Engine details</span>
+          <span>+</span>
+        </button>
+        <div id="engine-details-panel" class="engine-meta" hidden>
+          <div><span>Engine</span><span class="font-mono-id">phase6-locked</span></div>
+          <div><span>Horizon</span><span class="tabular-nums">24 h (15 min)</span></div>
+          <div><span>Checksums</span><span class="ok-txt">10/10 Verified</span></div>
+          <div><span>Model SHA</span><span id="engine-sha-short" class="font-mono-id">...</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-col">
+      <div class="route-head">
+        <div>
+          <h1>Operations</h1>
+          <p class="route-sub">Scenario planning · 24 h capped horizon · Synthetic sandbox (no live rig telemetry)</p>
+        </div>
+        <button type="button" data-run-forecast class="btn btn-primary desktop-only-btn">Run forecast</button>
+      </div>
+
+      <section class="toolbar" aria-label="Scenario preset and input controls">
+        <div class="toolbar-left">
+          <label for="preset-select" class="toolbar-label">Preset</label>
+          <select id="preset-select" class="select-ctrl"></select>
+          <button type="button" id="load-preset-btn" class="btn btn-secondary">Load preset</button>
+          <span id="draft-state-badge" class="badge badge-neutral">Matches last run</span>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" data-open-editor class="btn btn-secondary">Edit scenario (20)</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          <button type="button" id="open-import-btn" class="btn btn-secondary">Import JSON</button>
+        </div>
+      </section>
+
+      <div id="action-note-banner" class="alert-banner brand" role="status" hidden>
+        <span id="action-note-msg"></span>
+        <button type="button" id="dismiss-note-btn" class="btn-link">Dismiss</button>
+      </div>
+
+      <div id="forecast-error-banner" class="alert-banner danger" role="alert" hidden>
+        <span id="forecast-error-msg"></span>
+      </div>
+
+      <div id="stale-banner" class="alert-banner warning" role="status" hidden>
+        <span id="stale-banner-msg"></span>
+        <button type="button" data-run-forecast class="btn btn-warn">Run updated draft</button>
+      </div>
+
+      <!-- Hairline-divided Precision Risk & Metric Strip -->
+      <section class="surface-box" aria-label="Scenario risk summary">
+        <div class="risk-top">
+          <div class="risk-copy">
+            <div class="badge-row">
+              <span id="alert-state-badge" class="badge badge-danger">4 h alert active</span>
+              <span id="support-state-badge" class="badge badge-neutral">Inside F15 marginal bounds</span>
+            </div>
+            <h2 id="risk-headline" class="risk-title">Storage projected to fill before first simulated discharge</h2>
+            <p id="risk-subline" class="risk-sub"></p>
+          </div>
+          <div class="fill-meter">
+            <div class="fill-head">
+              <span>Synthetic fill</span>
+              <span id="fill-ratio-text" class="tabular-nums">8.46 / 13.00 m3</span>
+            </div>
+            <div id="fill-progressbar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-label="Synthetic fill ratio">
+              <div id="fill-progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="fill-pct-text" class="fill-note"></p>
+          </div>
+        </div>
+
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <p class="m-label">Time to full (no transfer)</p>
+            <p id="kpi-full-val" class="m-value physics">0.95 h</p>
+            <p id="kpi-full-band" class="m-sub"></p>
+          </div>
+          <div class="metric-cell">
+            <p class="m-label">First simulated discharge</p>
+            <p id="kpi-release-val" class="m-value discharge">8.50 h</p>
+            <p id="kpi-release-band" class="m-sub"></p>
+          </div>
+          <div class="metric-cell">
+            <p class="m-label">Blocked inflow equiv.</p>
+            <p id="kpi-blocked-val" class="m-value">20.39 h</p>
+            <p class="m-sub">Rejected inflow / rate (not rig NPT)</p>
+          </div>
+          <div class="metric-cell">
+            <p class="m-label">Guarded sandbox pick</p>
+            <p id="kpi-pick-val" class="m-value pick">Reserve +2 m3 capacity</p>
+            <p id="kpi-pick-sub" class="m-sub"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Chart Panel -->
+      <section class="surface-box chart-box" aria-label="Event comparison timeline">
+        <div class="panel-head">
+          <div>
+            <h2>Event comparison timeline (0 to 24 h horizon)</h2>
+            <p class="panel-cap">Frozen Phase 6 physics estimates across the four matched options. Time to full assumes zero transfer; first discharge requires planned ETA + 1.5 h setup inside hypothetical weather limits.</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="toggle-bands-btn" class="btn btn-sm" aria-pressed="true">Hide residual ranges</button>
+            <button type="button" id="toggle-chart-table-btn" class="btn btn-sm" aria-pressed="false">Data table</button>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><span class="swatch-circle" aria-hidden="true"></span>Time to full (no transfer)</span>
+          <span class="legend-item"><span class="swatch-diamond" aria-hidden="true"></span>First simulated discharge</span>
+          <span id="legend-residual-items" class="legend-group">
+            <span class="legend-item muted"><span class="swatch-band-full" aria-hidden="true"></span>Full 90th synth. residual range</span>
+            <span class="legend-item muted"><span class="swatch-band-rel" aria-hidden="true"></span>Discharge 90th synth. residual range</span>
+          </span>
+        </div>
+
+        <div id="timeline-canvas" class="chart-canvas" role="img" aria-label="Four-lane event comparison timeline from 0 to 24 hours"></div>
+        <div id="timeline-fallback" class="table-scroll" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th class="num">Time to full</th>
+                <th class="num">Full residual range</th>
+                <th class="num">First discharge</th>
+                <th class="num">Discharge residual range</th>
+              </tr>
+            </thead>
+            <tbody id="timeline-fallback-tbody"></tbody>
+          </table>
+        </div>
+        <p class="panel-foot">Source: Frozen Phase 6 discrete simulator (15-min step, 24 h cap). Residual bars show 90th-percentile synthetic validation residual range; not a confidence interval (+/-2.95 h full, +/-14.00 h release).</p>
+      </section>
+
+      <!-- Guarded Pick Strip -->
+      <section class="callout-strip" aria-label="Locked policy selection">
+        <div>
+          <p id="guarded-summary-title" class="callout-title"></p>
+          <p id="guarded-summary-sub" class="callout-sub"></p>
+        </div>
+        <a href="../index.html#decisions-note" class="btn btn-brand-soft">Compare Pareto &amp; HSSE</a>
+      </section>
+
+      <!-- Response Comparison Table -->
+      <section class="surface-box table-box" aria-label="Response comparison">
+        <div class="panel-head">
+          <div>
+            <h2>Response comparison (4 matched options)</h2>
+            <p class="panel-cap">Signed delta = option minus baseline (Baseline delta is 0.00 M IDR / 0.0 kg). Negative values show proxy reduction.</p>
+          </div>
+          <button type="button" id="open-mobile-table-btn" class="btn btn-sm mobile-table-btn">Full table</button>
+        </div>
+
+        <div class="desktop-table-wrap table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th class="num">Full (no transfer)</th>
+                <th class="num">First discharge</th>
+                <th class="num">Blocked equiv.</th>
+                <th class="num">Proxy Cost</th>
+                <th class="num">Delta Cost</th>
+                <th class="num">Proxy CO2</th>
+                <th class="num">Delta CO2</th>
+                <th>Actual</th>
+                <th class="num"><span class="sr-only">Expand details</span></th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="mobile-option-cards" class="mobile-opt-grid"></div>
+      </section>
+
+      <details class="disclosure-box">
+        <summary>
+          <span>Definitions &amp; scope guardrails</span>
+          <span class="sum-hint">Terminology &amp; 24 h cap</span>
+        </summary>
+        <ul class="disclosure-list">
+          <li><strong>Time to full (no transfer):</strong> Synthetic time to nominal cap assuming zero discharge, censored at the 24 h horizon.</li>
+          <li><strong>First simulated discharge:</strong> Earliest simulated transfer start after planned ETA + 1.5 h setup inside hypothetical weather limits, not full unloading.</li>
+          <li><strong>Blocked inflow equivalent:</strong> Potential inflow rejected while full divided by inflow rate; not rig NPT.</li>
+          <li><strong>Actual decision: HOLD:</strong> All outputs belong to a synthetic sandbox; actual HSSE clearance is unknown.</li>
+        </ul>
+      </details>
+    </main>
+  </div>
+
+  <!-- Mobile sticky primary action bar (<640px) -->
+  <div class="mobile-sticky-bar">
+    <button type="button" data-open-editor class="btn btn-secondary">Edit</button>
+    <button type="button" data-run-forecast class="btn btn-primary flex-1">Run forecast</button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-backdrop" class="modal-backdrop" hidden></div>
+  <aside id="mobile-nav-drawer" class="drawer-panel left" role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="mobile-nav-title">Capacity Planner</h2>
+        <p>Variant A: Precision</p>
+      </div>
+      <button type="button" data-close-nav class="icon-close-btn" aria-label="Close navigation menu">X</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="nav-list">
+        <li><a href="#operations" data-close-nav class="nav-item active">Operations</a></li>
+        <li><a href="../index.html#forecast-note" class="nav-item">AI Forecast Lab</a></li>
+        <li><a href="../index.html#decisions-note" class="nav-item">Decisions &amp; HSSE</a></li>
+        <li><a href="../index.html#geology-note" class="nav-item">Geology</a></li>
+        <li><a href="../index.html#metocean-note" class="nav-item">Offshore Metocean</a></li>
+        <li><a href="../index.html#evidence-note" class="nav-item">Evidence Center</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- 20-key Scenario Editor Drawer -->
+  <div id="editor-backdrop" class="modal-backdrop" hidden></div>
+  <section id="editor-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="editor-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="editor-title">Edit scenario inputs (20 keys)</h2>
+        <p>Exact floating-point draft precision preserved. Editing marks prior forecast stale.</p>
+      </div>
+      <button type="button" data-close-editor class="icon-close-btn" aria-label="Close scenario editor">X</button>
+    </div>
+    <div class="drawer-body">
+      <div class="editor-toolbar">
+        <button type="button" id="toggle-advanced-btn" class="btn btn-sm">Show all 20 keys</button>
+      </div>
+      <div id="editor-validation-error" class="alert-banner danger" role="alert" hidden></div>
+      <div id="editor-fields-container"></div>
+    </div>
+    <div class="drawer-foot">
+      <button type="button" data-close-editor class="btn btn-secondary">Close</button>
+      <button type="button" data-run-forecast class="btn btn-primary">Apply &amp; run forecast</button>
+    </div>
+  </section>
+
+  <!-- Import JSON Modal -->
+  <div id="import-backdrop" class="modal-backdrop" hidden></div>
+  <section id="import-dialog" class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="import-title" hidden>
+    <div class="dialog-head">
+      <div>
+        <h2 id="import-title">Import 20-key scenario JSON</h2>
+        <p>Accepts exact 20-key engine objects or exported snapshot files containing an "input" object.</p>
+      </div>
+      <button type="button" data-close-import class="icon-close-btn" aria-label="Close import dialog">X</button>
+    </div>
+    <form id="import-form">
+      <div class="dialog-body">
+        <label for="import-textarea" class="toolbar-label" style="display:block;margin-bottom:6px;">Paste JSON payload</label>
+        <textarea id="import-textarea" rows="8" class="import-textarea font-mono-id" placeholder='{"diam": 12.25, "rop": 18.4, ...}'></textarea>
+        <div id="import-error" class="alert-banner danger" role="alert" style="margin-top:10px;" hidden></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" data-close-import class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Validate &amp; load draft</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Mobile Full Table Modal -->
+  <div id="table-backdrop" class="modal-backdrop" hidden></div>
+  <section id="table-dialog" class="dialog-panel wide" role="dialog" aria-modal="true" aria-labelledby="table-modal-title" hidden>
+    <div class="dialog-head">
+      <div>
+        <h2 id="table-modal-title">Response comparison table (4 matched options)</h2>
+        <p>Signed delta = option minus baseline. Actual decision remains HOLD.</p>
+      </div>
+      <button type="button" data-close-table class="icon-close-btn" aria-label="Close full table">X</button>
+    </div>
+    <div class="dialog-body">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th class="num">Full</th>
+              <th class="num">Discharge</th>
+              <th class="num">Blocked</th>
+              <th class="num">Cost</th>
+              <th class="num">Delta Cost</th>
+              <th class="num">CO2</th>
+              <th class="num">Delta CO2</th>
+              <th>Actual</th>
+              <th class="num">More</th>
+            </tr>
+          </thead>
+          <tbody id="modal-comparison-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="/vendor/echarts.min.js"></script>
+  <script src="../shared/ops-core.js"></script>
+  <script>
+    window.CapacityOpsPrototype.mount({
+      variant: 'precision',
+      chartTheme: {
+        fontFamily: '"Geist Sans", system-ui, sans-serif',
+        ink: '#111827',
+        inkSecondary: '#475467',
+        inkMuted: '#616E80',
+        gridLine: '#E5E9F0',
+        lineStrong: '#C9D1DC',
+        physicsColor: '#0B6A7A',
+        dischargeColor: '#94600B',
+        dangerColor: '#A12A35',
+        fullBandFill: 'rgba(11, 106, 122, 0.12)',
+        fullBandStroke: 'rgba(11, 106, 122, 0.45)',
+        releaseBandFill: 'rgba(148, 96, 11, 0.11)',
+        releaseBandStroke: 'rgba(148, 96, 11, 0.45)',
+        bandRadius: 2,
+        showAlertZoneBand: false,
+      },
+    });
+  </script>
+</body>
+</html>

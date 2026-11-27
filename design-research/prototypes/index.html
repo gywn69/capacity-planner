@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capacity Planner V2.3 | Design Research &amp; Variant Launcher</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --canvas: #F1F5F9;
+      --surface: #FFFFFF;
+      --line: #D6E0E9;
+      --ink: #13263A;
+      --ink-secondary: #40566C;
+      --brand: #086E80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    p { color: var(--ink-secondary); line-height: 1.55; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h2 { margin: 0; font-size: 17px; }
+    .card p { margin: 0; font-size: 13.5px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .notes {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .notes h3 { margin: 0 0 8px; font-size: 15px; }
+    .notes ul { margin: 0; padding-left: 18px; color: var(--ink-secondary); font-size: 13px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Capacity Planner V2.3: Isolated Design Research Prototypes</h1>
+    <p>All variants render identical frozen Phase 6 scenario data (F15 In-Support and F1C OOD), preserve Actual decision: HOLD, and remain strictly isolated from the main application until a design direction is selected.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h2>Variant A: Precision</h2>
+          <p>Linear + Vercel inspired. Geist Sans, flat hairline porcelain surfaces, zero panel shadows, hairline-divided KPI bar, Carbon-inspired table density.</p>
+        </div>
+        <a class="btn" href="./variant-a-precision/index.html">Open Variant A</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Variant B: Daylight Glass</h2>
+          <p>Apple HIG Materials + Stripe inspired. Inter Variable, dose-capped glass on header and toolbar only, elevated opaque outlook deck with prominent tabular metrics.</p>
+        </div>
+        <a class="btn" href="./variant-b-daylight-glass/index.html">Open Variant B</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Variant C: Spatial Intelligence</h2>
+          <p>Esri Living Atlas + Grafana Play inspired. IBM Plex Sans, compact 68px workstation rail, asymmetric 8/4 analytical timeline + telemetry envelope inspector split.</p>
+        </div>
+        <a class="btn" href="./variant-c-spatial-intelligence/index.html">Open Variant C</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Typography Benchmark</h2>
+          <p>Side-by-side controlled comparison of Inter Variable, Geist Sans, and IBM Plex Sans on identical Capacity Planner Operations content.</p>
+        </div>
+        <a class="btn" href="../typography-benchmark/index.html">Open Benchmark</a>
+      </article>
+    </div>
+
+    <section class="notes">
+      <h3>Other Workspace Routes (Unmodified in V2.1 Main App)</h3>
+      <ul>
+        <li id="forecast-note"><strong>AI Forecast Lab:</strong> Marginal training support audit, physics fallback, uncalibrated model score, aggregate SHAP reference.</li>
+        <li id="decisions-note"><strong>Decisions &amp; HSSE:</strong> Four-option Pareto comparison, signed deltas, sensitivity sandbox, 7-item HSSE checklist with HOLD invariant.</li>
+        <li id="geology-note"><strong>Geology:</strong> Volve 15/9-F-15 and F-1 C well-log viewer with conflict/uncovered bands and explicit rate calculator.</li>
+        <li id="metocean-note"><strong>Offshore Metocean:</strong> Synchronized ERA5 reanalysis time series, hypothetical weather limits, and offline graticule well map.</li>
+        <li id="evidence-note"><strong>Evidence Center:</strong> Phase 4/5/6 benchmarks, case timelines, source registry, and raw downloads.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

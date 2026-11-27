@@ -1,0 +1,543 @@
+{
+  "slug": "vercel-geist-typography",
+  "requested_url": "https://vercel.com/geist/typography",
+  "final_url": "https://vercel.com/geist/typography",
+  "accessed_at_utc": "2026-11-27T15:06:24.053046+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "Typography",
+  "desktop": {
+    "title": "Typography",
+    "textLength": 3765,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1425,
+      "clientWidth": 1440,
+      "scrollHeight": 3558
+    },
+    "loadedFonts": [
+      {
+        "family": "Geist Mono",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "GeistSans",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "Geist Design System Search Geist Ctrl K Select a display theme: system",
+        "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(23, 23, 23)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "rect": {
+          "w": 1425,
+          "h": 3558
+        }
+      },
+      "h1": [
+        {
+          "tag": "h1",
+          "text": "Typography",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "40px",
+          "fontWeight": "600",
+          "lineHeight": "48px",
+          "letterSpacing": "-2.4px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 862,
+            "h": 48
+          }
+        }
+      ],
+      "h2": [],
+      "h3": [
+        {
+          "tag": "h3",
+          "text": "Usage",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": "32px",
+          "letterSpacing": "-0.96px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 862,
+            "h": 32
+          }
+        },
+        {
+          "tag": "h3",
+          "text": "Headings",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": "32px",
+          "letterSpacing": "-0.96px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 862,
+            "h": 32
+          }
+        }
+      ],
+      "p": [
+        {
+          "tag": "p",
+          "text": "Geist Design System",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "letterSpacing": "-0.32px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 153,
+            "h": 24
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Rules of typesetting throughout the system.",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "20px",
+          "fontWeight": "400",
+          "lineHeight": "30px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 862,
+            "h": 30
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Our typography styles can be consumed as Tailwind classes. The classes",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 862,
+            "h": 48
+          }
+        }
+      ],
+      "code": [
+        {
+          "tag": "code",
+          "text": "font-size",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13.7143px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgb(242, 242, 242)",
+          "rect": {
+            "w": 83,
+            "h": 24
+          }
+        },
+        {
+          "tag": "code",
+          "text": "line-height",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13.7143px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgb(242, 242, 242)",
+          "rect": {
+            "w": 100,
+            "h": 24
+          }
+        }
+      ],
+      "navLink": [
+        {
+          "tag": "a",
+          "text": "Geist Design System",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 196,
+            "h": 27
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Next Introduction",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 127,
+            "h": 56
+          }
+        }
+      ],
+      "button": [
+        {
+          "tag": "button",
+          "text": "Search Geist Ctrl K",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 220,
+            "h": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "1",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\" 0",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(168, 168, 168)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 32,
+            "h": 20
+          }
+        },
+        {
+          "tag": "button",
+          "text": "2",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\" 0",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(168, 168, 168)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 32,
+            "h": 20
+          }
+        }
+      ],
+      "th": [
+        {
+          "tag": "th",
+          "text": "Example",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 542,
+            "h": 56
+          }
+        },
+        {
+          "tag": "th",
+          "text": "Class name",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(23, 23, 23)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 201,
+            "h": 56
+          }
+        }
+      ],
+      "td": [
+        {
+          "tag": "td",
+          "text": "Heading 72",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 542,
+            "h": 93
+          }
+        },
+        {
+          "tag": "td",
+          "text": "text-heading-72",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(77, 77, 77)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 201,
+            "h": 93
+          }
+        }
+      ]
+    },
+    "surfaces": {
+      "htmlBg": "rgb(250, 250, 250)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgb(255, 255, 255)",
+      "colorScheme": "light",
+      "topBackgrounds": [
+        [
+          "rgb(255, 255, 255)",
+          3
+        ],
+        [
+          "rgb(250, 250, 250)",
+          2
+        ],
+        [
+          "rgb(23, 23, 23)",
+          1
+        ]
+      ],
+      "topBorders": [
+        [
+          "1px solid rgb(235, 235, 235) | r=4px",
+          1
+        ],
+        [
+          "1px solid rgb(235, 235, 235) | r=8px",
+          1
+        ],
+        [
+          "1px solid rgb(235, 235, 235) | r=0px",
+          1
+        ]
+      ],
+      "boxShadows": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 2px 0px, rgb(250, 250, 250) 0px 0px 0px 1px",
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px"
+      ],
+      "backdropFilters": []
+    },
+    "rootVars": {
+      "--font-sans": "\"GeistSans\", \"GeistSans Fallback\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      "--font-mono": "\"Geist Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace"
+    },
+    "layout": {
+      "headerHeightPx": 65,
+      "sidebarWidthPx": 260,
+      "mainRect": {
+        "w": 1220,
+        "h": 3493,
+        "padding": "0px"
+      },
+      "visibleNavLinkCount": 2
+    },
+    "tables": [
+      {
+        "rows": 11,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "padding": "0px 8px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "tdStyle": {
+          "fontSize": "14px",
+          "padding": "10px 8px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 93
+      },
+      {
+        "rows": 4,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "padding": "0px 8px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "tdStyle": {
+          "fontSize": "14px",
+          "padding": "10px 8px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 56
+      },
+      {
+        "rows": 10,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "padding": "0px 8px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "tdStyle": {
+          "fontSize": "14px",
+          "padding": "10px 8px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 56
+      },
+      {
+        "rows": 8,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "padding": "0px 8px",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "tdStyle": {
+          "fontSize": "14px",
+          "padding": "10px 8px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 57
+      }
+    ],
+    "inputs": [],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": []
+    }
+  },
+  "interactions": {
+    "navLink": {
+      "before": {
+        "text": "Geist Design System",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(235, 235, 235)",
+        "outline": "rgb(23, 23, 23) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(235, 235, 235)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(16, 16, 16) auto 1px",
+        "outlineOffset": "1px",
+        "boxShadow": "none",
+        "border": "rgb(235, 235, 235)"
+      }
+    },
+    "button": {
+      "before": {
+        "text": "Search Geist\nCtrl\nK",
+        "color": "rgb(77, 77, 77)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(235, 235, 235)",
+        "outline": "rgb(77, 77, 77) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(77, 77, 77)",
+        "bg": "rgba(0, 0, 0, 0.05)",
+        "border": "rgb(201, 201, 201)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(16, 16, 16) none 1px",
+        "outlineOffset": "0px",
+        "boxShadow": "none",
+        "border": "rgb(201, 201, 201)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 375,
+    "clientWidth": 390,
+    "scrollHeight": 4768,
+    "headerHeightPx": 65,
+    "visibleNavLinks": 2
+  }
+}

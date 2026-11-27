@@ -1,0 +1,683 @@
+{
+  "slug": "carbon-data-table",
+  "requested_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications",
+  "final_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications",
+  "accessed_at_utc": "2026-11-27T15:08:02.901381+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "Data table | Carbon Design System",
+  "desktop": {
+    "title": "Data table | Carbon Design System",
+    "textLength": 9770,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 18179
+    },
+    "loadedFonts": [
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Serif",
+        "weight": "300",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Serif",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "Carbon Design System Employee login Search Getting started Building bl",
+        "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "\"liga\"",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(22, 22, 22)",
+        "backgroundColor": "rgb(244, 244, 244)",
+        "rect": {
+          "w": 1440,
+          "h": 18179
+        }
+      },
+      "h1": [
+        {
+          "tag": "h1",
+          "text": "Data table",
+          "fontFamily": "\"IBM Plex Serif\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", serif",
+          "fontSize": "53.6471px",
+          "fontWeight": "300",
+          "lineHeight": "62.7671px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 246,
+            "h": 63
+          }
+        }
+      ],
+      "h2": [
+        {
+          "tag": "h2",
+          "text": "Color",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": "40px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 525,
+            "h": 40
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "Typography",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": "40px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 525,
+            "h": 40
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "Structure",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": "40px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 525,
+            "h": 40
+          }
+        }
+      ],
+      "h3": [
+        {
+          "tag": "h3",
+          "text": "Table header",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "21.8824px",
+          "fontWeight": "400",
+          "lineHeight": "30.6353px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 525,
+            "h": 31
+          }
+        },
+        {
+          "tag": "h3",
+          "text": "Column header",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "21.8824px",
+          "fontWeight": "400",
+          "lineHeight": "30.6353px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 525,
+            "h": 31
+          }
+        }
+      ],
+      "p": [
+        {
+          "tag": "p",
+          "text": "Data tables are used to organize and display data efficiently. The dat",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "21.8824px",
+          "fontWeight": "400",
+          "lineHeight": "30.6353px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 525,
+            "h": 123
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Element",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 154,
+            "h": 20
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Property",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 154,
+            "h": 20
+          }
+        }
+      ],
+      "code": [
+        {
+          "tag": "code",
+          "text": "$layer",
+          "fontFamily": "\"IBM Plex Mono\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", monospace",
+          "fontSize": "12.25px",
+          "fontWeight": "400",
+          "lineHeight": "16.3333px",
+          "letterSpacing": "0.32px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgb(224, 224, 224)",
+          "rect": {
+            "w": 58,
+            "h": 16
+          }
+        },
+        {
+          "tag": "code",
+          "text": "$text-primary",
+          "fontFamily": "\"IBM Plex Mono\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", monospace",
+          "fontSize": "12.25px",
+          "fontWeight": "400",
+          "lineHeight": "16.3333px",
+          "letterSpacing": "0.32px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgb(224, 224, 224)",
+          "rect": {
+            "w": 112,
+            "h": 16
+          }
+        }
+      ],
+      "navLink": [
+        {
+          "tag": "a",
+          "text": "Carbon Design System",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "letterSpacing": "0.1px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 184,
+            "h": 47
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Overview",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "18.0001px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(15, 98, 254)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 241,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Accordion",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "18.0001px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(15, 98, 254)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 241,
+            "h": 32
+          }
+        }
+      ],
+      "button": [
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "20.5715px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(15, 98, 254)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 48,
+            "h": 48
+          }
+        },
+        {
+          "tag": "button",
+          "text": "Employee login",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "18.0001px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(15, 98, 254)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 154,
+            "h": 48
+          }
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(82, 82, 82)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 48,
+            "h": 48
+          }
+        }
+      ],
+      "th": [
+        {
+          "tag": "th",
+          "text": "Element",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "rect": {
+            "w": 186,
+            "h": 52
+          }
+        },
+        {
+          "tag": "th",
+          "text": "Property",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "lineHeight": "20px",
+          "letterSpacing": "0.16px",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "rect": {
+            "w": 186,
+            "h": 52
+          }
+        }
+      ],
+      "td": [
+        {
+          "tag": "td",
+          "text": "Table header",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 186,
+            "h": 51
+          }
+        },
+        {
+          "tag": "td",
+          "text": "background-color",
+          "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "16px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"liga\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(22, 22, 22)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 186,
+            "h": 51
+          }
+        }
+      ]
+    },
+    "surfaces": {
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgb(244, 244, 244)",
+      "colorScheme": "light",
+      "topBackgrounds": [
+        [
+          "rgb(255, 255, 255)",
+          61
+        ],
+        [
+          "rgb(244, 244, 244)",
+          4
+        ],
+        [
+          "rgb(15, 98, 254)",
+          3
+        ],
+        [
+          "rgb(186, 230, 255)",
+          1
+        ],
+        [
+          "rgb(22, 22, 22)",
+          1
+        ]
+      ],
+      "topBorders": [
+        [
+          "1px solid rgba(0, 0, 0, 0) | r=0px",
+          2
+        ],
+        [
+          "2px solid rgba(0, 0, 0, 0) | r=0px",
+          1
+        ],
+        [
+          "1px solid rgb(198, 198, 198) | r=0px",
+          1
+        ],
+        [
+          "1px solid rgb(224, 224, 224) | r=0px",
+          1
+        ],
+        [
+          "1px solid rgb(15, 98, 254) | r=0px",
+          1
+        ]
+      ],
+      "boxShadows": [
+        "rgb(224, 224, 224) 1px 0px 0px 0px",
+        "rgba(0, 0, 0, 0.25) 0px 2px 12px 2px"
+      ],
+      "backdropFilters": []
+    },
+    "rootVars": {
+      "--tc-bg-color": "#ffffff",
+      "--tc-blue-50": "rgba(245,249,255,1)",
+      "--tc-blue": "#3699f1",
+      "--tc-btn-shadow-color": "#00000033",
+      "--tc-gradient-color": "#0f62fe",
+      "--tc-gradient-hover-color": "#0f62fe",
+      "--tc-link-color": "rgba(29,78,216,1)",
+      "--tc-main-color": "#000579",
+      "--tc-repop-bg-color": "#e9e9ff",
+      "--tc-repop-color": "#763cad",
+      "--tc-surface-600": "rgba(117,117,117,1)",
+      "--tc-text-color": "#161616",
+      "--tc-blue-100": "rgba(208, 225, 253, 1)"
+    },
+    "layout": {
+      "headerHeightPx": 48,
+      "sidebarWidthPx": 256,
+      "mainRect": {
+        "w": 1184,
+        "h": 17553,
+        "padding": "0px"
+      },
+      "visibleNavLinkCount": 65
+    },
+    "tables": [
+      {
+        "rows": 4,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "padding": "16px",
+          "bg": "rgb(255, 255, 255)"
+        },
+        "tdStyle": {
+          "fontSize": "16px",
+          "padding": "16px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 51
+      },
+      {
+        "rows": 8,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "padding": "16px",
+          "bg": "rgb(255, 255, 255)"
+        },
+        "tdStyle": {
+          "fontSize": "16px",
+          "padding": "16px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 51
+      },
+      {
+        "rows": 16,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "padding": "16px",
+          "bg": "rgb(255, 255, 255)"
+        },
+        "tdStyle": {
+          "fontSize": "16px",
+          "padding": "16px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 51
+      },
+      {
+        "rows": 4,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "padding": "16px",
+          "bg": "rgb(255, 255, 255)"
+        },
+        "tdStyle": {
+          "fontSize": "16px",
+          "padding": "16px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 51
+      },
+      {
+        "rows": 4,
+        "cols": 6,
+        "thStyle": {
+          "fontSize": "14px",
+          "fontWeight": "600",
+          "padding": "16px",
+          "bg": "rgb(255, 255, 255)"
+        },
+        "tdStyle": {
+          "fontSize": "16px",
+          "padding": "16px",
+          "fontVariantNumeric": "normal"
+        },
+        "rowHeightPx": 51
+      }
+    ],
+    "inputs": [
+      {
+        "tag": "input",
+        "type": "search",
+        "h": 32,
+        "fontSize": "14px",
+        "borderRadius": "0px",
+        "border": "0px none rgb(22, 22, 22)",
+        "bg": "rgb(244, 244, 244)"
+      }
+    ],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": []
+    }
+  },
+  "interactions": {
+    "navLink": {
+      "before": {
+        "text": "Carbon Design System",
+        "color": "rgb(22, 22, 22)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 22, 22) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(22, 22, 22)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(22, 22, 22) none 3px",
+        "outlineOffset": "1px",
+        "boxShadow": "none",
+        "border": "rgb(15, 98, 254)"
+      }
+    },
+    "button": {
+      "before": {
+        "text": "",
+        "color": "rgb(15, 98, 254)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(15, 98, 254) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(0, 67, 206)",
+        "bg": "rgba(141, 141, 141, 0.12)",
+        "border": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(0, 67, 206) none 3px",
+        "outlineOffset": "-2px",
+        "boxShadow": "rgb(15, 98, 254) 0px 0px 0px 1px inset",
+        "border": "rgb(15, 98, 254)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 18151,
+    "headerHeightPx": 48,
+    "visibleNavLinks": 150
+  }
+}

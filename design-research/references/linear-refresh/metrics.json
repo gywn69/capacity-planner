@@ -1,0 +1,498 @@
+{
+  "slug": "linear-refresh",
+  "requested_url": "https://linear.app/now/behind-the-latest-design-refresh",
+  "final_url": "https://linear.app/now/behind-the-latest-design-refresh",
+  "accessed_at_utc": "2026-11-27T15:06:12.254392+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "A calmer interface for a product in motion",
+  "desktop": {
+    "title": "A calmer interface for a product in motion",
+    "textLength": 8052,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 9139
+    },
+    "loadedFonts": [
+      {
+        "family": "Inter Variable",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "Skip to content \u2192 Product Resources Customers Pricing Now Contact Log ",
+        "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "\"cv01\", \"ss03\"",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(247, 248, 248)",
+        "backgroundColor": "rgb(8, 9, 10)",
+        "rect": {
+          "w": 1440,
+          "h": 9139
+        }
+      },
+      "h1": [
+        {
+          "tag": "h1",
+          "text": "A calmer interface for a product in motion",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "48px",
+          "fontWeight": "590",
+          "lineHeight": "48px",
+          "letterSpacing": "-1.056px",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(247, 248, 248)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 900,
+            "h": 48
+          }
+        }
+      ],
+      "h2": [],
+      "h3": [
+        {
+          "tag": "h3",
+          "text": "What changed in the interface",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "24px",
+          "fontWeight": "590",
+          "lineHeight": "31.92px",
+          "letterSpacing": "-0.288px",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(247, 248, 248)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 624,
+            "h": 32
+          }
+        },
+        {
+          "tag": "h3",
+          "text": "How we approached the refresh",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "24px",
+          "fontWeight": "590",
+          "lineHeight": "31.92px",
+          "letterSpacing": "-0.288px",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(247, 248, 248)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 624,
+            "h": 32
+          }
+        }
+      ],
+      "p": [
+        {
+          "tag": "p",
+          "text": "Software rarely gets worse all at once. More often, it contorts out of",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": "27.2px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(208, 214, 224)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 624,
+            "h": 136
+          }
+        },
+        {
+          "tag": "p",
+          "text": "A big part of building good software is carefully pruning the product\u2019",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": "27.2px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(208, 214, 224)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 624,
+            "h": 163
+          }
+        },
+        {
+          "tag": "p",
+          "text": "We believe that the experience of using the product should feel famili",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": "27.2px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(208, 214, 224)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 624,
+            "h": 82
+          }
+        }
+      ],
+      "code": [],
+      "navLink": [
+        {
+          "tag": "a",
+          "text": "",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(247, 248, 248)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 104,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Customers",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "19.5px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(138, 143, 152)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 91,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Pricing",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "19.5px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(138, 143, 152)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 67,
+            "h": 32
+          }
+        }
+      ],
+      "button": [
+        {
+          "tag": "button",
+          "text": "Product",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "19.5px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(138, 143, 152)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 72,
+            "h": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "Resources",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "lineHeight": "19.5px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(138, 143, 152)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 89,
+            "h": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "400",
+          "lineHeight": "0px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"cv01\", \"ss03\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(208, 214, 224)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 976,
+            "h": 680
+          }
+        }
+      ],
+      "th": [],
+      "td": []
+    },
+    "surfaces": {
+      "htmlBg": "rgb(8, 9, 10)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgb(8, 9, 10)",
+      "colorScheme": "dark",
+      "topBackgrounds": [
+        [
+          "rgb(8, 9, 10)",
+          3
+        ],
+        [
+          "rgb(35, 37, 42)",
+          2
+        ],
+        [
+          "rgba(255, 255, 255, 0.16)",
+          1
+        ]
+      ],
+      "topBorders": [
+        [
+          "1px solid rgba(255, 255, 255, 0.05) | r=8px",
+          1
+        ],
+        [
+          "1px solid rgba(255, 255, 255, 0.08) | r=9999px",
+          1
+        ]
+      ],
+      "boxShadows": [],
+      "backdropFilters": [
+        {
+          "tag": "header",
+          "cls": "TZTsQG_header TZTsQG_header",
+          "backdropFilter": "blur(20px)",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "rootVars": {
+      "--header-height": "72px",
+      "--header-blur": "20px",
+      "--page-padding-inline": "24px",
+      "--page-padding-block": "64px",
+      "--page-padding-left": "max(0px, 24px)",
+      "--page-padding-right": "max(0px, 24px)",
+      "--page-max-width": "1024px",
+      "--prose-max-width": "624px",
+      "--homepage-outer-padding": "46px",
+      "--homepage-max-width": "calc(1344px + 46px * 2)",
+      "--homepage-padding-inset": "32px",
+      "--grid-columns": "12",
+      "--page-inset": "32px",
+      "--layer-debug": "11000",
+      "--layer-max": "10000",
+      "--layer-skip-nav": "5000",
+      "--layer-context-menu": "1200",
+      "--layer-tooltip": "1100",
+      "--layer-toasts": "800",
+      "--layer-dialog": "700",
+      "--layer-dialog-overlay": "699",
+      "--layer-command-menu": "650",
+      "--layer-popover": "600",
+      "--layer-overlay": "500",
+      "--layer-header": "100",
+      "--layer-scrollbar": "75",
+      "--layer-footer": "50",
+      "--layer-3": "3",
+      "--layer-2": "2",
+      "--layer-1": "1",
+      "--radius-4": "4px",
+      "--radius-6": "6px",
+      "--radius-8": "8px",
+      "--radius-12": "12px",
+      "--radius-16": "16px",
+      "--radius-24": "24px",
+      "--radius-32": "32px",
+      "--radius-rounded": "9999px",
+      "--radius-circle": "50%",
+      "--border-hairline": "1px",
+      "--font-serif-display": "\"Tiempos Headline\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "--font-monospace": "\"Berkeley Mono\", ui-monospace, \"SF Mono\", \"Menlo\", monospace",
+      "--font-monospace-settings": "\"cv01\", \"ss02\"",
+      "--font-regular": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "--font-emoji": "\"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Segoe UI\", \"Twemoji Mozilla\", \"Noto Color Emoji\", \"Android Emoji\"",
+      "--font-weight-light": "300",
+      "--font-weight-normal": "400",
+      "--font-weight-medium": "510",
+      "--font-weight-semibold": "590",
+      "--font-weight-bold": "680",
+      "--underline-thickness": "from-font",
+      "--underline-offset": "clamp(2px, .175em, 4px)",
+      "--speed-highlightFadeIn": "0s",
+      "--speed-highlightFadeOut": ".15s",
+      "--speed-quickTransition": ".1s",
+      "--speed-regularTransition": ".25s",
+      "--mask-visible": "black",
+      "--mask-on": "black",
+      "--mask-ease": "#0003",
+      "--mask-invisible": "transparent",
+      "--mask-off": "transparent",
+      "--shadow-none": "0px 0px 0px transparent",
+      "--shadow-tiny": "0px 0px 0px transparent",
+      "--shadow-low": "0px 2px 4px #0000001a",
+      "--shadow-medium": "0px 4px 24px #0003",
+      "--shadow-high": "0px 7px 32px #00000059",
+      "--transparent": "#fff0",
+      "--min-tap-size": "44px",
+      "--dvh": "1dvh",
+      "--100dvh": "calc(100 * 1dvh)",
+      "--svh": "1svh",
+      "--100svh": "calc(100 * 1svh)",
+      "--1fr": "minmax(0, 1fr)",
+      "--scrollbar-color": "#ffffff1a",
+      "--scrollbar-color-hover": "#fff3",
+      "--scrollbar-color-active": "#fff6",
+      "--scrollbar-size": "6px",
+      "--scrollbar-size-active": "10px",
+      "--scrollbar-gap": "4px",
+      "--ease-in-quad": "cubic-bezier(.55, .085, .68, .53)",
+      "--ease-in-cubic": "cubic-bezier(.55, .055, .675, .19)",
+      "--ease-in-quart": "cubic-bezier(.895, .03, .685, .22)",
+      "--ease-in-quint": "cubic-bezier(.755, .05, .855, .06)",
+      "--ease-in-expo": "cubic-bezier(.95, .05, .795, .035)",
+      "--ease-in-circ": "cubic-bezier(.6, .04, .98, .335)",
+      "--ease-out-quad": "cubic-bezier(.25, .46, .45, .94)",
+      "--ease-out-cubic": "cubic-bezier(.215, .61, .355, 1)",
+      "--ease-out-quart": "cubic-bezier(.165, .84, .44, 1)",
+      "--ease-out-quint": "cubic-bezier(.23, 1, .32, 1)",
+      "--ease-out-expo": "cubic-bezier(.19, 1, .22, 1)",
+      "--ease-out-circ": "cubic-bezier(.075, .82, .165, 1)",
+      "--ease-in-out-quad": "cubic-bezier(.455, .03, .515, .955)",
+      "--ease-in-out-cubic": "cubic-bezier(.645, .045, .355, 1)",
+      "--ease-in-out-quart": "cubic-bezier(.77, 0, .175, 1)",
+      "--ease-in-out-quint": "cubic-bezier(.86, 0, .07, 1)",
+      "--ease-in-out-expo": "cubic-bezier(1, 0, 0, 1)",
+      "--ease-in-out-circ": "cubic-bezier(.785, .135, .15, .86)",
+      "--color-white": "#fff",
+      "--color-black": "#000",
+      "--color-blue": "#4ea7fc"
+    },
+    "layout": {
+      "headerHeightPx": 73,
+      "sidebarWidthPx": null,
+      "mainRect": {
+        "w": 1440,
+        "h": 8602,
+        "padding": "72px 0px 0px"
+      },
+      "visibleNavLinkCount": 7
+    },
+    "tables": [],
+    "inputs": [
+      {
+        "tag": "select",
+        "type": "",
+        "h": 32,
+        "fontSize": "13px",
+        "borderRadius": "8px",
+        "border": "0px none rgb(247, 248, 248)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": [
+        {
+          "w": 265,
+          "h": 171,
+          "textSamples": []
+        }
+      ]
+    }
+  },
+  "interactions": {
+    "navLink": {
+      "before": {
+        "text": "",
+        "color": "rgb(247, 248, 248)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(247, 248, 248)",
+        "outline": "rgba(0, 0, 0, 0) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(247, 248, 248)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(247, 248, 248)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(94, 105, 209) solid 1px",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "border": "rgb(247, 248, 248)"
+      }
+    },
+    "button": {
+      "before": {
+        "text": "Product",
+        "color": "rgb(138, 143, 152)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(138, 143, 152)",
+        "outline": "rgba(0, 0, 0, 0) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(247, 248, 248)",
+        "bg": "rgba(255, 255, 255, 0.08)",
+        "border": "rgb(247, 248, 248)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgb(94, 105, 209) solid 1px",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "border": "rgb(247, 248, 248)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 8190,
+    "headerHeightPx": 65,
+    "visibleNavLinks": 3
+  }
+}

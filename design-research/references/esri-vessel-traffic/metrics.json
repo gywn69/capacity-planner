@@ -1,0 +1,198 @@
+{
+  "slug": "esri-vessel-traffic",
+  "requested_url": "https://livingatlas.arcgis.com/vessel-traffic/",
+  "final_url": "https://livingatlas.arcgis.com/vessel-traffic/",
+  "accessed_at_utc": "2026-11-27T15:07:07.841104+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "U.S. Vessel Traffic | Cargo",
+  "desktop": {
+    "title": "U.S. Vessel Traffic | Cargo",
+    "textLength": 348,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900
+    },
+    "loadedFonts": [
+      {
+        "family": "Avenir Next",
+        "weight": "300",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Avenir Next",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Avenir Next",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "U.S. VESSEL TRAFFIC 7 06 5 26 2025 24 CARGO FISHING MILITARY PASSENGER",
+        "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "\"calt\" 0, \"liga\"",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(76, 76, 76)",
+        "backgroundColor": "rgb(27, 82, 139)",
+        "rect": {
+          "w": 1440,
+          "h": 900
+        }
+      },
+      "h1": [],
+      "h2": [],
+      "h3": [],
+      "p": [],
+      "code": [],
+      "navLink": [],
+      "button": [
+        {
+          "tag": "button",
+          "text": "Accept All",
+          "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+          "fontSize": "13.12px",
+          "fontWeight": "600",
+          "lineHeight": "18.368px",
+          "letterSpacing": "0.656px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(0, 121, 193)",
+          "rect": {
+            "w": 325,
+            "h": 44
+          }
+        },
+        {
+          "tag": "button",
+          "text": "Decline Optional Cookies",
+          "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+          "fontSize": "13.12px",
+          "fontWeight": "600",
+          "lineHeight": "18.368px",
+          "letterSpacing": "0.656px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(0, 121, 193)",
+          "rect": {
+            "w": 325,
+            "h": 44
+          }
+        },
+        {
+          "tag": "button",
+          "text": "Cookies Settings",
+          "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+          "fontSize": "13.12px",
+          "fontWeight": "600",
+          "lineHeight": "18.368px",
+          "letterSpacing": "0.656px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(0, 160, 255)",
+          "backgroundColor": "rgb(43, 43, 43)",
+          "rect": {
+            "w": 325,
+            "h": 42
+          }
+        }
+      ],
+      "th": [],
+      "td": []
+    },
+    "surfaces": {
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgb(27, 82, 139)",
+      "colorScheme": "normal",
+      "topBackgrounds": [
+        [
+          "rgb(43, 43, 43)",
+          2
+        ],
+        [
+          "rgb(0, 121, 193)",
+          2
+        ],
+        [
+          "rgb(27, 82, 139)",
+          1
+        ],
+        [
+          "rgb(11, 242, 91)",
+          1
+        ],
+        [
+          "rgba(0, 0, 0, 0.5)",
+          1
+        ]
+      ],
+      "topBorders": [
+        [
+          "1px solid rgba(255, 255, 255, 0.3) | r=0px",
+          3
+        ],
+        [
+          "1px solid rgb(64, 64, 64) | r=0px",
+          1
+        ],
+        [
+          "1px solid rgb(0, 121, 193) | r=0px",
+          1
+        ],
+        [
+          "1px solid rgb(0, 121, 193) | r=2px",
+          1
+        ]
+      ],
+      "boxShadows": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 18px 0px"
+      ],
+      "backdropFilters": []
+    },
+    "rootVars": {},
+    "layout": {
+      "headerHeightPx": null,
+      "sidebarWidthPx": null,
+      "mainRect": null,
+      "visibleNavLinkCount": 0
+    },
+    "tables": [],
+    "inputs": [],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": []
+    }
+  },
+  "interactions": {},
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 434,
+    "clientWidth": 390,
+    "scrollHeight": 844,
+    "headerHeightPx": null,
+    "visibleNavLinks": 0
+  }
+}

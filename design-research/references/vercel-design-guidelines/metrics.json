@@ -1,0 +1,340 @@
+{
+  "slug": "vercel-design-guidelines",
+  "requested_url": "https://vercel.com/design/guidelines",
+  "final_url": "https://vercel.com/design/guidelines",
+  "accessed_at_utc": "2026-11-27T15:06:33.137200+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "Web Interface Guidelines",
+  "desktop": {
+    "title": "Web Interface Guidelines",
+    "textLength": 15888,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1425,
+      "clientWidth": 1440,
+      "scrollHeight": 8815
+    },
+    "loadedFonts": [
+      {
+        "family": "Geist Mono",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "GeistSans",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "GeistSans Fallback",
+        "weight": "normal",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "Web Interface Guidelines Interfaces succeed because of hundreds of cho",
+        "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(237, 237, 237)",
+        "backgroundColor": "rgb(10, 10, 10)",
+        "rect": {
+          "w": 1425,
+          "h": 8815
+        }
+      },
+      "h1": [
+        {
+          "tag": "h1",
+          "text": "Web Interface Guidelines",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "32px",
+          "fontWeight": "600",
+          "lineHeight": "40px",
+          "letterSpacing": "-1.28px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(237, 237, 237)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 40
+          }
+        },
+        {
+          "tag": "h1",
+          "text": "Vercel-specific",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "24px",
+          "fontWeight": "600",
+          "lineHeight": "32px",
+          "letterSpacing": "-0.96px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(237, 237, 237)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 32
+          }
+        }
+      ],
+      "h2": [
+        {
+          "tag": "h2",
+          "text": "Interactions",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "24px",
+          "letterSpacing": "-0.32px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 24
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "Animations",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "24px",
+          "letterSpacing": "-0.32px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 24
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "Layout",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "lineHeight": "24px",
+          "letterSpacing": "-0.32px",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 24
+          }
+        }
+      ],
+      "h3": [],
+      "p": [
+        {
+          "tag": "p",
+          "text": "Interfaces succeed because of hundreds of choices. This is a living, n",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "28px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(161, 161, 161)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 84
+          }
+        },
+        {
+          "tag": "p",
+          "text": "These preferences reflect Vercel\u2019s brand & product choices. They aren\u2019",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "28px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(161, 161, 161)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 28
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Use these guidelines with AI coding agents. Audit all generated interf",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "28px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(161, 161, 161)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 705,
+            "h": 28
+          }
+        }
+      ],
+      "code": [
+        {
+          "tag": "code",
+          "text": ":focus-visible",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13.7143px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(161, 161, 161)",
+          "backgroundColor": "rgb(26, 26, 26)",
+          "rect": {
+            "w": 677,
+            "h": 48
+          }
+        },
+        {
+          "tag": "code",
+          "text": ":focus",
+          "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+          "fontSize": "13.7143px",
+          "fontWeight": "400",
+          "lineHeight": "20px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(161, 161, 161)",
+          "backgroundColor": "rgb(26, 26, 26)",
+          "rect": {
+            "w": 59,
+            "h": 24
+          }
+        }
+      ],
+      "navLink": [],
+      "button": [
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(237, 237, 237)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 32,
+            "h": 32
+          }
+        }
+      ],
+      "th": [],
+      "td": []
+    },
+    "surfaces": {
+      "htmlBg": "rgb(10, 10, 10)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgb(10, 10, 10)",
+      "colorScheme": "normal",
+      "topBackgrounds": [
+        [
+          "rgb(10, 10, 10)",
+          3
+        ]
+      ],
+      "topBorders": [
+        [
+          "1px solid rgba(255, 255, 255, 0.14) | r=6px",
+          1
+        ]
+      ],
+      "boxShadows": [
+        "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      ],
+      "backdropFilters": []
+    },
+    "rootVars": {
+      "--font-sans": "\"GeistSans\", \"GeistSans Fallback\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+      "--font-mono": "\"Geist Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace"
+    },
+    "layout": {
+      "headerHeightPx": null,
+      "sidebarWidthPx": null,
+      "mainRect": {
+        "w": 705,
+        "h": 8614,
+        "padding": "0px"
+      },
+      "visibleNavLinkCount": 0
+    },
+    "tables": [],
+    "inputs": [],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": []
+    }
+  },
+  "interactions": {
+    "button": {
+      "before": {
+        "text": "",
+        "color": "rgb(237, 237, 237)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(31, 31, 31)",
+        "outline": "rgb(237, 237, 237) none 3px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "hover": {
+        "color": "rgb(237, 237, 237)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(31, 31, 31)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(46, 46, 46) 0px 0px 0px 1px"
+      },
+      "focus": {
+        "outline": "rgb(16, 16, 16) none 1px",
+        "outlineOffset": "0px",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(46, 46, 46) 0px 0px 0px 1px",
+        "border": "rgb(31, 31, 31)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 375,
+    "clientWidth": 390,
+    "scrollHeight": 13947,
+    "headerHeightPx": null,
+    "visibleNavLinks": 0
+  }
+}

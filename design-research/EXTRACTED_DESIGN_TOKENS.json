@@ -1,0 +1,4453 @@
+{
+  "schema_note": "Directly measured DOM/CSS computed values under 'measured'; screenshot-derived qualitative/visual notes strictly isolated under 'visual_estimates'. No design tokens were fabricated.",
+  "reference_count": 9,
+  "references": {
+    "apple-hig-materials": {
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "final_url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "accessed_at_utc": "2026-11-27T15:07:48.183128+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Materials | Apple Developer Documentation",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "SF Pro Display",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "SF Pro Display",
+            "weight": "600",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "SF Pro Display",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "SF Pro Text",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "SF Pro Text",
+            "weight": "400",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "SF Pro Text",
+            "weight": "600",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "SF Mono",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Skip Navigation Get Started Platforms Technologies Community Documenta",
+            "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "fontSize": "17px",
+            "fontWeight": "400",
+            "lineHeight": "25px",
+            "letterSpacing": "-0.374px",
+            "fontFeatureSettings": "normal",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(29, 29, 31)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Materials",
+              "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "52.0077px",
+              "letterSpacing": "-0.144px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 740,
+                "h": 52
+              }
+            }
+          ],
+          "h2": [
+            {
+              "tag": "h2",
+              "text": "Liquid Glass",
+              "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "32px",
+              "fontWeight": "700",
+              "lineHeight": "36px",
+              "letterSpacing": "0.128px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 740,
+                "h": 36
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Standard materials",
+              "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "32px",
+              "fontWeight": "700",
+              "lineHeight": "36px",
+              "letterSpacing": "0.128px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 740,
+                "h": 36
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Platform considerations",
+              "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "32px",
+              "fontWeight": "700",
+              "lineHeight": "36px",
+              "letterSpacing": "0.128px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 740,
+                "h": 36
+              }
+            }
+          ],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "iOS, iPadOS",
+              "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "28px",
+              "fontWeight": "600",
+              "lineHeight": "32px",
+              "letterSpacing": "0.196px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 740,
+                "h": 32
+              }
+            },
+            {
+              "tag": "h3",
+              "text": "macOS",
+              "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "28px",
+              "fontWeight": "600",
+              "lineHeight": "32px",
+              "letterSpacing": "0.196px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 740,
+                "h": 32
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Getting started",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "18.0008px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(110, 110, 115)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 96,
+                "h": 16
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Foundations",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "18.0008px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 83,
+                "h": 16
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Accessibility",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "18.0008px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(110, 110, 115)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 80,
+                "h": 16
+              }
+            }
+          ],
+          "code": [
+            {
+              "tag": "code",
+              "text": "regular",
+              "fontFamily": "\"SF Mono\", SFMono-Regular, ui-monospace, Menlo, monospace",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "25px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(0, 102, 204)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 74,
+                "h": 20
+              }
+            },
+            {
+              "tag": "code",
+              "text": "clear",
+              "fontFamily": "\"SF Mono\", SFMono-Regular, ui-monospace, Menlo, monospace",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "25px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(0, 102, 204)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 53,
+                "h": 20
+              }
+            }
+          ],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "Apple Developer",
+              "fontFamily": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "600",
+              "lineHeight": "21.0012px",
+              "letterSpacing": "-0.374px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgba(0, 0, 0, 0.8)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 124,
+                "h": 44
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Get Started",
+              "fontFamily": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "12px",
+              "letterSpacing": "-0.12px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgba(0, 0, 0, 0.8)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 80,
+                "h": 44
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Platforms",
+              "fontFamily": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "12px",
+              "fontWeight": "400",
+              "lineHeight": "12px",
+              "letterSpacing": "-0.12px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgba(0, 0, 0, 0.8)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 69,
+                "h": 44
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "25px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 22,
+                "h": 44
+              }
+            },
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "25px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 22,
+                "h": 44
+              }
+            },
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "25px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 22,
+                "h": 44
+              }
+            }
+          ],
+          "th": [
+            {
+              "tag": "th",
+              "text": "Material",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20.0003px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 370,
+                "h": 41
+              }
+            },
+            {
+              "tag": "th",
+              "text": "Recommended for",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20.0003px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(29, 29, 31)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 370,
+                "h": 41
+              }
+            }
+          ],
+          "td": [
+            {
+              "tag": "td",
+              "text": "ultraThin",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20.0003px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(110, 110, 115)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 370,
+                "h": 41
+              }
+            },
+            {
+              "tag": "td",
+              "text": "Full-screen views that require a light color scheme",
+              "fontFamily": "\"SF Pro Text\", system-ui, -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20.0003px",
+              "letterSpacing": "-0.224px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(110, 110, 115)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 370,
+                "h": 41
+              }
+            }
+          ]
+        },
+        "surfaces": {
+          "htmlBg": "rgba(0, 0, 0, 0)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(255, 255, 255)",
+          "colorScheme": "normal",
+          "topBackgrounds": [
+            [
+              "rgb(255, 255, 255)",
+              4
+            ],
+            [
+              "rgb(245, 245, 247)",
+              2
+            ],
+            [
+              "rgb(250, 250, 252)",
+              1
+            ],
+            [
+              "rgb(0, 113, 227)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgb(210, 210, 215) | r=0px",
+              20
+            ],
+            [
+              "1px solid rgb(29, 29, 31) | r=0px",
+              4
+            ],
+            [
+              "1px solid rgba(0, 0, 0, 0.04) | r=18px",
+              2
+            ],
+            [
+              "1px solid rgba(0, 0, 0, 0) | r=10px",
+              2
+            ],
+            [
+              "1px solid rgb(210, 210, 215) | r=12px",
+              1
+            ],
+            [
+              "1px solid rgb(105, 105, 105) | r=15px",
+              1
+            ],
+            [
+              "1px solid rgb(0, 113, 227) | r=10px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgb(105, 105, 105) 0px 0px 1px 0px inset, rgb(105, 105, 105) 0px 0px 1px 0px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": null,
+          "sidebarWidthPx": 740,
+          "mainRect": {
+            "w": 740,
+            "h": 9224,
+            "padding": "0px"
+          },
+          "visibleNavLinkCount": 102
+        },
+        "tables": [
+          {
+            "rows": 5,
+            "cols": 4,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "10px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 41
+          },
+          {
+            "rows": 7,
+            "cols": 4,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "10px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 41
+          }
+        ],
+        "inputs": [
+          {
+            "tag": "input",
+            "type": "text",
+            "h": 22,
+            "fontSize": "17px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(29, 29, 31)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "13.3333px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 0, 0)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "13.3333px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 0, 0)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "13.3333px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 0, 0)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "select",
+            "type": "",
+            "h": 16,
+            "fontSize": "12px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(0, 113, 227)",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {
+          "--app-height": "100vh",
+          "--r-globalnav-background-opened": "#fafafc",
+          "--r-globalnav-background-opened-dark": "#161617",
+          "--sk-focus-color": "#0071e3",
+          "--sk-focus-color-alt": "#000",
+          "--sk-focus-offset": "1px",
+          "--sk-focus-offset-container": "3px"
+        },
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "",
+              "color": "rgba(0, 0, 0, 0.8)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0.8)",
+              "outline": "rgba(0, 0, 0, 0.8) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgba(0, 0, 0, 0.906)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0.906)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(0, 113, 227) solid 2px",
+              "outlineOffset": "-7px",
+              "boxShadow": "none",
+              "border": "rgb(0, 0, 0)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 13703,
+          "headerHeightPx": null,
+          "visibleNavLinks": 84
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Crisp white documentation surface (#FFFFFF) with light grey top utility bar",
+        "surface_model": "Two-tier header (Developer global + Design sub-nav), searchable left sidebar tree, right On This Page anchor list, translucent glass documented as foreground-to-background separation layer"
+      }
+    },
+    "carbon-data-table": {
+      "source_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications",
+      "final_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications",
+      "accessed_at_utc": "2026-11-27T15:08:02.901381+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Data table | Carbon Design System",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "IBM Plex Mono",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "IBM Plex Sans",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "IBM Plex Sans",
+            "weight": "600",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "IBM Plex Serif",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "IBM Plex Serif",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Carbon Design System Employee login Search Getting started Building bl",
+            "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "\"liga\"",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(22, 22, 22)",
+            "backgroundColor": "rgb(244, 244, 244)",
+            "rect": {
+              "w": 1440,
+              "h": 18179
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Data table",
+              "fontFamily": "\"IBM Plex Serif\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", serif",
+              "fontSize": "53.6471px",
+              "fontWeight": "300",
+              "lineHeight": "62.7671px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 246,
+                "h": 63
+              }
+            }
+          ],
+          "h2": [
+            {
+              "tag": "h2",
+              "text": "Color",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "32px",
+              "fontWeight": "400",
+              "lineHeight": "40px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 525,
+                "h": 40
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Typography",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "32px",
+              "fontWeight": "400",
+              "lineHeight": "40px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 525,
+                "h": 40
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Structure",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "32px",
+              "fontWeight": "400",
+              "lineHeight": "40px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 525,
+                "h": 40
+              }
+            }
+          ],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "Table header",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "21.8824px",
+              "fontWeight": "400",
+              "lineHeight": "30.6353px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 525,
+                "h": 31
+              }
+            },
+            {
+              "tag": "h3",
+              "text": "Column header",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "21.8824px",
+              "fontWeight": "400",
+              "lineHeight": "30.6353px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 525,
+                "h": 31
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Data tables are used to organize and display data efficiently. The dat",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "21.8824px",
+              "fontWeight": "400",
+              "lineHeight": "30.6353px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 525,
+                "h": 123
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Element",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 154,
+                "h": 20
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Property",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 154,
+                "h": 20
+              }
+            }
+          ],
+          "code": [
+            {
+              "tag": "code",
+              "text": "$layer",
+              "fontFamily": "\"IBM Plex Mono\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", monospace",
+              "fontSize": "12.25px",
+              "fontWeight": "400",
+              "lineHeight": "16.3333px",
+              "letterSpacing": "0.32px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgb(224, 224, 224)",
+              "rect": {
+                "w": 58,
+                "h": 16
+              }
+            },
+            {
+              "tag": "code",
+              "text": "$text-primary",
+              "fontFamily": "\"IBM Plex Mono\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", monospace",
+              "fontSize": "12.25px",
+              "fontWeight": "400",
+              "lineHeight": "16.3333px",
+              "letterSpacing": "0.32px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgb(224, 224, 224)",
+              "rect": {
+                "w": 112,
+                "h": 16
+              }
+            }
+          ],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "Carbon Design System",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20px",
+              "letterSpacing": "0.1px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 184,
+                "h": 47
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Overview",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "18.0001px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(15, 98, 254)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 241,
+                "h": 32
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Accordion",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "18.0001px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(15, 98, 254)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 241,
+                "h": 32
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "20.5715px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(15, 98, 254)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 48,
+                "h": 48
+              }
+            },
+            {
+              "tag": "button",
+              "text": "Employee login",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "18.0001px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(15, 98, 254)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 154,
+                "h": 48
+              }
+            },
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "16px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(82, 82, 82)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 48,
+                "h": 48
+              }
+            }
+          ],
+          "th": [
+            {
+              "tag": "th",
+              "text": "Element",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "rect": {
+                "w": 186,
+                "h": 52
+              }
+            },
+            {
+              "tag": "th",
+              "text": "Property",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "20px",
+              "letterSpacing": "0.16px",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "rect": {
+                "w": 186,
+                "h": 52
+              }
+            }
+          ],
+          "td": [
+            {
+              "tag": "td",
+              "text": "Table header",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "16px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 186,
+                "h": 51
+              }
+            },
+            {
+              "tag": "td",
+              "text": "background-color",
+              "fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, BlinkMacSystemFont, \".SFNSText-Regular\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "16px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(22, 22, 22)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 186,
+                "h": 51
+              }
+            }
+          ]
+        },
+        "surfaces": {
+          "htmlBg": "rgba(0, 0, 0, 0)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(244, 244, 244)",
+          "colorScheme": "light",
+          "topBackgrounds": [
+            [
+              "rgb(255, 255, 255)",
+              61
+            ],
+            [
+              "rgb(244, 244, 244)",
+              4
+            ],
+            [
+              "rgb(15, 98, 254)",
+              3
+            ],
+            [
+              "rgb(186, 230, 255)",
+              1
+            ],
+            [
+              "rgb(22, 22, 22)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgba(0, 0, 0, 0) | r=0px",
+              2
+            ],
+            [
+              "2px solid rgba(0, 0, 0, 0) | r=0px",
+              1
+            ],
+            [
+              "1px solid rgb(198, 198, 198) | r=0px",
+              1
+            ],
+            [
+              "1px solid rgb(224, 224, 224) | r=0px",
+              1
+            ],
+            [
+              "1px solid rgb(15, 98, 254) | r=0px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgb(224, 224, 224) 1px 0px 0px 0px",
+            "rgba(0, 0, 0, 0.25) 0px 2px 12px 2px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": 48,
+          "sidebarWidthPx": 256,
+          "mainRect": {
+            "w": 1184,
+            "h": 17553,
+            "padding": "0px"
+          },
+          "visibleNavLinkCount": 65
+        },
+        "tables": [
+          {
+            "rows": 4,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "16px",
+              "bg": "rgb(255, 255, 255)"
+            },
+            "tdStyle": {
+              "fontSize": "16px",
+              "padding": "16px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 51
+          },
+          {
+            "rows": 8,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "16px",
+              "bg": "rgb(255, 255, 255)"
+            },
+            "tdStyle": {
+              "fontSize": "16px",
+              "padding": "16px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 51
+          },
+          {
+            "rows": 16,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "16px",
+              "bg": "rgb(255, 255, 255)"
+            },
+            "tdStyle": {
+              "fontSize": "16px",
+              "padding": "16px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 51
+          },
+          {
+            "rows": 4,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "16px",
+              "bg": "rgb(255, 255, 255)"
+            },
+            "tdStyle": {
+              "fontSize": "16px",
+              "padding": "16px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 51
+          },
+          {
+            "rows": 4,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "padding": "16px",
+              "bg": "rgb(255, 255, 255)"
+            },
+            "tdStyle": {
+              "fontSize": "16px",
+              "padding": "16px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 51
+          }
+        ],
+        "inputs": [
+          {
+            "tag": "input",
+            "type": "search",
+            "h": 32,
+            "fontSize": "14px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(22, 22, 22)",
+            "bg": "rgb(244, 244, 244)"
+          }
+        ],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {
+          "--tc-bg-color": "#ffffff",
+          "--tc-blue-50": "rgba(245,249,255,1)",
+          "--tc-blue": "#3699f1",
+          "--tc-btn-shadow-color": "#00000033",
+          "--tc-gradient-color": "#0f62fe",
+          "--tc-gradient-hover-color": "#0f62fe",
+          "--tc-link-color": "rgba(29,78,216,1)",
+          "--tc-main-color": "#000579",
+          "--tc-repop-bg-color": "#e9e9ff",
+          "--tc-repop-color": "#763cad",
+          "--tc-surface-600": "rgba(117,117,117,1)",
+          "--tc-text-color": "#161616",
+          "--tc-blue-100": "rgba(208, 225, 253, 1)"
+        },
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "Carbon Design System",
+              "color": "rgb(22, 22, 22)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "outline": "rgb(22, 22, 22) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(22, 22, 22)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(22, 22, 22) none 3px",
+              "outlineOffset": "1px",
+              "boxShadow": "none",
+              "border": "rgb(15, 98, 254)"
+            }
+          },
+          "button": {
+            "before": {
+              "text": "",
+              "color": "rgb(15, 98, 254)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgba(0, 0, 0, 0)",
+              "outline": "rgb(15, 98, 254) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(0, 67, 206)",
+              "bg": "rgba(141, 141, 141, 0.12)",
+              "border": "rgba(0, 0, 0, 0)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(0, 67, 206) none 3px",
+              "outlineOffset": "-2px",
+              "boxShadow": "rgb(15, 98, 254) 0px 0px 0px 1px inset",
+              "border": "rgb(15, 98, 254)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 18151,
+          "headerHeightPx": 48,
+          "visibleNavLinks": 150
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Light grey shell (#F4F4F4) paired with white specification panels and IBM Blue (#0F62FE) active accents",
+        "navigation_and_table_patterns": "48px top bar, 256px left tree with 3px left active bar, underlined tab strip (Guidelines / Specifications / Code / Accessibility), compact 48px-default / 32px-compact row height spec"
+      }
+    },
+    "esri-vessel-traffic": {
+      "source_url": "https://livingatlas.arcgis.com/vessel-traffic/",
+      "final_url": "https://livingatlas.arcgis.com/vessel-traffic/",
+      "accessed_at_utc": "2026-11-27T15:07:07.841104+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "U.S. Vessel Traffic | Cargo",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "Avenir Next",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Avenir Next",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Avenir Next",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "U.S. VESSEL TRAFFIC 7 06 5 26 2025 24 CARGO FISHING MILITARY PASSENGER",
+            "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "\"calt\" 0, \"liga\"",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(76, 76, 76)",
+            "backgroundColor": "rgb(27, 82, 139)",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            }
+          },
+          "h1": [],
+          "h2": [],
+          "h3": [],
+          "p": [],
+          "code": [],
+          "navLink": [],
+          "button": [
+            {
+              "tag": "button",
+              "text": "Accept All",
+              "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+              "fontSize": "13.12px",
+              "fontWeight": "600",
+              "lineHeight": "18.368px",
+              "letterSpacing": "0.656px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(0, 121, 193)",
+              "rect": {
+                "w": 325,
+                "h": 44
+              }
+            },
+            {
+              "tag": "button",
+              "text": "Decline Optional Cookies",
+              "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+              "fontSize": "13.12px",
+              "fontWeight": "600",
+              "lineHeight": "18.368px",
+              "letterSpacing": "0.656px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(0, 121, 193)",
+              "rect": {
+                "w": 325,
+                "h": 44
+              }
+            },
+            {
+              "tag": "button",
+              "text": "Cookies Settings",
+              "fontFamily": "\"Avenir Next W01\", \"Avenir Next W00\", \"Avenir Next\", Avenir, \"Helvetica Neue\", sans-serif",
+              "fontSize": "13.12px",
+              "fontWeight": "600",
+              "lineHeight": "18.368px",
+              "letterSpacing": "0.656px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(0, 160, 255)",
+              "backgroundColor": "rgb(43, 43, 43)",
+              "rect": {
+                "w": 325,
+                "h": 42
+              }
+            }
+          ],
+          "th": [],
+          "td": []
+        },
+        "surfaces": {
+          "htmlBg": "rgba(0, 0, 0, 0)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(27, 82, 139)",
+          "colorScheme": "normal",
+          "topBackgrounds": [
+            [
+              "rgb(43, 43, 43)",
+              2
+            ],
+            [
+              "rgb(0, 121, 193)",
+              2
+            ],
+            [
+              "rgb(27, 82, 139)",
+              1
+            ],
+            [
+              "rgb(11, 242, 91)",
+              1
+            ],
+            [
+              "rgba(0, 0, 0, 0.5)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgba(255, 255, 255, 0.3) | r=0px",
+              3
+            ],
+            [
+              "1px solid rgb(64, 64, 64) | r=0px",
+              1
+            ],
+            [
+              "1px solid rgb(0, 121, 193) | r=0px",
+              1
+            ],
+            [
+              "1px solid rgb(0, 121, 193) | r=2px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgba(0, 0, 0, 0.2) 0px 0px 18px 0px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": null,
+          "sidebarWidthPx": null,
+          "mainRect": null,
+          "visibleNavLinkCount": 0
+        },
+        "tables": [],
+        "inputs": [],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {},
+        "interactions": {},
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 434,
+          "clientWidth": 390,
+          "scrollHeight": 844,
+          "headerHeightPx": null,
+          "visibleNavLinks": 0
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Deep maritime navy basemap (#0A1D37 est.) with luminous green/cyan track density",
+        "surface_model": "Full-bleed canvas with minimal floating controls: top-left zoom stack, bottom temporal stepper (06 2025), vertical category filter list with active green dot"
+      }
+    },
+    "grafana-play": {
+      "source_url": "https://play.grafana.org/",
+      "final_url": "https://play.grafana.org/",
+      "accessed_at_utc": "2026-11-27T15:06:48.031533+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Grafana Play Home - Examples - Dashboards - Grafana",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "Inter",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Inter",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Inter",
+            "weight": "600",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Skip to main content Grafana Starred Dashboards Pages New! Explore Dri",
+            "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "22px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "normal",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(201, 206, 212)",
+            "backgroundColor": "rgb(4, 6, 8)",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Welcome to Grafana Play",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "38.5px",
+              "fontWeight": "800",
+              "lineHeight": "54.5417px",
+              "letterSpacing": "0.48125px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 477,
+                "h": 55
+              }
+            }
+          ],
+          "h2": [
+            {
+              "tag": "h2",
+              "text": "\ud83c\udf1f Featured Grafana Contributor",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "16.8px",
+              "fontWeight": "600",
+              "lineHeight": "22.9091px",
+              "letterSpacing": "-0.152712px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(15, 23, 42)",
+              "rect": {
+                "w": 225,
+                "h": 66
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "\ud83c\udfc6 Visualization of the Month",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "16.8px",
+              "fontWeight": "600",
+              "lineHeight": "22.9091px",
+              "letterSpacing": "-0.152712px",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(15, 23, 42)",
+              "rect": {
+                "w": 438,
+                "h": 43
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "\ud83c\udfc6 Top Community contributors (last 30 days)",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(201, 206, 212)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 61,
+                "h": 22
+              }
+            }
+          ],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "Dashboard Quest: A Grafana Dashboard Adventure Game",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "18.2px",
+              "fontWeight": "500",
+              "lineHeight": "23.66px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(56, 189, 248)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 86,
+                "h": 142
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Starred",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(146, 153, 162)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 49,
+                "h": 22
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Dashboards",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(231, 147, 90)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 81,
+                "h": 22
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Pages",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(146, 153, 162)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 41,
+                "h": 22
+              }
+            }
+          ],
+          "code": [],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "Starred",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(146, 153, 162)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 280,
+                "h": 32
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Dashboards",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(231, 147, 90)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 280,
+                "h": 32
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Pages New!",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(146, 153, 162)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 280,
+                "h": 32
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(185, 190, 198)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 18,
+                "h": 18
+              }
+            },
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(185, 190, 198)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 16,
+                "h": 16
+              }
+            },
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "22px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(185, 190, 198)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 16,
+                "h": 16
+              }
+            }
+          ],
+          "th": [],
+          "td": []
+        },
+        "surfaces": {
+          "htmlBg": "rgba(0, 0, 0, 0)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(4, 6, 8)",
+          "colorScheme": "dark",
+          "topBackgrounds": [
+            [
+              "rgb(17, 20, 25)",
+              50
+            ],
+            [
+              "rgb(33, 36, 41)",
+              11
+            ],
+            [
+              "rgb(32, 36, 41)",
+              7
+            ],
+            [
+              "rgb(40, 45, 51)",
+              4
+            ],
+            [
+              "rgb(4, 6, 8)",
+              3
+            ],
+            [
+              "rgb(9, 11, 15)",
+              2
+            ],
+            [
+              "rgb(31, 41, 55)",
+              2
+            ],
+            [
+              "rgb(45, 19, 1)",
+              1
+            ],
+            [
+              "rgb(13, 23, 39)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgb(32, 36, 41) | r=12px",
+              5
+            ],
+            [
+              "1px solid rgba(0, 0, 0, 0) | r=12px",
+              5
+            ],
+            [
+              "1px solid rgba(0, 0, 0, 0) | r=8px",
+              4
+            ],
+            [
+              "1px solid rgb(40, 45, 51) | r=8px",
+              2
+            ],
+            [
+              "2px solid rgb(15, 23, 42) | r=0px",
+              2
+            ],
+            [
+              "1px solid rgb(38, 62, 98) | r=9999px",
+              1
+            ],
+            [
+              "1px solid rgb(40, 45, 51) | r=8px 0px 0px 8px",
+              1
+            ],
+            [
+              "1px solid rgb(40, 45, 51) | r=0px 8px 8px 0px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgba(0, 0, 0, 0.3) 0px 10px 24px 0px",
+            "rgb(32, 36, 41) 0px -1px 0px 0px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": 48,
+          "sidebarWidthPx": null,
+          "mainRect": {
+            "w": 1440,
+            "h": 852,
+            "padding": "0px 0px 0px 320px"
+          },
+          "visibleNavLinkCount": 16
+        },
+        "tables": [],
+        "inputs": [],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {},
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "Starred",
+              "color": "rgb(146, 153, 162)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(146, 153, 162)",
+              "outline": "rgb(146, 153, 162) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(201, 206, 212)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(201, 206, 212)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgba(0, 0, 0, 0) dotted 2px",
+              "outlineOffset": "2px",
+              "boxShadow": "rgba(4, 6, 8, 1) 0px 0px 0px 1.99651px, rgba(196, 109, 45, 1) 0px 0px 0px 2.99477px",
+              "border": "rgb(201, 206, 212)"
+            }
+          },
+          "button": {
+            "before": {
+              "text": "Search...",
+              "color": "rgb(126, 133, 143)",
+              "bg": "rgb(17, 20, 25)",
+              "border": "rgb(40, 45, 51)",
+              "outline": "rgb(126, 133, 143) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(126, 133, 143)",
+              "bg": "rgb(17, 20, 25)",
+              "border": "rgb(64, 69, 77)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgba(0, 0, 0, 0) dotted 2px",
+              "outlineOffset": "2px",
+              "boxShadow": "rgba(4, 6, 8, 0.996) 0px 0px 0px 1.99046px, rgba(196, 109, 45, 0.996) 0px 0px 0px 2.98569px",
+              "border": "rgb(64, 69, 77)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 3273,
+          "headerHeightPx": 48,
+          "visibleNavLinks": 3
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Dark telemetry workspace (#040608 / #111217) with high-saturation gradient hero (blue-to-orange) on Play home",
+        "table_and_chart_patterns": "Left accordion sidebar (240px est.), top breadcrumb + Ctrl+K search bar, compact dense tables with inline colored bar-gauge cells",
+        "responsive_defect_observed": "At 390x844, hero heading clips past right edge of banner card"
+      }
+    },
+    "linear-refresh": {
+      "source_url": "https://linear.app/now/behind-the-latest-design-refresh",
+      "final_url": "https://linear.app/now/behind-the-latest-design-refresh",
+      "accessed_at_utc": "2026-11-27T15:06:12.254392+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "A calmer interface for a product in motion",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "Inter Variable",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Skip to content \u2192 Product Resources Customers Pricing Now Contact Log ",
+            "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "\"cv01\", \"ss03\"",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(247, 248, 248)",
+            "backgroundColor": "rgb(8, 9, 10)",
+            "rect": {
+              "w": 1440,
+              "h": 9139
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "A calmer interface for a product in motion",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "48px",
+              "fontWeight": "590",
+              "lineHeight": "48px",
+              "letterSpacing": "-1.056px",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(247, 248, 248)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 900,
+                "h": 48
+              }
+            }
+          ],
+          "h2": [],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "What changed in the interface",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "590",
+              "lineHeight": "31.92px",
+              "letterSpacing": "-0.288px",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(247, 248, 248)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 624,
+                "h": 32
+              }
+            },
+            {
+              "tag": "h3",
+              "text": "How we approached the refresh",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "24px",
+              "fontWeight": "590",
+              "lineHeight": "31.92px",
+              "letterSpacing": "-0.288px",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(247, 248, 248)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 624,
+                "h": 32
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Software rarely gets worse all at once. More often, it contorts out of",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "27.2px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(208, 214, 224)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 624,
+                "h": 136
+              }
+            },
+            {
+              "tag": "p",
+              "text": "A big part of building good software is carefully pruning the product\u2019",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "27.2px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(208, 214, 224)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 624,
+                "h": 163
+              }
+            },
+            {
+              "tag": "p",
+              "text": "We believe that the experience of using the product should feel famili",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "27.2px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(208, 214, 224)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 624,
+                "h": 82
+              }
+            }
+          ],
+          "code": [],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(247, 248, 248)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 104,
+                "h": 32
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Customers",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "19.5px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(138, 143, 152)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 91,
+                "h": 32
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Pricing",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "19.5px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(138, 143, 152)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 67,
+                "h": 32
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "Product",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "19.5px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(138, 143, 152)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 72,
+                "h": 32
+              }
+            },
+            {
+              "tag": "button",
+              "text": "Resources",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "19.5px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(138, 143, 152)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 89,
+                "h": 32
+              }
+            },
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "17px",
+              "fontWeight": "400",
+              "lineHeight": "0px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"cv01\", \"ss03\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(208, 214, 224)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 976,
+                "h": 680
+              }
+            }
+          ],
+          "th": [],
+          "td": []
+        },
+        "surfaces": {
+          "htmlBg": "rgb(8, 9, 10)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(8, 9, 10)",
+          "colorScheme": "dark",
+          "topBackgrounds": [
+            [
+              "rgb(8, 9, 10)",
+              3
+            ],
+            [
+              "rgb(35, 37, 42)",
+              2
+            ],
+            [
+              "rgba(255, 255, 255, 0.16)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgba(255, 255, 255, 0.05) | r=8px",
+              1
+            ],
+            [
+              "1px solid rgba(255, 255, 255, 0.08) | r=9999px",
+              1
+            ]
+          ],
+          "boxShadows": [],
+          "backdropFilters": [
+            {
+              "tag": "header",
+              "cls": "TZTsQG_header TZTsQG_header",
+              "backdropFilter": "blur(20px)",
+              "backgroundColor": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "layout": {
+          "headerHeightPx": 73,
+          "sidebarWidthPx": null,
+          "mainRect": {
+            "w": 1440,
+            "h": 8602,
+            "padding": "72px 0px 0px"
+          },
+          "visibleNavLinkCount": 7
+        },
+        "tables": [],
+        "inputs": [
+          {
+            "tag": "select",
+            "type": "",
+            "h": 32,
+            "fontSize": "13px",
+            "borderRadius": "8px",
+            "border": "0px none rgb(247, 248, 248)",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": [
+            {
+              "w": 265,
+              "h": 171,
+              "textSamples": []
+            }
+          ]
+        },
+        "root_css_vars_sample": {
+          "--header-height": "72px",
+          "--header-blur": "20px",
+          "--page-padding-inline": "24px",
+          "--page-padding-block": "64px",
+          "--page-padding-left": "max(0px, 24px)",
+          "--page-padding-right": "max(0px, 24px)",
+          "--page-max-width": "1024px",
+          "--prose-max-width": "624px",
+          "--homepage-outer-padding": "46px",
+          "--homepage-max-width": "calc(1344px + 46px * 2)",
+          "--homepage-padding-inset": "32px",
+          "--grid-columns": "12",
+          "--page-inset": "32px",
+          "--layer-debug": "11000",
+          "--layer-max": "10000",
+          "--layer-skip-nav": "5000",
+          "--layer-context-menu": "1200",
+          "--layer-tooltip": "1100",
+          "--layer-toasts": "800",
+          "--layer-dialog": "700",
+          "--layer-dialog-overlay": "699",
+          "--layer-command-menu": "650",
+          "--layer-popover": "600",
+          "--layer-overlay": "500",
+          "--layer-header": "100",
+          "--layer-scrollbar": "75",
+          "--layer-footer": "50",
+          "--layer-3": "3",
+          "--layer-2": "2",
+          "--layer-1": "1",
+          "--radius-4": "4px",
+          "--radius-6": "6px",
+          "--radius-8": "8px",
+          "--radius-12": "12px",
+          "--radius-16": "16px",
+          "--radius-24": "24px",
+          "--radius-32": "32px",
+          "--radius-rounded": "9999px",
+          "--radius-circle": "50%",
+          "--border-hairline": "1px",
+          "--font-serif-display": "\"Tiempos Headline\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+          "--font-monospace": "\"Berkeley Mono\", ui-monospace, \"SF Mono\", \"Menlo\", monospace",
+          "--font-monospace-settings": "\"cv01\", \"ss02\"",
+          "--font-regular": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Open Sans\", \"Helvetica Neue\", sans-serif",
+          "--font-emoji": "\"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Segoe UI\", \"Twemoji Mozilla\", \"Noto Color Emoji\", \"Android Emoji\"",
+          "--font-weight-light": "300",
+          "--font-weight-normal": "400",
+          "--font-weight-medium": "510",
+          "--font-weight-semibold": "590",
+          "--font-weight-bold": "680",
+          "--underline-thickness": "from-font",
+          "--underline-offset": "clamp(2px, .175em, 4px)",
+          "--speed-highlightFadeIn": "0s",
+          "--speed-highlightFadeOut": ".15s",
+          "--speed-quickTransition": ".1s",
+          "--speed-regularTransition": ".25s",
+          "--mask-visible": "black",
+          "--mask-on": "black",
+          "--mask-ease": "#0003",
+          "--mask-invisible": "transparent",
+          "--mask-off": "transparent",
+          "--shadow-none": "0px 0px 0px transparent",
+          "--shadow-tiny": "0px 0px 0px transparent",
+          "--shadow-low": "0px 2px 4px #0000001a",
+          "--shadow-medium": "0px 4px 24px #0003",
+          "--shadow-high": "0px 7px 32px #00000059",
+          "--transparent": "#fff0",
+          "--min-tap-size": "44px",
+          "--dvh": "1dvh",
+          "--100dvh": "calc(100 * 1dvh)",
+          "--svh": "1svh",
+          "--100svh": "calc(100 * 1svh)",
+          "--1fr": "minmax(0, 1fr)",
+          "--scrollbar-color": "#ffffff1a",
+          "--scrollbar-color-hover": "#fff3",
+          "--scrollbar-color-active": "#fff6",
+          "--scrollbar-size": "6px",
+          "--scrollbar-size-active": "10px",
+          "--scrollbar-gap": "4px",
+          "--ease-in-quad": "cubic-bezier(.55, .085, .68, .53)",
+          "--ease-in-cubic": "cubic-bezier(.55, .055, .675, .19)",
+          "--ease-in-quart": "cubic-bezier(.895, .03, .685, .22)",
+          "--ease-in-quint": "cubic-bezier(.755, .05, .855, .06)",
+          "--ease-in-expo": "cubic-bezier(.95, .05, .795, .035)",
+          "--ease-in-circ": "cubic-bezier(.6, .04, .98, .335)",
+          "--ease-out-quad": "cubic-bezier(.25, .46, .45, .94)",
+          "--ease-out-cubic": "cubic-bezier(.215, .61, .355, 1)",
+          "--ease-out-quart": "cubic-bezier(.165, .84, .44, 1)",
+          "--ease-out-quint": "cubic-bezier(.23, 1, .32, 1)",
+          "--ease-out-expo": "cubic-bezier(.19, 1, .22, 1)",
+          "--ease-out-circ": "cubic-bezier(.075, .82, .165, 1)",
+          "--ease-in-out-quad": "cubic-bezier(.455, .03, .515, .955)",
+          "--ease-in-out-cubic": "cubic-bezier(.645, .045, .355, 1)",
+          "--ease-in-out-quart": "cubic-bezier(.77, 0, .175, 1)",
+          "--ease-in-out-quint": "cubic-bezier(.86, 0, .07, 1)",
+          "--ease-in-out-expo": "cubic-bezier(1, 0, 0, 1)",
+          "--ease-in-out-circ": "cubic-bezier(.785, .135, .15, .86)",
+          "--color-white": "#fff",
+          "--color-black": "#000",
+          "--color-blue": "#4ea7fc"
+        },
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "",
+              "color": "rgb(247, 248, 248)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(247, 248, 248)",
+              "outline": "rgba(0, 0, 0, 0) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(247, 248, 248)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(247, 248, 248)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(94, 105, 209) solid 1px",
+              "outlineOffset": "2px",
+              "boxShadow": "none",
+              "border": "rgb(247, 248, 248)"
+            }
+          },
+          "button": {
+            "before": {
+              "text": "Product",
+              "color": "rgb(138, 143, 152)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(138, 143, 152)",
+              "outline": "rgba(0, 0, 0, 0) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(247, 248, 248)",
+              "bg": "rgba(255, 255, 255, 0.08)",
+              "border": "rgb(247, 248, 248)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(94, 105, 209) solid 1px",
+              "outlineOffset": "2px",
+              "boxShadow": "none",
+              "border": "rgb(247, 248, 248)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 8190,
+          "headerHeightPx": 65,
+          "visibleNavLinks": 3
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Dark editorial hero (#08090A canvas) with subtle radial vignette",
+        "surface_model": "Hairline-bounded architectural grid lines in purple-tinted dark indigo on matte black",
+        "navigation_pattern": "Single-row top bar with brand mark, 6 text links, subtle vertical rule, Log in, pill Sign up CTA; collapses to 2-line hamburger on 390px"
+      }
+    },
+    "stripe-dashboard-charts": {
+      "source_url": "https://support.stripe.com/questions/dashboard-home-page-charts-for-business-insights",
+      "final_url": "https://support.stripe.com/questions/dashboard-home-page-charts-for-business-insights",
+      "accessed_at_utc": "2026-11-27T15:07:32.988307+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Dashboard home page charts for business insights : Stripe: Help & Support",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "Segoe UI",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Segoe UI",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Segoe UI",
+            "weight": "600",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Segoe UI",
+            "weight": "700",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Docs APIs & SDKs Create account Sign in Dashboard home page charts for",
+            "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Ubuntu, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "normal",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(60, 66, 87)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "w": 1440,
+              "h": 3070
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Dashboard home page charts for business insights",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "24px",
+              "fontWeight": "400",
+              "lineHeight": "32px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 32
+              }
+            }
+          ],
+          "h2": [
+            {
+              "tag": "h2",
+              "text": "Important notes about home charts",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "24px",
+              "fontWeight": "400",
+              "lineHeight": "32px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 32
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Customize the date range",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "24px",
+              "fontWeight": "400",
+              "lineHeight": "32px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 32
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Related articles",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 24
+              }
+            }
+          ],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "Automatic Rounding of Units",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "20px",
+              "fontWeight": "400",
+              "lineHeight": "28px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 28
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "The Stripe Dashboard, has various charts that provide a quick look at ",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 72
+              }
+            },
+            {
+              "tag": "p",
+              "text": "To see all available charts and data available, click Add or Edit to r",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 72
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Change the date range for the charts on your Dashboard:",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(26, 44, 68)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 616,
+                "h": 24
+              }
+            }
+          ],
+          "code": [],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "normal",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(83, 58, 253)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 175,
+                "h": 25
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Docs",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(83, 58, 253)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 30,
+                "h": 19
+              }
+            },
+            {
+              "tag": "a",
+              "text": "APIs & SDKs",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(83, 58, 253)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 89,
+                "h": 19
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "normal",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(65, 69, 82)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 22,
+                "h": 36
+              }
+            },
+            {
+              "tag": "button",
+              "text": "Yes",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(60, 66, 87)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 36,
+                "h": 28
+              }
+            },
+            {
+              "tag": "button",
+              "text": "No",
+              "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(60, 66, 87)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 35,
+                "h": 28
+              }
+            }
+          ],
+          "th": [],
+          "td": []
+        },
+        "surfaces": {
+          "htmlBg": "rgba(0, 0, 0, 0)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "colorScheme": "normal",
+          "topBackgrounds": [
+            [
+              "rgb(255, 255, 255)",
+              6
+            ],
+            [
+              "rgb(247, 250, 252)",
+              3
+            ],
+            [
+              "rgb(84, 111, 208)",
+              1
+            ],
+            [
+              "rgb(164, 218, 252)",
+              1
+            ],
+            [
+              "rgb(19, 31, 65)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "2px solid rgb(227, 232, 238) | r=0px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 1px 1px 0px, rgba(60, 66, 87, 0.16) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(60, 66, 87, 0.08) 0px 2px 5px 0px",
+            "rgb(227, 232, 238) 0px 1px 0px 0px inset"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": 36,
+          "sidebarWidthPx": null,
+          "mainRect": {
+            "w": 616,
+            "h": 2048,
+            "padding": "0px"
+          },
+          "visibleNavLinkCount": 10
+        },
+        "tables": [],
+        "inputs": [
+          {
+            "tag": "input",
+            "type": "search",
+            "h": 36,
+            "fontSize": "14px",
+            "borderRadius": "4px",
+            "border": "0px none rgb(60, 66, 87)",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {},
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "",
+              "color": "rgb(83, 58, 253)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(83, 58, 253)",
+              "outline": "rgb(83, 58, 253) none 0px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(83, 58, 253)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(83, 58, 253)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(83, 58, 253) none 0px",
+              "outlineOffset": "1px",
+              "boxShadow": "none",
+              "border": "rgb(83, 58, 253)"
+            }
+          },
+          "button": {
+            "before": {
+              "text": "",
+              "color": "rgb(65, 69, 82)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(65, 69, 82)",
+              "outline": "rgb(65, 69, 82) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(65, 69, 82)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(65, 69, 82)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(65, 69, 82) none 3px",
+              "outlineOffset": "0px",
+              "boxShadow": "none",
+              "border": "rgb(65, 69, 82)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 3917,
+          "headerHeightPx": 80,
+          "visibleNavLinks": 7
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Light documentation shell (#FFFFFF main, #F6F9FC est. right topic rail) showcasing light-mode Stripe Dashboard screenshots",
+        "chart_typography_and_legends": "Embedded screenshots show: top-left metric label + large tabular value ($1,260.00) + muted comparison ($0.00 yesterday); sparse horizontal gridlines; right-aligned faint Y-axis labels ($1.5K, $1K, $500, 0); no heavy legend boxes when single-series"
+      }
+    },
+    "vercel-design-guidelines": {
+      "source_url": "https://vercel.com/design/guidelines",
+      "final_url": "https://vercel.com/design/guidelines",
+      "accessed_at_utc": "2026-11-27T15:06:33.137200+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Web Interface Guidelines",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "Geist Mono",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistSans",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistSans Fallback",
+            "weight": "normal",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Web Interface Guidelines Interfaces succeed because of hundreds of cho",
+            "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(237, 237, 237)",
+            "backgroundColor": "rgb(10, 10, 10)",
+            "rect": {
+              "w": 1425,
+              "h": 8815
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Web Interface Guidelines",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "32px",
+              "fontWeight": "600",
+              "lineHeight": "40px",
+              "letterSpacing": "-1.28px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(237, 237, 237)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 40
+              }
+            },
+            {
+              "tag": "h1",
+              "text": "Vercel-specific",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "24px",
+              "fontWeight": "600",
+              "lineHeight": "32px",
+              "letterSpacing": "-0.96px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(237, 237, 237)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 32
+              }
+            }
+          ],
+          "h2": [
+            {
+              "tag": "h2",
+              "text": "Interactions",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "lineHeight": "24px",
+              "letterSpacing": "-0.32px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 24
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Animations",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "lineHeight": "24px",
+              "letterSpacing": "-0.32px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 24
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Layout",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "lineHeight": "24px",
+              "letterSpacing": "-0.32px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 24
+              }
+            }
+          ],
+          "h3": [],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Interfaces succeed because of hundreds of choices. This is a living, n",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "28px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(161, 161, 161)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 84
+              }
+            },
+            {
+              "tag": "p",
+              "text": "These preferences reflect Vercel\u2019s brand & product choices. They aren\u2019",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "28px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(161, 161, 161)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 28
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Use these guidelines with AI coding agents. Audit all generated interf",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "28px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(161, 161, 161)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 705,
+                "h": 28
+              }
+            }
+          ],
+          "code": [
+            {
+              "tag": "code",
+              "text": ":focus-visible",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13.7143px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(161, 161, 161)",
+              "backgroundColor": "rgb(26, 26, 26)",
+              "rect": {
+                "w": 677,
+                "h": 48
+              }
+            },
+            {
+              "tag": "code",
+              "text": ":focus",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13.7143px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(161, 161, 161)",
+              "backgroundColor": "rgb(26, 26, 26)",
+              "rect": {
+                "w": 59,
+                "h": 24
+              }
+            }
+          ],
+          "navLink": [],
+          "button": [
+            {
+              "tag": "button",
+              "text": "",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "21px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(237, 237, 237)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 32,
+                "h": 32
+              }
+            }
+          ],
+          "th": [],
+          "td": []
+        },
+        "surfaces": {
+          "htmlBg": "rgb(10, 10, 10)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(10, 10, 10)",
+          "colorScheme": "normal",
+          "topBackgrounds": [
+            [
+              "rgb(10, 10, 10)",
+              3
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgba(255, 255, 255, 0.14) | r=6px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": null,
+          "sidebarWidthPx": null,
+          "mainRect": {
+            "w": 705,
+            "h": 8614,
+            "padding": "0px"
+          },
+          "visibleNavLinkCount": 0
+        },
+        "tables": [],
+        "inputs": [],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {
+          "--font-sans": "\"GeistSans\", \"GeistSans Fallback\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "--font-mono": "\"Geist Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace"
+        },
+        "interactions": {
+          "button": {
+            "before": {
+              "text": "",
+              "color": "rgb(237, 237, 237)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(31, 31, 31)",
+              "outline": "rgb(237, 237, 237) none 3px",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+            },
+            "hover": {
+              "color": "rgb(237, 237, 237)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(31, 31, 31)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(46, 46, 46) 0px 0px 0px 1px"
+            },
+            "focus": {
+              "outline": "rgb(16, 16, 16) none 1px",
+              "outlineOffset": "0px",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(46, 46, 46) 0px 0px 0px 1px",
+              "border": "rgb(31, 31, 31)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "scrollHeight": 13947,
+          "headerHeightPx": null,
+          "visibleNavLinks": 0
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Dark monochrome documentation sheet (#0A0A0A) with crisp high-contrast off-white text (#EDEDED)",
+        "surface_model": "Single-column centered reading measure with inline monospace code pills"
+      }
+    },
+    "vercel-font": {
+      "source_url": "https://vercel.com/font",
+      "final_url": "https://vercel.com/font",
+      "accessed_at_utc": "2026-11-27T15:06:39.983800+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Geist Font",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "GeistPixelCircle",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistPixelGrid",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistPixelLine",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistPixelTriangle",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Geist Mono",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistSans",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistPixelSquare",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistSerif",
+            "weight": "400",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Sans Serif Mono Pixel Get It New Geist Serif is now available Geist. G",
+            "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(23, 23, 23)",
+            "backgroundColor": "rgb(250, 250, 250)",
+            "rect": {
+              "w": 1425,
+              "h": 8942
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Geist.",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 1,
+                "h": 1
+              }
+            }
+          ],
+          "h2": [
+            {
+              "tag": "h2",
+              "text": "Description",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 1,
+                "h": 1
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Interactive glyph inspector",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 1,
+                "h": 1
+              }
+            },
+            {
+              "tag": "h2",
+              "text": "Interactive font playground",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 1,
+                "h": 1
+              }
+            }
+          ],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "Use with Next.js",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "20px",
+              "fontWeight": "500",
+              "lineHeight": "26px",
+              "letterSpacing": "-0.4px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 584,
+                "h": 26
+              }
+            },
+            {
+              "tag": "h3",
+              "text": "Use with Next.js",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "20px",
+              "fontWeight": "500",
+              "lineHeight": "26px",
+              "letterSpacing": "-0.4px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 584,
+                "h": 26
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Geist Serif is now available",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 196,
+                "h": 24
+              }
+            },
+            {
+              "tag": "p",
+              "text": "At Vercel, we\u2019ve developed Geist, a typeface specifically designed for",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "400",
+              "lineHeight": "28px",
+              "letterSpacing": "-0.36px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 394,
+                "h": 133
+              }
+            },
+            {
+              "tag": "p",
+              "text": "After perfecting the monospace variant, we expanded Geist into a Sans,",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "18px",
+              "fontWeight": "400",
+              "lineHeight": "28px",
+              "letterSpacing": "-0.36px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 394,
+                "h": 84
+              }
+            }
+          ],
+          "code": [
+            {
+              "tag": "code",
+              "text": "font-feature-settings",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13.7143px",
+              "fontWeight": "500",
+              "lineHeight": "19.5918px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgb(242, 242, 242)",
+              "rect": {
+                "w": 182,
+                "h": 24
+              }
+            },
+            {
+              "tag": "pre",
+              "text": "\u25b2 ~ npm i geist",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 522,
+                "h": 20
+              }
+            }
+          ],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 41,
+                "h": 38
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Get It",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "500",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(23, 23, 23)",
+              "rect": {
+                "w": 105,
+                "h": 40
+              }
+            },
+            {
+              "tag": "a",
+              "text": "AI SDK",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 50,
+                "h": 24
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "A",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "36px",
+              "fontWeight": "400",
+              "lineHeight": "54px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 75,
+                "h": 75
+              }
+            },
+            {
+              "tag": "button",
+              "text": "\u00c1",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "36px",
+              "fontWeight": "400",
+              "lineHeight": "54px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 75,
+                "h": 75
+              }
+            },
+            {
+              "tag": "button",
+              "text": "\u0102",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "36px",
+              "fontWeight": "400",
+              "lineHeight": "54px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 75,
+                "h": 75
+              }
+            }
+          ],
+          "th": [
+            {
+              "tag": "th",
+              "text": "Feature",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 228,
+                "h": 36
+              }
+            },
+            {
+              "tag": "th",
+              "text": "NPM",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 104,
+                "h": 36
+              }
+            }
+          ],
+          "td": [
+            {
+              "tag": "td",
+              "text": "font-feature-settings",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 228,
+                "h": 43
+              }
+            },
+            {
+              "tag": "td",
+              "text": "Yes",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 104,
+                "h": 43
+              }
+            }
+          ]
+        },
+        "surfaces": {
+          "htmlBg": "rgb(250, 250, 250)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(250, 250, 250)",
+          "colorScheme": "light",
+          "topBackgrounds": [
+            [
+              "rgb(250, 250, 250)",
+              8
+            ],
+            [
+              "rgb(255, 255, 255)",
+              8
+            ],
+            [
+              "rgb(235, 235, 235)",
+              4
+            ],
+            [
+              "rgb(230, 230, 230)",
+              3
+            ],
+            [
+              "rgb(23, 23, 23)",
+              2
+            ],
+            [
+              "rgb(242, 242, 242)",
+              2
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgba(0, 0, 0, 0.08) | r=6px",
+              4
+            ],
+            [
+              "1px solid rgb(235, 235, 235) | r=8px",
+              2
+            ],
+            [
+              "1px solid rgba(0, 0, 0, 0.08) | r=128px",
+              1
+            ],
+            [
+              "1px solid rgb(235, 235, 235) | r=0px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04) 0px 1px 2px 0px",
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(235, 235, 235) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px",
+            "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px",
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(235, 235, 235) 0px 0px 0px 1px",
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": 120,
+          "sidebarWidthPx": null,
+          "mainRect": {
+            "w": 1361,
+            "h": 8164,
+            "padding": "0px"
+          },
+          "visibleNavLinkCount": 83
+        },
+        "tables": [
+          {
+            "rows": 6,
+            "cols": 8,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "padding": "0px 8px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px 8px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 43
+          }
+        ],
+        "inputs": [
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "16px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(255, 255, 255)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "16px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(23, 23, 23)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "16px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(23, 23, 23)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "16px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(23, 23, 23)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "select",
+            "type": "",
+            "h": 32,
+            "fontSize": "14px",
+            "borderRadius": "6px",
+            "border": "0px none rgb(235, 235, 235)",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "input",
+            "type": "radio",
+            "h": 1,
+            "fontSize": "16px",
+            "borderRadius": "50%",
+            "border": "0px none rgb(23, 23, 23)",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": [
+            {
+              "w": 782,
+              "h": 241,
+              "textSamples": [
+                {
+                  "text": "Geist.",
+                  "fontSize": "337px",
+                  "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+                  "fill": "rgb(23, 23, 23)"
+                }
+              ]
+            }
+          ]
+        },
+        "root_css_vars_sample": {
+          "--font-sans": "\"GeistSans\", \"GeistSans Fallback\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "--font-mono": "\"Geist Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace"
+        },
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "",
+              "color": "rgb(23, 23, 23)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(235, 235, 235)",
+              "outline": "rgb(23, 23, 23) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(23, 23, 23)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(235, 235, 235)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(16, 16, 16) none 1px",
+              "outlineOffset": "1px",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 114, 245) 0px 0px 0px 4px",
+              "border": "rgb(235, 235, 235)"
+            }
+          },
+          "button": {
+            "before": {
+              "text": "A",
+              "color": "rgb(23, 23, 23)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(235, 235, 235)",
+              "outline": "rgb(23, 23, 23) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(255, 255, 255)",
+              "bg": "rgb(23, 23, 23)",
+              "border": "rgb(235, 235, 235)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(16, 16, 16) none 1px",
+              "outlineOffset": "0px",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 114, 245) 0px 0px 0px 4px",
+              "border": "rgb(235, 235, 235)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "scrollHeight": 8511,
+          "headerHeightPx": 64,
+          "visibleNavLinks": 83
+        }
+      },
+      "visual_estimates": {
+        "polarity": "Daylight specimen canvas (#FAFAFA) with floating top pill switcher (Sans / Serif / Mono / Pixel)",
+        "typography_hierarchy": "Metric grid overlay explicitly marks cap height (710), x-height (530), baseline (0), and descender (-150)"
+      }
+    },
+    "vercel-geist-typography": {
+      "source_url": "https://vercel.com/geist/typography",
+      "final_url": "https://vercel.com/geist/typography",
+      "accessed_at_utc": "2026-11-27T15:06:24.053046+00:00",
+      "http_status": 200,
+      "access_status": "accessible",
+      "title": "Typography",
+      "measured": {
+        "loaded_fonts": [
+          {
+            "family": "Geist Mono",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GeistSans",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          }
+        ],
+        "typography": {
+          "body": {
+            "tag": "body",
+            "text": "Geist Design System Search Geist Ctrl K Select a display theme: system",
+            "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+            "fontVariantNumeric": "normal",
+            "color": "rgb(23, 23, 23)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "rect": {
+              "w": 1425,
+              "h": 3558
+            }
+          },
+          "h1": [
+            {
+              "tag": "h1",
+              "text": "Typography",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "40px",
+              "fontWeight": "600",
+              "lineHeight": "48px",
+              "letterSpacing": "-2.4px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 862,
+                "h": 48
+              }
+            }
+          ],
+          "h2": [],
+          "h3": [
+            {
+              "tag": "h3",
+              "text": "Usage",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "24px",
+              "fontWeight": "600",
+              "lineHeight": "32px",
+              "letterSpacing": "-0.96px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 862,
+                "h": 32
+              }
+            },
+            {
+              "tag": "h3",
+              "text": "Headings",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "24px",
+              "fontWeight": "600",
+              "lineHeight": "32px",
+              "letterSpacing": "-0.96px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 862,
+                "h": 32
+              }
+            }
+          ],
+          "p": [
+            {
+              "tag": "p",
+              "text": "Geist Design System",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "letterSpacing": "-0.32px",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 153,
+                "h": 24
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Rules of typesetting throughout the system.",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "20px",
+              "fontWeight": "400",
+              "lineHeight": "30px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 862,
+                "h": 30
+              }
+            },
+            {
+              "tag": "p",
+              "text": "Our typography styles can be consumed as Tailwind classes. The classes",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 862,
+                "h": 48
+              }
+            }
+          ],
+          "code": [
+            {
+              "tag": "code",
+              "text": "font-size",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13.7143px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgb(242, 242, 242)",
+              "rect": {
+                "w": 83,
+                "h": 24
+              }
+            },
+            {
+              "tag": "code",
+              "text": "line-height",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13.7143px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "normal",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgb(242, 242, 242)",
+              "rect": {
+                "w": 100,
+                "h": 24
+              }
+            }
+          ],
+          "navLink": [
+            {
+              "tag": "a",
+              "text": "Geist Design System",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 196,
+                "h": 27
+              }
+            },
+            {
+              "tag": "a",
+              "text": "Next Introduction",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "16px",
+              "fontWeight": "400",
+              "lineHeight": "24px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 127,
+                "h": 56
+              }
+            }
+          ],
+          "button": [
+            {
+              "tag": "button",
+              "text": "Search Geist Ctrl K",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\"",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 220,
+                "h": 32
+              }
+            },
+            {
+              "tag": "button",
+              "text": "1",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\" 0",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(168, 168, 168)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 32,
+                "h": 20
+              }
+            },
+            {
+              "tag": "button",
+              "text": "2",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"liga\" 0",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(168, 168, 168)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 32,
+                "h": 20
+              }
+            }
+          ],
+          "th": [
+            {
+              "tag": "th",
+              "text": "Example",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 542,
+                "h": 56
+              }
+            },
+            {
+              "tag": "th",
+              "text": "Class name",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(23, 23, 23)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 201,
+                "h": 56
+              }
+            }
+          ],
+          "td": [
+            {
+              "tag": "td",
+              "text": "Heading 72",
+              "fontFamily": "GeistSans, \"GeistSans Fallback\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 542,
+                "h": 93
+              }
+            },
+            {
+              "tag": "td",
+              "text": "text-heading-72",
+              "fontFamily": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace",
+              "fontSize": "13px",
+              "fontWeight": "400",
+              "lineHeight": "20px",
+              "letterSpacing": "normal",
+              "fontFeatureSettings": "\"calt\" 0, \"rlig\", \"ss11\"",
+              "fontVariantNumeric": "normal",
+              "color": "rgb(77, 77, 77)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "rect": {
+                "w": 201,
+                "h": 93
+              }
+            }
+          ]
+        },
+        "surfaces": {
+          "htmlBg": "rgb(250, 250, 250)",
+          "htmlBgImage": "none",
+          "bodyBg": "rgb(255, 255, 255)",
+          "colorScheme": "light",
+          "topBackgrounds": [
+            [
+              "rgb(255, 255, 255)",
+              3
+            ],
+            [
+              "rgb(250, 250, 250)",
+              2
+            ],
+            [
+              "rgb(23, 23, 23)",
+              1
+            ]
+          ],
+          "topBorders": [
+            [
+              "1px solid rgb(235, 235, 235) | r=4px",
+              1
+            ],
+            [
+              "1px solid rgb(235, 235, 235) | r=8px",
+              1
+            ],
+            [
+              "1px solid rgb(235, 235, 235) | r=0px",
+              1
+            ]
+          ],
+          "boxShadows": [
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 2px 0px, rgb(250, 250, 250) 0px 0px 0px 1px",
+            "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px"
+          ],
+          "backdropFilters": []
+        },
+        "layout": {
+          "headerHeightPx": 65,
+          "sidebarWidthPx": 260,
+          "mainRect": {
+            "w": 1220,
+            "h": 3493,
+            "padding": "0px"
+          },
+          "visibleNavLinkCount": 2
+        },
+        "tables": [
+          {
+            "rows": 11,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "padding": "0px 8px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px 8px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 93
+          },
+          {
+            "rows": 4,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "padding": "0px 8px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px 8px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 56
+          },
+          {
+            "rows": 10,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "padding": "0px 8px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px 8px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 56
+          },
+          {
+            "rows": 8,
+            "cols": 6,
+            "thStyle": {
+              "fontSize": "14px",
+              "fontWeight": "500",
+              "padding": "0px 8px",
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            "tdStyle": {
+              "fontSize": "14px",
+              "padding": "10px 8px",
+              "fontVariantNumeric": "normal"
+            },
+            "rowHeightPx": 57
+          }
+        ],
+        "inputs": [],
+        "charts": {
+          "canvases": [],
+          "largeSvgs": []
+        },
+        "root_css_vars_sample": {
+          "--font-sans": "\"GeistSans\", \"GeistSans Fallback\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+          "--font-mono": "\"Geist Mono\", Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace"
+        },
+        "interactions": {
+          "navLink": {
+            "before": {
+              "text": "Geist Design System",
+              "color": "rgb(23, 23, 23)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(235, 235, 235)",
+              "outline": "rgb(23, 23, 23) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(23, 23, 23)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(235, 235, 235)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(16, 16, 16) auto 1px",
+              "outlineOffset": "1px",
+              "boxShadow": "none",
+              "border": "rgb(235, 235, 235)"
+            }
+          },
+          "button": {
+            "before": {
+              "text": "Search Geist\nCtrl\nK",
+              "color": "rgb(77, 77, 77)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "border": "rgb(235, 235, 235)",
+              "outline": "rgb(77, 77, 77) none 3px",
+              "boxShadow": "none"
+            },
+            "hover": {
+              "color": "rgb(77, 77, 77)",
+              "bg": "rgba(0, 0, 0, 0.05)",
+              "border": "rgb(201, 201, 201)",
+              "boxShadow": "none"
+            },
+            "focus": {
+              "outline": "rgb(16, 16, 16) none 1px",
+              "outlineOffset": "0px",
+              "boxShadow": "none",
+              "border": "rgb(201, 201, 201)"
+            }
+          }
+        },
+        "mobile_390x844": {
+          "viewport": {
+            "w": 390,
+            "h": 844
+          },
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "scrollHeight": 4768,
+          "headerHeightPx": 65,
+          "visibleNavLinks": 2
+        }
+      },
+      "visual_estimates": {
+        "polarity": "High-key daylight (#FAFAFA outer rail / #FFFFFF content surface)",
+        "surface_model": "Zero drop shadows; 1px subtle grey hairlines divide sticky sidebar, header, and spec tables",
+        "typography_hierarchy": "Clear functional split between Heading (negative tracking), Button, Label (with explicit tabular numeral variant), and Copy (generous line-height)"
+      }
+    }
+  }
+}

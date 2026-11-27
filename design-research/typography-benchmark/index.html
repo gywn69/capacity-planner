@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capacity Planner V2.3 | Typography Benchmark (Inter Variable vs Geist Sans vs IBM Plex Sans)</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --canvas: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F7FAFC;
+      --line: #D6E0E9;
+      --ink: #13263A;
+      --ink-secondary: #40566C;
+      --ink-muted: #52677B;
+      --brand: #086E80;
+      --brand-soft: #E3F1F3;
+      --brand-line: #B7DDE3;
+      --physics: #08788A;
+      --discharge: #94600B;
+      --danger: #A12A35;
+      --danger-soft: #FCEAEC;
+      --danger-line: #E7B6BC;
+      --warning: #855108;
+      --warning-soft: #FFF3DA;
+      --warning-line: #E9C98E;
+      --success: #176849;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .page-header p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .meta-pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 14px 20px 28px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1120px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+        padding: 12px 14px 24px;
+      }
+    }
+
+    .specimen-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .font-inter { font-family: "Inter Variable", system-ui, sans-serif; }
+    .font-geist { font-family: "Geist Sans", system-ui, sans-serif; }
+    .font-plex  { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+    .col-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .col-banner h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .col-banner span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .route-head h3 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .route-head .sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+    }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-line); }
+    .badge.warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-line); }
+    .badge.brand { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-line); }
+
+    .risk-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .risk-box .headline {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .risk-box .detail {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .kpi-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: var(--surface);
+    }
+    .kpi-label {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .kpi-val {
+      margin: 2px 0 0;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-val.physics { color: var(--physics); }
+    .kpi-val.discharge { color: var(--discharge); }
+    .kpi-val.pick { font-size: 15px; line-height: 1.3; color: var(--brand); letter-spacing: -0.01em; }
+    .kpi-sub {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tbl-wrap {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 7px 8px;
+      border-top: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tbody tr.guarded {
+      background: rgba(227, 241, 243, 0.45);
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .neg { color: var(--success); font-weight: 600; }
+    .pos { color: var(--danger); font-weight: 600; }
+
+    .specimen-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+    }
+    .specimen-title {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .glyph-row {
+      font-size: 13.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .footnote {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+    .mono-sample {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Typography Benchmark: Identical Capacity Planner Operations Content</h1>
+      <p>Controlled comparison across Inter Variable, Geist Sans, and IBM Plex Sans using frozen Phase 6 outputs (F15 In-Support + F1C OOD).</p>
+    </div>
+    <span class="meta-pill" id="engine-meta">Loading frozen scenario...</span>
+  </header>
+
+  <main class="grid-3" id="benchmark-grid"></main>
+
+  <script>
+    const FAMILIES = [
+      { id: 'inter', name: 'Inter Variable', cls: 'font-inter', meta: 'SIL OFL 1.1 · Variable 100..900' },
+      { id: 'geist', name: 'Geist Sans', cls: 'font-geist', meta: 'SIL OFL 1.1 · Variable 100..900' },
+      { id: 'plex',  name: 'IBM Plex Sans', cls: 'font-plex',  meta: 'SIL OFL 1.1 · 400/500/600/700' },
+    ];
+
+    const SHORT_LABELS = {
+      baseline: 'Baseline schedule',
+      advance_2h: 'Advance ETA 2 h',
+      reserve_2m3: 'Reserve +2 m3',
+      combined: 'Combined (-2h/+2m3)',
+    };
+
+    function fmtHorizon(v) {
+      return v >= 23.999 ? '24.00 h (capped)' : `${v.toFixed(2)} h`;
+    }
+
+    function fmtDelta(val, base, isBase, decimals, unit) {
+      if (isBase) return `${(0).toFixed(decimals)} ${unit}`;
+      const d = val - base;
+      if (Math.abs(d) < 1e-9) return `${(0).toFixed(decimals)} ${unit}`;
+      return `${d > 0 ? '+' : '-'}${Math.abs(d).toFixed(decimals)} ${unit}`;
+    }
+
+    async function init() {
+      const resp = await fetch('../prototypes/data/scenarios.json');
+      const data = await resp.json();
+      const f15 = data.presets.find((p) => p.id === 'in_support_f15');
+      const f1c = data.presets.find((p) => p.id === 'ood_f1c');
+      const r15 = f15.result;
+      const r1c = f1c.result;
+      const base15 = r15.options.find((o) => o.option === 'baseline');
+      const pick15 = r15.options.find((o) => o.option === r15.guarded_sandbox_option);
+
+      document.getElementById('engine-meta').textContent =
+        `${data.engine_version} · ${data.manifest_count}/10 SHA-256 verified · Actual: ${r15.actual_decision}`;
+
+      const grid = document.getElementById('benchmark-grid');
+      for (const fam of FAMILIES) {
+        const col = document.createElement('section');
+        col.className = `specimen-col ${fam.cls}`;
+        col.dataset.fontId = fam.id;
+
+        const gap15 = (base15.physics_release_h - base15.physics_full_h).toFixed(2);
+        const rowsHtml = ['baseline', 'advance_2h', 'reserve_2m3', 'combined'].map((optId) => {
+          const row = r15.options.find((o) => o.option === optId);
+          const isBase = optId === 'baseline';
+          const isPick = optId === r15.guarded_sandbox_option;
+          const dCost = isBase ? 0 : row.physics_cost_proxy_million - base15.physics_cost_proxy_million;
+          const dCo2 = isBase ? 0 : row.physics_co2_proxy_kg - base15.physics_co2_proxy_kg;
+          const costCls = dCost < -1e-6 ? 'neg' : dCost > 1e-6 ? 'pos' : '';
+          const co2Cls = dCo2 < -1e-6 ? 'neg' : dCo2 > 1e-6 ? 'pos' : '';
+          return `
+            <tr class="${isPick ? 'guarded' : ''}">
+              <td><strong>${SHORT_LABELS[optId]}</strong>${isPick ? ' <span class="badge brand" style="padding:1px 5px;font-size:10px;">Pick</span>' : ''}</td>
+              <td class="num">${fmtHorizon(row.physics_full_h)}</td>
+              <td class="num">${fmtHorizon(row.physics_release_h)}</td>
+              <td class="num ${costCls}">${fmtDelta(row.physics_cost_proxy_million, base15.physics_cost_proxy_million, isBase, 2, 'M')}</td>
+              <td class="num ${co2Cls}">${fmtDelta(row.physics_co2_proxy_kg, base15.physics_co2_proxy_kg, isBase, 1, 'kg')}</td>
+            </tr>
+          `;
+        }).join('');
+
+        col.innerHTML = `
+          <div class="col-banner">
+            <h2>${fam.name}</h2>
+            <span>${fam.meta}</span>
+          </div>
+
+          <div class="route-head">
+            <h3 data-probe="heading">Operations</h3>
+            <p class="sub" data-probe="subtitle">Scenario planning · 24 h capped horizon · Synthetic sandbox</p>
+          </div>
+
+          <div class="badge-row">
+            <span class="badge warning">Synthetic sandbox</span>
+            <span class="badge danger">Actual decision: HOLD</span>
+            <span class="badge danger">${r15.risk4.guarded_alert ? '4 h alert active' : 'No 4 h alert'}</span>
+            <span class="badge">Inside F15 marginal bounds</span>
+          </div>
+
+          <div class="risk-box">
+            <p class="headline">Storage projected to fill before first simulated discharge</p>
+            <p class="detail" data-probe="prose">
+              Point-estimate gap: <strong style="font-variant-numeric:tabular-nums;">${gap15} h</strong> (discharge minus full; not rig downtime).
+              OOD F1C score: ${r1c.risk4.ai_score_uncalibrated_research.toFixed(4)} (Uncalibrated model score).
+            </p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <p class="kpi-label">Time to full (no transfer)</p>
+              <p class="kpi-val physics" data-probe="kpi-full">${fmtHorizon(base15.physics_full_h)}</p>
+              <p class="kpi-sub">90th synth. range: ${base15.full_validation_error_band_h[0].toFixed(2)}–${base15.full_validation_error_band_h[1].toFixed(2)} h</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">First simulated discharge</p>
+              <p class="kpi-val discharge" data-probe="kpi-release">${fmtHorizon(base15.physics_release_h)}</p>
+              <p class="kpi-sub">90th synth. range: ${base15.release_validation_error_band_h[0].toFixed(2)}–${base15.release_validation_error_band_h[1].toFixed(2)} h</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Blocked inflow equiv.</p>
+              <p class="kpi-val" data-probe="kpi-blocked">${base15.physics_blocked_h.toFixed(2)} h</p>
+              <p class="kpi-sub">Rejected inflow / rate (not NPT)</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Guarded sandbox pick</p>
+              <p class="kpi-val pick">Reserve +2 m3 capacity</p>
+              <p class="kpi-sub">Delta ${(pick15.physics_cost_proxy_million - base15.physics_cost_proxy_million).toFixed(2)} M IDR · Actual: HOLD</p>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th class="num">Full</th>
+                  <th class="num">Discharge</th>
+                  <th class="num">Delta Cost</th>
+                  <th class="num">Delta CO2</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="specimen-box">
+            <p class="specimen-title">Glyph Disambiguation &amp; Provenance Specimen</p>
+            <div class="glyph-row" data-probe="digits">0123456789 · +/-2.95 h · 24.00 h (capped) · 0.0002 · Volve 15/9-F-15 · l I 1 O 0</div>
+            <p class="footnote">
+              90th-percentile synthetic validation residual range; not a confidence interval.
+              ID: <span class="mono-sample">in_support_f15</span> · <span class="mono-sample">24.00 h (capped)</span>
+            </p>
+          </div>
+        `;
+        grid.appendChild(col);
+      }
+
+      if (document.fonts) {
+        await document.fonts.ready;
+      }
+      window.__BENCHMARK_READY__ = true;
+    }
+
+    init().catch((err) => {
+      console.error(err);
+      document.getElementById('engine-meta').textContent = 'Error loading scenarios: ' + err.message;
+    });
+  </script>
+</body>
+</html>

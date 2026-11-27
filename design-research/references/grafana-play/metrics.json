@@ -1,0 +1,472 @@
+{
+  "slug": "grafana-play",
+  "requested_url": "https://play.grafana.org/",
+  "final_url": "https://play.grafana.org/",
+  "accessed_at_utc": "2026-11-27T15:06:48.031533+00:00",
+  "http_status": 200,
+  "access_status": "accessible",
+  "nav_error": null,
+  "title": "Grafana Play Home - Examples - Dashboards - Grafana",
+  "desktop": {
+    "title": "Grafana Play Home - Examples - Dashboards - Grafana",
+    "textLength": 4882,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "scroll": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900
+    },
+    "loadedFonts": [
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "typography": {
+      "body": {
+        "tag": "body",
+        "text": "Skip to main content Grafana Starred Dashboards Pages New! Explore Dri",
+        "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22px",
+        "letterSpacing": "normal",
+        "fontFeatureSettings": "normal",
+        "fontVariantNumeric": "normal",
+        "color": "rgb(201, 206, 212)",
+        "backgroundColor": "rgb(4, 6, 8)",
+        "rect": {
+          "w": 1440,
+          "h": 900
+        }
+      },
+      "h1": [
+        {
+          "tag": "h1",
+          "text": "Welcome to Grafana Play",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "38.5px",
+          "fontWeight": "800",
+          "lineHeight": "54.5417px",
+          "letterSpacing": "0.48125px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 477,
+            "h": 55
+          }
+        }
+      ],
+      "h2": [
+        {
+          "tag": "h2",
+          "text": "\ud83c\udf1f Featured Grafana Contributor",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "16.8px",
+          "fontWeight": "600",
+          "lineHeight": "22.9091px",
+          "letterSpacing": "-0.152712px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 23, 42)",
+          "rect": {
+            "w": 225,
+            "h": 66
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "\ud83c\udfc6 Visualization of the Month",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "16.8px",
+          "fontWeight": "600",
+          "lineHeight": "22.9091px",
+          "letterSpacing": "-0.152712px",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 23, 42)",
+          "rect": {
+            "w": 438,
+            "h": 43
+          }
+        },
+        {
+          "tag": "h2",
+          "text": "\ud83c\udfc6 Top Community contributors (last 30 days)",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(201, 206, 212)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 61,
+            "h": 22
+          }
+        }
+      ],
+      "h3": [
+        {
+          "tag": "h3",
+          "text": "Dashboard Quest: A Grafana Dashboard Adventure Game",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "18.2px",
+          "fontWeight": "500",
+          "lineHeight": "23.66px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(56, 189, 248)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 86,
+            "h": 142
+          }
+        }
+      ],
+      "p": [
+        {
+          "tag": "p",
+          "text": "Starred",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(146, 153, 162)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 49,
+            "h": 22
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Dashboards",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(231, 147, 90)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 81,
+            "h": 22
+          }
+        },
+        {
+          "tag": "p",
+          "text": "Pages",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(146, 153, 162)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 41,
+            "h": 22
+          }
+        }
+      ],
+      "code": [],
+      "navLink": [
+        {
+          "tag": "a",
+          "text": "Starred",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(146, 153, 162)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 280,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Dashboards",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(231, 147, 90)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 280,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "text": "Pages New!",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(146, 153, 162)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 280,
+            "h": 32
+          }
+        }
+      ],
+      "button": [
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(185, 190, 198)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 18,
+            "h": 18
+          }
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(185, 190, 198)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 16,
+            "h": 16
+          }
+        },
+        {
+          "tag": "button",
+          "text": "",
+          "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "22px",
+          "letterSpacing": "normal",
+          "fontFeatureSettings": "normal",
+          "fontVariantNumeric": "normal",
+          "color": "rgb(185, 190, 198)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "rect": {
+            "w": 16,
+            "h": 16
+          }
+        }
+      ],
+      "th": [],
+      "td": []
+    },
+    "surfaces": {
+      "htmlBg": "rgba(0, 0, 0, 0)",
+      "htmlBgImage": "none",
+      "bodyBg": "rgb(4, 6, 8)",
+      "colorScheme": "dark",
+      "topBackgrounds": [
+        [
+          "rgb(17, 20, 25)",
+          50
+        ],
+        [
+          "rgb(33, 36, 41)",
+          11
+        ],
+        [
+          "rgb(32, 36, 41)",
+          7
+        ],
+        [
+          "rgb(40, 45, 51)",
+          4
+        ],
+        [
+          "rgb(4, 6, 8)",
+          3
+        ],
+        [
+          "rgb(9, 11, 15)",
+          2
+        ],
+        [
+          "rgb(31, 41, 55)",
+          2
+        ],
+        [
+          "rgb(45, 19, 1)",
+          1
+        ],
+        [
+          "rgb(13, 23, 39)",
+          1
+        ]
+      ],
+      "topBorders": [
+        [
+          "1px solid rgb(32, 36, 41) | r=12px",
+          5
+        ],
+        [
+          "1px solid rgba(0, 0, 0, 0) | r=12px",
+          5
+        ],
+        [
+          "1px solid rgba(0, 0, 0, 0) | r=8px",
+          4
+        ],
+        [
+          "1px solid rgb(40, 45, 51) | r=8px",
+          2
+        ],
+        [
+          "2px solid rgb(15, 23, 42) | r=0px",
+          2
+        ],
+        [
+          "1px solid rgb(38, 62, 98) | r=9999px",
+          1
+        ],
+        [
+          "1px solid rgb(40, 45, 51) | r=8px 0px 0px 8px",
+          1
+        ],
+        [
+          "1px solid rgb(40, 45, 51) | r=0px 8px 8px 0px",
+          1
+        ]
+      ],
+      "boxShadows": [
+        "rgba(0, 0, 0, 0.3) 0px 10px 24px 0px",
+        "rgb(32, 36, 41) 0px -1px 0px 0px"
+      ],
+      "backdropFilters": []
+    },
+    "rootVars": {},
+    "layout": {
+      "headerHeightPx": 48,
+      "sidebarWidthPx": null,
+      "mainRect": {
+        "w": 1440,
+        "h": 852,
+        "padding": "0px 0px 0px 320px"
+      },
+      "visibleNavLinkCount": 16
+    },
+    "tables": [],
+    "inputs": [],
+    "charts": {
+      "canvases": [],
+      "largeSvgs": []
+    }
+  },
+  "interactions": {
+    "navLink": {
+      "before": {
+        "text": "Starred",
+        "color": "rgb(146, 153, 162)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(146, 153, 162)",
+        "outline": "rgb(146, 153, 162) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(201, 206, 212)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(201, 206, 212)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgba(0, 0, 0, 0) dotted 2px",
+        "outlineOffset": "2px",
+        "boxShadow": "rgba(4, 6, 8, 1) 0px 0px 0px 1.99651px, rgba(196, 109, 45, 1) 0px 0px 0px 2.99477px",
+        "border": "rgb(201, 206, 212)"
+      }
+    },
+    "button": {
+      "before": {
+        "text": "Search...",
+        "color": "rgb(126, 133, 143)",
+        "bg": "rgb(17, 20, 25)",
+        "border": "rgb(40, 45, 51)",
+        "outline": "rgb(126, 133, 143) none 3px",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "color": "rgb(126, 133, 143)",
+        "bg": "rgb(17, 20, 25)",
+        "border": "rgb(64, 69, 77)",
+        "boxShadow": "none"
+      },
+      "focus": {
+        "outline": "rgba(0, 0, 0, 0) dotted 2px",
+        "outlineOffset": "2px",
+        "boxShadow": "rgba(4, 6, 8, 0.996) 0px 0px 0px 1.99046px, rgba(196, 109, 45, 0.996) 0px 0px 0px 2.98569px",
+        "border": "rgb(64, 69, 77)"
+      }
+    }
+  },
+  "mobile": {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 3273,
+    "headerHeightPx": 48,
+    "visibleNavLinks": 3
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "loadedFonts": [
+    {
+      "family": "IBM Plex Sans",
+      "weight": "400"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "weight": "500"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "weight": "600"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "weight": "700"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "weight": "400"
+    },
+    {
+      "family": "Inter Variable",
+      "weight": "100 900"
+    },
+    {
+      "family": "Geist Sans",
+      "weight": "100 900"
+    }
+  ],
+  "desktopOverflow": false,
+  "columns": [
+    {
+      "fontId": "inter",
+      "colHeightPx": 834,
+      "tableHeightPx": 205,
+      "tableRowHeightPx": 34,
+      "probes": {
+        "heading": {
+          "boxW": 427.3,
+          "textW": 121.2,
+          "h": 28.3,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "28.32px"
+        },
+        "subtitle": {
+          "boxW": 427.3,
+          "textW": 359.2,
+          "h": 18.8,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "lineHeight": "18.75px"
+        },
+        "prose": {
+          "boxW": 401.3,
+          "textW": 398.8,
+          "h": 36.3,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "lineHeight": "18.125px"
+        },
+        "kpiFull": {
+          "boxW": 187.7,
+          "textW": 70.7,
+          "h": 27.6,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "kpiRelease": {
+          "boxW": 187.7,
+          "textW": 70.7,
+          "h": 27.6,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "kpiBlocked": {
+          "boxW": 187.7,
+          "textW": 85.7,
+          "h": 27.6,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "digits": {
+          "boxW": 401.3,
+          "textW": 401.2,
+          "h": 40.5,
+          "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+          "fontSize": "13.5px",
+          "lineHeight": "20.25px"
+        }
+      }
+    },
+    {
+      "fontId": "geist",
+      "colHeightPx": 834,
+      "tableHeightPx": 205,
+      "tableRowHeightPx": 34,
+      "probes": {
+        "heading": {
+          "boxW": 427.3,
+          "textW": 125.2,
+          "h": 28.3,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "28.32px"
+        },
+        "subtitle": {
+          "boxW": 427.3,
+          "textW": 342.4,
+          "h": 18.8,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "lineHeight": "18.75px"
+        },
+        "prose": {
+          "boxW": 401.3,
+          "textW": 384,
+          "h": 36.3,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "lineHeight": "18.125px"
+        },
+        "kpiFull": {
+          "boxW": 187.7,
+          "textW": 67.5,
+          "h": 27.6,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "kpiRelease": {
+          "boxW": 187.7,
+          "textW": 67.5,
+          "h": 27.6,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "kpiBlocked": {
+          "boxW": 187.7,
+          "textW": 82,
+          "h": 27.6,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "digits": {
+          "boxW": 401.3,
+          "textW": 371.7,
+          "h": 40.5,
+          "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+          "fontSize": "13.5px",
+          "lineHeight": "20.25px"
+        }
+      }
+    },
+    {
+      "fontId": "plex",
+      "colHeightPx": 834,
+      "tableHeightPx": 168,
+      "tableRowHeightPx": 34,
+      "probes": {
+        "heading": {
+          "boxW": 427.3,
+          "textW": 119.3,
+          "h": 28.3,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "28.32px"
+        },
+        "subtitle": {
+          "boxW": 427.3,
+          "textW": 337.4,
+          "h": 18.8,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "lineHeight": "18.75px"
+        },
+        "prose": {
+          "boxW": 401.3,
+          "textW": 378.3,
+          "h": 36.3,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "lineHeight": "18.125px"
+        },
+        "kpiFull": {
+          "boxW": 187.7,
+          "textW": 67.3,
+          "h": 27.6,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "kpiRelease": {
+          "boxW": 187.7,
+          "textW": 67.3,
+          "h": 27.6,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "kpiBlocked": {
+          "boxW": 187.7,
+          "textW": 81.2,
+          "h": 27.6,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px"
+        },
+        "digits": {
+          "boxW": 401.3,
+          "textW": 374.4,
+          "h": 40.5,
+          "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "fontSize": "13.5px",
+          "lineHeight": "20.25px"
+        }
+      }
+    }
+  ],
+  "mobileOverflow": false
+}

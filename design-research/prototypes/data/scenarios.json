@@ -1,0 +1,740 @@
+{
+  "engine_version": "phase6-locked",
+  "horizon_h": 24,
+  "step_min": 15,
+  "t0_risk_horizon_h": 4,
+  "setup_h": 1.5,
+  "manifest_verified": true,
+  "manifest_count": 10,
+  "model_sha256": "99e71306bff4011c12d4ad54f7d38a0c0f8837cbb0ca2b41dcfef3c4a24142e3",
+  "policy_sha256": "ea3ae9cb9e57e30fc997305b2e12a498d194cce623380c08e905cfd773ba280e",
+  "inference_sha256": "1ad098336fb914a2755a0b7c6b2121369448a09fb12d07e757c80f049235c37e",
+  "fields": [
+    {
+      "key": "cap",
+      "label": "Nominal storage capacity",
+      "unit": "m3",
+      "group": "Inventory",
+      "tier": "basic",
+      "constraint": "> 0",
+      "step": 0.1,
+      "training_min": 8.002044077931872,
+      "training_max": 17.999967239936108
+    },
+    {
+      "key": "fill",
+      "label": "Current synthetic fill",
+      "unit": "m3",
+      "group": "Inventory",
+      "tier": "basic",
+      "constraint": "0 <= fill < cap",
+      "step": 0.1,
+      "training_min": 0.0890330841360599,
+      "training_max": 16.823655683197643
+    },
+    {
+      "key": "rate",
+      "label": "Current inflow rate",
+      "unit": "m3/h",
+      "group": "Inventory",
+      "tier": "basic",
+      "constraint": "> 0 (drives physics)",
+      "step": 0.1,
+      "training_min": 0.0457840716656515,
+      "training_max": 9.509669065120743
+    },
+    {
+      "key": "rate_prev",
+      "label": "Previous inflow rate",
+      "unit": "m3/h",
+      "group": "Inventory",
+      "tier": "advanced",
+      "constraint": "> 0",
+      "step": 0.1,
+      "training_min": 0.0329694765676517,
+      "training_max": 12.220986878048688
+    },
+    {
+      "key": "eta",
+      "label": "Planned vessel ETA",
+      "unit": "h",
+      "group": "Vessel",
+      "tier": "basic",
+      "constraint": ">= 0 (plus 1.5 h setup)",
+      "step": 0.25,
+      "training_min": 2.0014701658529304,
+      "training_max": 11.997821654852514
+    },
+    {
+      "key": "transfer_rate",
+      "label": "Nominal transfer rate",
+      "unit": "m3/h",
+      "group": "Vessel",
+      "tier": "basic",
+      "constraint": "> 0",
+      "step": 0.25,
+      "training_min": 2.000549482972998,
+      "training_max": 5.999919220615178
+    },
+    {
+      "key": "booked",
+      "label": "Booked discharge volume",
+      "unit": "m3",
+      "group": "Vessel",
+      "tier": "basic",
+      "constraint": "> 0",
+      "step": 0.5,
+      "training_min": 4.016491810688827,
+      "training_max": 21.368296206225484
+    },
+    {
+      "key": "wind",
+      "label": "Initial 10 m wind speed",
+      "unit": "m/s",
+      "group": "Metocean",
+      "tier": "basic",
+      "constraint": ">= 0",
+      "step": 0.25,
+      "training_min": 0.6765544194829043,
+      "training_max": 16.19888272100973
+    },
+    {
+      "key": "wave",
+      "label": "Initial significant wave height (Hs)",
+      "unit": "m",
+      "group": "Metocean",
+      "tier": "basic",
+      "constraint": ">= 0",
+      "step": 0.1,
+      "training_min": 0.1,
+      "training_max": 3.0395628210074586
+    },
+    {
+      "key": "wind_slope",
+      "label": "Wind trend slope",
+      "unit": "m/s/h",
+      "group": "Metocean",
+      "tier": "advanced",
+      "constraint": "finite",
+      "step": 0.01,
+      "training_min": -0.2415896342928031,
+      "training_max": 0.2325773141029537
+    },
+    {
+      "key": "wave_slope",
+      "label": "Wave height trend slope",
+      "unit": "m/h",
+      "group": "Metocean",
+      "tier": "advanced",
+      "constraint": "finite",
+      "step": 0.01,
+      "training_min": 0.0,
+      "training_max": 0.065087636311849
+    },
+    {
+      "key": "wind_limit",
+      "label": "Hypothetical wind limit",
+      "unit": "m/s",
+      "group": "Metocean",
+      "tier": "basic",
+      "constraint": "paired (12, 3) or (15, 4)",
+      "step": 3,
+      "training_min": 12.0,
+      "training_max": 15.0
+    },
+    {
+      "key": "wave_limit",
+      "label": "Hypothetical wave Hs limit",
+      "unit": "m",
+      "group": "Metocean",
+      "tier": "basic",
+      "constraint": "paired (12, 3) or (15, 4)",
+      "step": 1,
+      "training_min": 3.0,
+      "training_max": 4.0
+    },
+    {
+      "key": "diam",
+      "label": "Hole diameter",
+      "unit": "in",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": "> 0 (ML & calculator)",
+      "step": 0.25,
+      "training_min": 12.25,
+      "training_max": 17.5
+    },
+    {
+      "key": "rop",
+      "label": "Rate of penetration (ROP)",
+      "unit": "m/h",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": "> 0 (ML & calculator)",
+      "step": 0.5,
+      "training_min": 3.38060914610253,
+      "training_max": 33.47390828156029
+    },
+    {
+      "key": "age",
+      "label": "Hours since reference ROP",
+      "unit": "h",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": ">= 0",
+      "step": 0.25,
+      "training_min": 0.0,
+      "training_max": 11.75
+    },
+    {
+      "key": "load",
+      "label": "Drilling load fraction",
+      "unit": "fraction",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": "(0, 1]",
+      "step": 0.05,
+      "training_min": 0.1800099473266191,
+      "training_max": 0.9999044635375712
+    },
+    {
+      "key": "wash",
+      "label": "Hole enlargement multiplier",
+      "unit": "multiplier",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": "> 0",
+      "step": 0.02,
+      "training_min": 1.0000446633303688,
+      "training_max": 1.2999855103902191
+    },
+    {
+      "key": "bulk",
+      "label": "Cuttings bulk multiplier",
+      "unit": "multiplier",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": "> 0",
+      "step": 0.05,
+      "training_min": 1.000010483556815,
+      "training_max": 1.5999596778011491
+    },
+    {
+      "key": "route",
+      "label": "Stream routing fraction",
+      "unit": "fraction",
+      "group": "Geology & rate",
+      "tier": "advanced",
+      "constraint": "[0, 1]",
+      "step": 0.05,
+      "training_min": 0.5000159059994023,
+      "training_max": 0.9999868184400243
+    }
+  ],
+  "paired_envelopes": [
+    {
+      "wind_limit": 12.0,
+      "wave_limit": 3.0,
+      "label": "Hypothetical Envelope A (12 m/s wind, 3 m Hs)"
+    },
+    {
+      "wind_limit": 15.0,
+      "wave_limit": 4.0,
+      "label": "Hypothetical Envelope B (15 m/s wind, 4 m Hs)"
+    }
+  ],
+  "locked_policy": {
+    "enabled": true,
+    "margin_million": 0.0,
+    "allow_physics_disadvantage_million": 2.0,
+    "rescue_threshold": 0.43,
+    "balanced_threshold": 0.407,
+    "residual90_h": {
+      "full": 2.949766230429101,
+      "release": 14.0,
+      "blocked": 7.257468145925243
+    },
+    "bounds": {
+      "diam": [
+        12.25,
+        17.5
+      ],
+      "rop": [
+        3.38060914610253,
+        33.47390828156029
+      ],
+      "age": [
+        0.0,
+        11.75
+      ],
+      "load": [
+        0.1800099473266191,
+        0.9999044635375712
+      ],
+      "wash": [
+        1.0000446633303688,
+        1.2999855103902191
+      ],
+      "bulk": [
+        1.000010483556815,
+        1.5999596778011491
+      ],
+      "route": [
+        0.5000159059994023,
+        0.9999868184400243
+      ],
+      "cap": [
+        8.002044077931872,
+        17.999967239936108
+      ],
+      "fill": [
+        0.0890330841360599,
+        16.823655683197643
+      ],
+      "rate": [
+        0.0457840716656515,
+        9.509669065120743
+      ],
+      "rate_prev": [
+        0.0329694765676517,
+        12.220986878048688
+      ],
+      "eta": [
+        2.0014701658529304,
+        11.997821654852514
+      ],
+      "wind": [
+        0.6765544194829043,
+        16.19888272100973
+      ],
+      "wave": [
+        0.1,
+        3.0395628210074586
+      ],
+      "wind_slope": [
+        -0.2415896342928031,
+        0.2325773141029537
+      ],
+      "wave_slope": [
+        0.0,
+        0.065087636311849
+      ],
+      "wind_limit": [
+        12.0,
+        15.0
+      ],
+      "wave_limit": [
+        3.0,
+        4.0
+      ],
+      "transfer_rate": [
+        2.000549482972998,
+        5.999919220615178
+      ],
+      "booked": [
+        4.016491810688827,
+        21.368296206225484
+      ]
+    }
+  },
+  "proxy_economics": {
+    "blocked_cost_million_per_h": 4.0,
+    "blocked_fuel_L_per_h": 60.0,
+    "co2_kg_per_L": 2.7,
+    "note": "Illustrative proxy parameters only; not verified rig NPT rates, vessel tariffs, or actual cash savings."
+  },
+  "assumptions": [
+    "Mode is SYNTHETIC_SANDBOX; all actual operational decisions remain HOLD and actual HSSE remains unknown.",
+    "Time-to-full assumes no waste transfer and is capped at 24 h.",
+    "First simulated discharge requires eta (minus 2 h if advanced) plus 1.5 h setup inside hypothetical weather limits, capped at 24 h.",
+    "Blocked inflow equivalent is rejected potential inflow divided by potential rate, not rig downtime or NPT.",
+    "Validation residual ranges are 90th-percentile synthetic validation residuals (full +/-2.95 h, release +/-14.00 h, blocked +/-7.26 h); not calibrated confidence intervals."
+  ],
+  "presets": [
+    {
+      "id": "in_support_f15",
+      "label": "In-Support Synthetic Case (F15-Derived)",
+      "case_basis": "F15",
+      "support_expectation": "in_support",
+      "source_file": "engine/example_in_support.json",
+      "provenance": "Synthetic scenario inside marginal F15 training support; triggers 4 h physics risk alert.",
+      "description": "High initial fill (8.46 / 13.00 m3) and inflow (4.78 m3/h) reach projected no-transfer fill near 0.95 h before 8.50 h first simulated discharge, illustrating guarded option comparison.",
+      "params": {
+        "diam": 12.25,
+        "rop": 18.42725871383141,
+        "age": 5.875,
+        "load": 0.5899572054320952,
+        "wash": 1.1500150868602939,
+        "bulk": 1.299985080678982,
+        "route": 0.7500013622197133,
+        "cap": 13.001005658933991,
+        "fill": 8.45634438366685,
+        "rate": 4.777726568393198,
+        "rate_prev": 6.12697817730817,
+        "eta": 6.999645910352722,
+        "wind": 8.437718570246318,
+        "wave": 1.5697814105037293,
+        "wind_slope": -0.004506160094924702,
+        "wave_slope": 0.0325438181559245,
+        "wind_limit": 12,
+        "wave_limit": 3,
+        "transfer_rate": 4.000234351794088,
+        "booked": 12.692394008457155
+      },
+      "result": {
+        "mode": "SYNTHETIC_SANDBOX",
+        "actual_decision": "HOLD",
+        "actual_hsse": "unknown",
+        "outside_training_marginal_range": [],
+        "ai_advisory_status": "eligible_for_sandbox_advisory",
+        "risk4": {
+          "physics_alert": true,
+          "ai_score_uncalibrated_research": 0.9994591904161522,
+          "guarded_alert": true,
+          "ai_rescue_used": false
+        },
+        "conditional_cost_min": {
+          "physics": "reserve_2m3",
+          "pure_ml": "baseline",
+          "hybrid": "reserve_2m3"
+        },
+        "guarded_sandbox_option": "reserve_2m3",
+        "ai_policy_switch": false,
+        "options": [
+          {
+            "option": "baseline",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 0,
+            "response_fuel_proxy_L": 0,
+            "physics_full_h": 0.9512183692830207,
+            "full_validation_error_band_h": [
+              0,
+              3.900984599712122
+            ],
+            "physics_release_h": 8.5,
+            "release_validation_error_band_h": [
+              0,
+              22.5
+            ],
+            "physics_blocked_h": 20.392205573723047,
+            "blocked_validation_error_band_h": [
+              13.134737427797804,
+              24
+            ],
+            "physics_cost_proxy_million": 81.56882229489219,
+            "physics_co2_proxy_kg": 3303.5373029431335,
+            "pure_ml_full_h": 1.0103478993531922,
+            "pure_ml_release_h": 8.764868348001555,
+            "pure_ml_blocked_h": 20.135934536683312,
+            "pure_ml_cost_proxy_million": 80.54373814673325,
+            "pure_ml_co2_proxy_kg": 3262.021394942697,
+            "hybrid_full_h": 0.951931631260223,
+            "hybrid_release_h": 8.42121552971953,
+            "hybrid_blocked_h": 20.090709742404403,
+            "hybrid_cost_proxy_million": 80.36283896961761,
+            "hybrid_co2_proxy_kg": 3254.6949782695137
+          },
+          {
+            "option": "advance_2h",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 0.5,
+            "response_fuel_proxy_L": 15,
+            "physics_full_h": 0.9512183692830207,
+            "full_validation_error_band_h": [
+              0,
+              3.900984599712122
+            ],
+            "physics_release_h": 6.5,
+            "release_validation_error_band_h": [
+              0,
+              20.5
+            ],
+            "physics_blocked_h": 20.392205573723047,
+            "blocked_validation_error_band_h": [
+              13.134737427797804,
+              24
+            ],
+            "physics_cost_proxy_million": 82.06882229489219,
+            "physics_co2_proxy_kg": 3344.0373029431335,
+            "pure_ml_full_h": 1.0103478993531922,
+            "pure_ml_release_h": 6.665085535324205,
+            "pure_ml_blocked_h": 20.074635948478086,
+            "pure_ml_cost_proxy_million": 80.79854379391234,
+            "pure_ml_co2_proxy_kg": 3292.59102365345,
+            "hybrid_full_h": 0.951931631260223,
+            "hybrid_release_h": 6.408420825580864,
+            "hybrid_blocked_h": 20.08349808429226,
+            "hybrid_cost_proxy_million": 80.83399233716904,
+            "hybrid_co2_proxy_kg": 3294.026689655346
+          },
+          {
+            "option": "reserve_2m3",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 1.2,
+            "response_fuel_proxy_L": 20,
+            "physics_full_h": 1.3698275072003925,
+            "full_validation_error_band_h": [
+              0,
+              4.319593737629494
+            ],
+            "physics_release_h": 8.5,
+            "release_validation_error_band_h": [
+              0,
+              22.5
+            ],
+            "physics_blocked_h": 19.973596435805675,
+            "blocked_validation_error_band_h": [
+              12.716128289880432,
+              24
+            ],
+            "physics_cost_proxy_million": 81.0943857432227,
+            "physics_co2_proxy_kg": 3289.7226226005196,
+            "pure_ml_full_h": 1.521471741539953,
+            "pure_ml_release_h": 8.764868348001555,
+            "pure_ml_blocked_h": 19.920712927014627,
+            "pure_ml_cost_proxy_million": 80.88285170805851,
+            "pure_ml_co2_proxy_kg": 3281.1554941763698,
+            "hybrid_full_h": 1.3900144026787447,
+            "hybrid_release_h": 8.42121552971953,
+            "hybrid_blocked_h": 19.70267620325083,
+            "hybrid_cost_proxy_million": 80.01070481300333,
+            "hybrid_co2_proxy_kg": 3245.833544926635
+          },
+          {
+            "option": "combined",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 1.7,
+            "response_fuel_proxy_L": 35,
+            "physics_full_h": 1.3698275072003925,
+            "full_validation_error_band_h": [
+              0,
+              4.319593737629494
+            ],
+            "physics_release_h": 6.5,
+            "release_validation_error_band_h": [
+              0,
+              20.5
+            ],
+            "physics_blocked_h": 19.973596435805675,
+            "blocked_validation_error_band_h": [
+              12.716128289880432,
+              24
+            ],
+            "physics_cost_proxy_million": 81.5943857432227,
+            "physics_co2_proxy_kg": 3330.2226226005196,
+            "pure_ml_full_h": 1.521471741539953,
+            "pure_ml_release_h": 6.665085535324205,
+            "pure_ml_blocked_h": 19.87003892800031,
+            "pure_ml_cost_proxy_million": 81.18015571200124,
+            "pure_ml_co2_proxy_kg": 3313.44630633605,
+            "hybrid_full_h": 1.3900144026787447,
+            "hybrid_release_h": 6.408420825580864,
+            "hybrid_blocked_h": 19.695464545138687,
+            "hybrid_cost_proxy_million": 80.48185818055475,
+            "hybrid_co2_proxy_kg": 3285.1652563124676
+          }
+        ],
+        "limitations": "No actual authorization. 24 h capped targets; time-to-full is without transfer; blocked potential inflow time equivalent is not rig downtime. Bands are validation residual ranges, not guaranteed intervals. Costs and CO2 proxies only."
+      }
+    },
+    {
+      "id": "ood_f1c",
+      "label": "Out-of-Support Weather Shift (F1C-Derived)",
+      "case_basis": "F1C",
+      "support_expectation": "outside_support",
+      "source_file": "engine/example_input.json",
+      "provenance": "Synthetic scenario with severe wind/wave and slopes outside marginal F15 training support.",
+      "description": "Rough sea state (wind 18.50 m/s, Hs 5.17 m) exceeds training bounds on 4 metocean features, triggering automatic physics fallback and isolating raw AI outputs as research only.",
+      "params": {
+        "diam": 12.25,
+        "rop": 31.141908445681626,
+        "age": 4.25,
+        "load": 0.2031030998009808,
+        "wash": 1.168295554196772,
+        "bulk": 1.2781612466314067,
+        "route": 0.6566912624596215,
+        "cap": 8.844317086801782,
+        "fill": 1.5398797955804644,
+        "rate": 0.335860840382007,
+        "rate_prev": 0.3369055259043339,
+        "eta": 6.184681659910913,
+        "wind": 18.495690376868907,
+        "wave": 5.173483308742497,
+        "wind_slope": 0.4041543886933354,
+        "wave_slope": 0.2079959710439046,
+        "wind_limit": 12.0,
+        "wave_limit": 3.0,
+        "transfer_rate": 4.918839148426857,
+        "booked": 6.625802573258087
+      },
+      "result": {
+        "mode": "SYNTHETIC_SANDBOX",
+        "actual_decision": "HOLD",
+        "actual_hsse": "unknown",
+        "outside_training_marginal_range": [
+          "wind",
+          "wave",
+          "wind_slope",
+          "wave_slope"
+        ],
+        "ai_advisory_status": "research_only_outside_training_support",
+        "risk4": {
+          "physics_alert": false,
+          "ai_score_uncalibrated_research": 0.000151318049155949,
+          "guarded_alert": false,
+          "ai_rescue_used": false
+        },
+        "conditional_cost_min": {
+          "physics": "reserve_2m3",
+          "pure_ml": "combined",
+          "hybrid": "reserve_2m3"
+        },
+        "guarded_sandbox_option": "reserve_2m3",
+        "ai_policy_switch": false,
+        "options": [
+          {
+            "option": "baseline",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 0,
+            "response_fuel_proxy_L": 0,
+            "physics_full_h": 21.74840413938482,
+            "full_validation_error_band_h": [
+              18.79863790895572,
+              24
+            ],
+            "physics_release_h": 24.0,
+            "release_validation_error_band_h": [
+              10.0,
+              24
+            ],
+            "physics_blocked_h": 2.251595860615164,
+            "blocked_validation_error_band_h": [
+              0,
+              9.509064006540406
+            ],
+            "physics_cost_proxy_million": 9.006383442460656,
+            "physics_co2_proxy_kg": 364.7585294196566,
+            "pure_ml_full_h": 19.48219061729358,
+            "pure_ml_release_h": 24.0,
+            "pure_ml_blocked_h": 3.789168524074726,
+            "pure_ml_cost_proxy_million": 15.156674096298904,
+            "pure_ml_co2_proxy_kg": 613.8453009001056,
+            "hybrid_full_h": 19.52191569799351,
+            "hybrid_release_h": 23.02069320576159,
+            "hybrid_blocked_h": 2.4204484915923308,
+            "hybrid_cost_proxy_million": 9.681793966369323,
+            "hybrid_co2_proxy_kg": 392.11265563795763
+          },
+          {
+            "option": "advance_2h",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 0.5,
+            "response_fuel_proxy_L": 15,
+            "physics_full_h": 21.74840413938482,
+            "full_validation_error_band_h": [
+              18.79863790895572,
+              24
+            ],
+            "physics_release_h": 24.0,
+            "release_validation_error_band_h": [
+              10.0,
+              24
+            ],
+            "physics_blocked_h": 2.251595860615164,
+            "blocked_validation_error_band_h": [
+              0,
+              9.509064006540406
+            ],
+            "physics_cost_proxy_million": 9.506383442460656,
+            "physics_co2_proxy_kg": 405.2585294196566,
+            "pure_ml_full_h": 19.48219061729358,
+            "pure_ml_release_h": 24.0,
+            "pure_ml_blocked_h": 3.660430369762485,
+            "pure_ml_cost_proxy_million": 15.14172147904994,
+            "pure_ml_co2_proxy_kg": 633.4897199015226,
+            "hybrid_full_h": 19.52191569799351,
+            "hybrid_release_h": 23.063196830910705,
+            "hybrid_blocked_h": 2.319533838020811,
+            "hybrid_cost_proxy_million": 9.778135352083243,
+            "hybrid_co2_proxy_kg": 416.2644817593714
+          },
+          {
+            "option": "reserve_2m3",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 1.2,
+            "response_fuel_proxy_L": 20,
+            "physics_full_h": 24.0,
+            "full_validation_error_band_h": [
+              21.050233769570898,
+              24
+            ],
+            "physics_release_h": 24.0,
+            "release_validation_error_band_h": [
+              10.0,
+              24
+            ],
+            "physics_blocked_h": 0.0,
+            "blocked_validation_error_band_h": [
+              0,
+              7.257468145925243
+            ],
+            "physics_cost_proxy_million": 1.2,
+            "physics_co2_proxy_kg": 54.0,
+            "pure_ml_full_h": 21.67950488856953,
+            "pure_ml_release_h": 24.0,
+            "pure_ml_blocked_h": 1.653531853730591,
+            "pure_ml_cost_proxy_million": 7.814127414922364,
+            "pure_ml_co2_proxy_kg": 321.87216030435576,
+            "hybrid_full_h": 22.85330955009481,
+            "hybrid_release_h": 23.02069320576159,
+            "hybrid_blocked_h": 0.27508303185218075,
+            "hybrid_cost_proxy_million": 2.3003321274087227,
+            "hybrid_co2_proxy_kg": 98.56345116005328
+          },
+          {
+            "option": "combined",
+            "actual_hsse": "unknown",
+            "actual_decision": "HOLD",
+            "response_cost_proxy_million": 1.7,
+            "response_fuel_proxy_L": 35,
+            "physics_full_h": 24.0,
+            "full_validation_error_band_h": [
+              21.050233769570898,
+              24
+            ],
+            "physics_release_h": 24.0,
+            "release_validation_error_band_h": [
+              10.0,
+              24
+            ],
+            "physics_blocked_h": 0.0,
+            "blocked_validation_error_band_h": [
+              0,
+              7.257468145925243
+            ],
+            "physics_cost_proxy_million": 1.7,
+            "physics_co2_proxy_kg": 94.5,
+            "pure_ml_full_h": 21.67950488856953,
+            "pure_ml_release_h": 24.0,
+            "pure_ml_blocked_h": 1.4724917104813717,
+            "pure_ml_cost_proxy_million": 7.589966841925487,
+            "pure_ml_co2_proxy_kg": 333.04365709798225,
+            "hybrid_full_h": 22.85330955009481,
+            "hybrid_release_h": 23.063196830910705,
+            "hybrid_blocked_h": 0.1741683782806607,
+            "hybrid_cost_proxy_million": 2.396673513122643,
+            "hybrid_co2_proxy_kg": 122.71527728146704
+          }
+        ],
+        "limitations": "No actual authorization. 24 h capped targets; time-to-full is without transfer; blocked potential inflow time equivalent is not rig downtime. Bands are validation residual ranges, not guaranteed intervals. Costs and CO2 proxies only."
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "linear-refresh",
+    "requested_url": "https://linear.app/now/behind-the-latest-design-refresh",
+    "final_url": "https://linear.app/now/behind-the-latest-design-refresh",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "A calmer interface for a product in motion"
+  },
+  {
+    "slug": "vercel-geist-typography",
+    "requested_url": "https://vercel.com/geist/typography",
+    "final_url": "https://vercel.com/geist/typography",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Typography"
+  },
+  {
+    "slug": "vercel-design-guidelines",
+    "requested_url": "https://vercel.com/design/guidelines",
+    "final_url": "https://vercel.com/design/guidelines",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Web Interface Guidelines"
+  },
+  {
+    "slug": "vercel-font",
+    "requested_url": "https://vercel.com/font",
+    "final_url": "https://vercel.com/font",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Geist Font"
+  },
+  {
+    "slug": "grafana-play",
+    "requested_url": "https://play.grafana.org/",
+    "final_url": "https://play.grafana.org/",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Grafana Play Home - Examples - Dashboards - Grafana"
+  },
+  {
+    "slug": "esri-vessel-traffic",
+    "requested_url": "https://livingatlas.arcgis.com/vessel-traffic/",
+    "final_url": "https://livingatlas.arcgis.com/vessel-traffic/",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "U.S. Vessel Traffic | Cargo"
+  },
+  {
+    "slug": "stripe-dashboard-charts",
+    "requested_url": "https://support.stripe.com/questions/dashboard-home-page-charts-for-business-insights",
+    "final_url": "https://support.stripe.com/questions/dashboard-home-page-charts-for-business-insights",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Dashboard home page charts for business insights : Stripe: Help & Support"
+  },
+  {
+    "slug": "apple-hig-materials",
+    "requested_url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+    "final_url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Materials | Apple Developer Documentation"
+  },
+  {
+    "slug": "carbon-data-table",
+    "requested_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications",
+    "final_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications",
+    "http_status": 200,
+    "access_status": "accessible",
+    "title": "Data table | Carbon Design System"
+  }
+]

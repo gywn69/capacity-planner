@@ -1,0 +1,836 @@
+{
+  "typography": {
+    "loadedFonts": [
+      {
+        "family": "IBM Plex Sans",
+        "weight": "400"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "weight": "500"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "weight": "600"
+      },
+      {
+        "family": "IBM Plex Sans",
+        "weight": "700"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400"
+      },
+      {
+        "family": "Inter Variable",
+        "weight": "100 900"
+      },
+      {
+        "family": "Geist Sans",
+        "weight": "100 900"
+      }
+    ],
+    "desktopOverflow": false,
+    "columns": [
+      {
+        "fontId": "inter",
+        "colHeightPx": 834,
+        "tableHeightPx": 205,
+        "tableRowHeightPx": 34,
+        "probes": {
+          "heading": {
+            "boxW": 427.3,
+            "textW": 121.2,
+            "h": 28.3,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "28.32px"
+          },
+          "subtitle": {
+            "boxW": 427.3,
+            "textW": 359.2,
+            "h": 18.8,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "12.5px",
+            "lineHeight": "18.75px"
+          },
+          "prose": {
+            "boxW": 401.3,
+            "textW": 398.8,
+            "h": 36.3,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "12.5px",
+            "lineHeight": "18.125px"
+          },
+          "kpiFull": {
+            "boxW": 187.7,
+            "textW": 70.7,
+            "h": 27.6,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "kpiRelease": {
+            "boxW": 187.7,
+            "textW": 70.7,
+            "h": 27.6,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "kpiBlocked": {
+            "boxW": 187.7,
+            "textW": 85.7,
+            "h": 27.6,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "digits": {
+            "boxW": 401.3,
+            "textW": 401.2,
+            "h": 40.5,
+            "fontFamily": "\"Inter Variable\", system-ui, sans-serif",
+            "fontSize": "13.5px",
+            "lineHeight": "20.25px"
+          }
+        }
+      },
+      {
+        "fontId": "geist",
+        "colHeightPx": 834,
+        "tableHeightPx": 205,
+        "tableRowHeightPx": 34,
+        "probes": {
+          "heading": {
+            "boxW": 427.3,
+            "textW": 125.2,
+            "h": 28.3,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "28.32px"
+          },
+          "subtitle": {
+            "boxW": 427.3,
+            "textW": 342.4,
+            "h": 18.8,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "12.5px",
+            "lineHeight": "18.75px"
+          },
+          "prose": {
+            "boxW": 401.3,
+            "textW": 384,
+            "h": 36.3,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "12.5px",
+            "lineHeight": "18.125px"
+          },
+          "kpiFull": {
+            "boxW": 187.7,
+            "textW": 67.5,
+            "h": 27.6,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "kpiRelease": {
+            "boxW": 187.7,
+            "textW": 67.5,
+            "h": 27.6,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "kpiBlocked": {
+            "boxW": 187.7,
+            "textW": 82,
+            "h": 27.6,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "digits": {
+            "boxW": 401.3,
+            "textW": 371.7,
+            "h": 40.5,
+            "fontFamily": "\"Geist Sans\", system-ui, sans-serif",
+            "fontSize": "13.5px",
+            "lineHeight": "20.25px"
+          }
+        }
+      },
+      {
+        "fontId": "plex",
+        "colHeightPx": 834,
+        "tableHeightPx": 168,
+        "tableRowHeightPx": 34,
+        "probes": {
+          "heading": {
+            "boxW": 427.3,
+            "textW": 119.3,
+            "h": 28.3,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "28.32px"
+          },
+          "subtitle": {
+            "boxW": 427.3,
+            "textW": 337.4,
+            "h": 18.8,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "12.5px",
+            "lineHeight": "18.75px"
+          },
+          "prose": {
+            "boxW": 401.3,
+            "textW": 378.3,
+            "h": 36.3,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "12.5px",
+            "lineHeight": "18.125px"
+          },
+          "kpiFull": {
+            "boxW": 187.7,
+            "textW": 67.3,
+            "h": 27.6,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "kpiRelease": {
+            "boxW": 187.7,
+            "textW": 67.3,
+            "h": 27.6,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "kpiBlocked": {
+            "boxW": 187.7,
+            "textW": 81.2,
+            "h": 27.6,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "27.6px"
+          },
+          "digits": {
+            "boxW": 401.3,
+            "textW": 374.4,
+            "h": 40.5,
+            "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+            "fontSize": "13.5px",
+            "lineHeight": "20.25px"
+          }
+        }
+      }
+    ],
+    "mobileOverflow": false
+  },
+  "variants": [
+    {
+      "slug": "variant-a-precision",
+      "loadedFonts": [
+        "IBM Plex Mono:400",
+        "Geist Sans:100 900"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "viewports": {
+        "1440x900": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "clientW": 1440,
+          "overflow": false,
+          "scrollH": 1338,
+          "riskBox": {
+            "top": 241,
+            "bottom": 263,
+            "h": 22,
+            "w": 878
+          },
+          "chartCanvas": {
+            "top": 530,
+            "bottom": 754,
+            "h": 224,
+            "w": 1130
+          },
+          "kpiFull": {
+            "top": 343,
+            "bottom": 372,
+            "h": 30,
+            "w": 258
+          },
+          "guardedCallout": {
+            "top": 828,
+            "bottom": 848,
+            "h": 20,
+            "w": 598
+          },
+          "comparisonTable": {
+            "top": 982,
+            "bottom": 1217,
+            "h": 235,
+            "w": 1130
+          }
+        },
+        "1280x800": {
+          "innerW": 1280,
+          "innerH": 800,
+          "scrollW": 1280,
+          "clientW": 1280,
+          "overflow": false,
+          "scrollH": 1408,
+          "riskBox": {
+            "top": 241,
+            "bottom": 263,
+            "h": 22,
+            "w": 718
+          },
+          "chartCanvas": {
+            "top": 530,
+            "bottom": 754,
+            "h": 224,
+            "w": 970
+          },
+          "kpiFull": {
+            "top": 343,
+            "bottom": 372,
+            "h": 30,
+            "w": 218
+          },
+          "guardedCallout": {
+            "top": 845,
+            "bottom": 865,
+            "h": 20,
+            "w": 598
+          },
+          "comparisonTable": {
+            "top": 999,
+            "bottom": 1287,
+            "h": 288,
+            "w": 970
+          }
+        },
+        "768x1024": {
+          "innerW": 768,
+          "innerH": 1024,
+          "scrollW": 768,
+          "clientW": 768,
+          "overflow": false,
+          "scrollH": 1769,
+          "riskBox": {
+            "top": 324,
+            "bottom": 346,
+            "h": 22,
+            "w": 450
+          },
+          "chartCanvas": {
+            "top": 785,
+            "bottom": 1009,
+            "h": 224,
+            "w": 702
+          },
+          "kpiFull": {
+            "top": 434,
+            "bottom": 464,
+            "h": 30,
+            "w": 334
+          },
+          "guardedCallout": {
+            "top": 1101,
+            "bottom": 1121,
+            "h": 20,
+            "w": 598
+          },
+          "comparisonTable": {
+            "top": 0,
+            "bottom": 0,
+            "h": 0,
+            "w": 0
+          }
+        },
+        "390x844": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "clientW": 390,
+          "overflow": false,
+          "scrollH": 2537,
+          "riskBox": {
+            "top": 375,
+            "bottom": 420,
+            "h": 44,
+            "w": 324
+          },
+          "chartCanvas": {
+            "top": 1107,
+            "bottom": 1331,
+            "h": 224,
+            "w": 324
+          },
+          "kpiFull": {
+            "top": 594,
+            "bottom": 624,
+            "h": 30,
+            "w": 145
+          },
+          "guardedCallout": {
+            "top": 1457,
+            "bottom": 1497,
+            "h": 41,
+            "w": 322
+          },
+          "comparisonTable": {
+            "top": 0,
+            "bottom": 0,
+            "h": 0,
+            "w": 0
+          }
+        }
+      },
+      "axe": [
+        {
+          "label": "1440x900-default",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "390x844-default",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "1440x900-editor-open",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "1440x900-import-open",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        }
+      ],
+      "interactions": {
+        "toggleResidualBands": true,
+        "toggleChartTable": true,
+        "expandRow": true,
+        "editTriggersStale": true,
+        "resetClearsStale": true,
+        "escapeClosesImport": true,
+        "oodFallbackVisible": true,
+        "oodCappedVisible": true,
+        "oodHoldVisible": true
+      }
+    },
+    {
+      "slug": "variant-b-daylight-glass",
+      "loadedFonts": [
+        "IBM Plex Mono:400",
+        "Inter Variable:100 900"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "viewports": {
+        "1440x900": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "clientW": 1440,
+          "overflow": false,
+          "scrollH": 1504,
+          "riskBox": {
+            "top": 266,
+            "bottom": 290,
+            "h": 23,
+            "w": 852
+          },
+          "chartCanvas": {
+            "top": 586,
+            "bottom": 812,
+            "h": 226,
+            "w": 1106
+          },
+          "kpiFull": {
+            "top": 379,
+            "bottom": 413,
+            "h": 33,
+            "w": 246
+          },
+          "guardedCallout": {
+            "top": 915,
+            "bottom": 937,
+            "h": 22,
+            "w": 632
+          },
+          "comparisonTable": {
+            "top": 1084,
+            "bottom": 1375,
+            "h": 291,
+            "w": 1106
+          }
+        },
+        "1280x800": {
+          "innerW": 1280,
+          "innerH": 800,
+          "scrollW": 1280,
+          "clientW": 1280,
+          "overflow": false,
+          "scrollH": 1594,
+          "riskBox": {
+            "top": 266,
+            "bottom": 290,
+            "h": 23,
+            "w": 692
+          },
+          "chartCanvas": {
+            "top": 598,
+            "bottom": 824,
+            "h": 226,
+            "w": 946
+          },
+          "kpiFull": {
+            "top": 379,
+            "bottom": 413,
+            "h": 33,
+            "w": 206
+          },
+          "guardedCallout": {
+            "top": 927,
+            "bottom": 948,
+            "h": 22,
+            "w": 632
+          },
+          "comparisonTable": {
+            "top": 1096,
+            "bottom": 1465,
+            "h": 369,
+            "w": 946
+          }
+        },
+        "768x1024": {
+          "innerW": 768,
+          "innerH": 1024,
+          "scrollW": 768,
+          "clientW": 768,
+          "overflow": false,
+          "scrollH": 1921,
+          "riskBox": {
+            "top": 353,
+            "bottom": 400,
+            "h": 47,
+            "w": 440
+          },
+          "chartCanvas": {
+            "top": 881,
+            "bottom": 1107,
+            "h": 226,
+            "w": 694
+          },
+          "kpiFull": {
+            "top": 496,
+            "bottom": 529,
+            "h": 33,
+            "w": 326
+          },
+          "guardedCallout": {
+            "top": 1210,
+            "bottom": 1232,
+            "h": 22,
+            "w": 632
+          },
+          "comparisonTable": {
+            "top": 0,
+            "bottom": 0,
+            "h": 0,
+            "w": 0
+          }
+        },
+        "390x844": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "clientW": 390,
+          "overflow": false,
+          "scrollH": 2846,
+          "riskBox": {
+            "top": 463,
+            "bottom": 510,
+            "h": 47,
+            "w": 300
+          },
+          "chartCanvas": {
+            "top": 1296,
+            "bottom": 1522,
+            "h": 226,
+            "w": 328
+          },
+          "kpiFull": {
+            "top": 734,
+            "bottom": 768,
+            "h": 33,
+            "w": 135
+          },
+          "guardedCallout": {
+            "top": 1660,
+            "bottom": 1725,
+            "h": 65,
+            "w": 328
+          },
+          "comparisonTable": {
+            "top": 0,
+            "bottom": 0,
+            "h": 0,
+            "w": 0
+          }
+        }
+      },
+      "axe": [
+        {
+          "label": "1440x900-default",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "390x844-default",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "1440x900-editor-open",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "1440x900-import-open",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        }
+      ],
+      "interactions": {
+        "toggleResidualBands": true,
+        "toggleChartTable": true,
+        "expandRow": true,
+        "editTriggersStale": true,
+        "resetClearsStale": true,
+        "escapeClosesImport": true,
+        "oodFallbackVisible": true,
+        "oodCappedVisible": true,
+        "oodHoldVisible": true
+      }
+    },
+    {
+      "slug": "variant-c-spatial-intelligence",
+      "loadedFonts": [
+        "IBM Plex Sans:400",
+        "IBM Plex Sans:500",
+        "IBM Plex Sans:600",
+        "IBM Plex Sans:700",
+        "IBM Plex Mono:400",
+        "IBM Plex Mono:600"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "viewports": {
+        "1440x900": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "clientW": 1440,
+          "overflow": false,
+          "scrollH": 1252,
+          "riskBox": {
+            "top": 239,
+            "bottom": 260,
+            "h": 21,
+            "w": 1056
+          },
+          "chartCanvas": {
+            "top": 451,
+            "bottom": 675,
+            "h": 224,
+            "w": 853
+          },
+          "kpiFull": {
+            "top": 387,
+            "bottom": 412,
+            "h": 25,
+            "w": 195
+          },
+          "guardedCallout": {
+            "top": 764,
+            "bottom": 784,
+            "h": 20,
+            "w": 582
+          },
+          "comparisonTable": {
+            "top": 902,
+            "bottom": 1203,
+            "h": 301,
+            "w": 853
+          }
+        },
+        "1280x800": {
+          "innerW": 1280,
+          "innerH": 800,
+          "scrollW": 1280,
+          "clientW": 1280,
+          "overflow": false,
+          "scrollH": 1298,
+          "riskBox": {
+            "top": 239,
+            "bottom": 260,
+            "h": 21,
+            "w": 896
+          },
+          "chartCanvas": {
+            "top": 451,
+            "bottom": 675,
+            "h": 224,
+            "w": 746
+          },
+          "kpiFull": {
+            "top": 387,
+            "bottom": 412,
+            "h": 25,
+            "w": 168
+          },
+          "guardedCallout": {
+            "top": 764,
+            "bottom": 784,
+            "h": 20,
+            "w": 582
+          },
+          "comparisonTable": {
+            "top": 948,
+            "bottom": 1249,
+            "h": 301,
+            "w": 746
+          }
+        },
+        "768x1024": {
+          "innerW": 768,
+          "innerH": 1024,
+          "scrollW": 768,
+          "clientW": 768,
+          "overflow": false,
+          "scrollH": 1960,
+          "riskBox": {
+            "top": 309,
+            "bottom": 330,
+            "h": 21,
+            "w": 460
+          },
+          "chartCanvas": {
+            "top": 1117,
+            "bottom": 1341,
+            "h": 224,
+            "w": 710
+          },
+          "kpiFull": {
+            "top": 468,
+            "bottom": 493,
+            "h": 25,
+            "w": 344
+          },
+          "guardedCallout": {
+            "top": 1430,
+            "bottom": 1450,
+            "h": 20,
+            "w": 582
+          },
+          "comparisonTable": {
+            "top": 0,
+            "bottom": 0,
+            "h": 0,
+            "w": 0
+          }
+        },
+        "390x844": {
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "clientW": 390,
+          "overflow": false,
+          "scrollH": 2676,
+          "riskBox": {
+            "top": 367,
+            "bottom": 408,
+            "h": 42,
+            "w": 332
+          },
+          "chartCanvas": {
+            "top": 1384,
+            "bottom": 1608,
+            "h": 224,
+            "w": 332
+          },
+          "kpiFull": {
+            "top": 630,
+            "bottom": 655,
+            "h": 25,
+            "w": 155
+          },
+          "guardedCallout": {
+            "top": 1731,
+            "bottom": 1772,
+            "h": 41,
+            "w": 330
+          },
+          "comparisonTable": {
+            "top": 0,
+            "bottom": 0,
+            "h": 0,
+            "w": 0
+          }
+        }
+      },
+      "axe": [
+        {
+          "label": "1440x900-default",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "390x844-default",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "1440x900-editor-open",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        },
+        {
+          "label": "1440x900-import-open",
+          "severe_count": 0,
+          "severe": [],
+          "total_violations": 0
+        }
+      ],
+      "interactions": {
+        "toggleResidualBands": true,
+        "toggleChartTable": true,
+        "expandRow": true,
+        "editTriggersStale": true,
+        "resetClearsStale": true,
+        "escapeClosesImport": true,
+        "oodFallbackVisible": true,
+        "oodCappedVisible": true,
+        "oodHoldVisible": true
+      }
+    }
+  ]
+}
