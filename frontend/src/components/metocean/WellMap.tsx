@@ -82,10 +82,10 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
     <section className="panel-surface space-y-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+          <h2 className="text-[17px] sm:text-[18px] font-semibold text-[var(--ink)]">
             Spatial wellbore context (Volve field, North Sea)
           </h2>
-          <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+          <p className="mt-0.5 text-[14px] text-[var(--ink-secondary)]">
             SODIR FactPages slot context only (CRS: ED50 UTM Zone 31N). No vessel routes, ports, or live AIS positions are invented.
           </p>
         </div>
@@ -149,40 +149,40 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
             >
               <svg viewBox="0 0 420 220" className="h-[220px] w-full">
                 {[40, 100, 160].map((y) => (
-                  <line key={`h-${y}`} x1="56" y1={y} x2="395" y2={y} stroke="#D6E0E9" strokeDasharray="3 3" />
+                  <line key={`h-${y}`} x1="60" y1={y} x2="395" y2={y} stroke="#DAE3EC" strokeDasharray="3 3" />
                 ))}
-                {[90, 190, 290, 370].map((x) => (
-                  <line key={`v-${x}`} x1={x} y1="20" x2={x} y2="185" stroke="#D6E0E9" strokeDasharray="3 3" />
+                {[95, 195, 295, 375].map((x) => (
+                  <line key={`v-${x}`} x1={x} y1="20" x2={x} y2="185" stroke="#DAE3EC" strokeDasharray="3 3" />
                 ))}
-                <line x1="56" y1="20" x2="56" y2="185" stroke="#52677B" strokeWidth="1.2" />
-                <line x1="56" y1="185" x2="395" y2="185" stroke="#52677B" strokeWidth="1.2" />
+                <line x1="60" y1="20" x2="60" y2="185" stroke="#52677B" strokeWidth="1.2" />
+                <line x1="60" y1="185" x2="395" y2="185" stroke="#52677B" strokeWidth="1.2" />
 
-                <text x="225" y="208" textAnchor="middle" fill="#40566C" fontSize="11" fontFamily="IBM Plex Sans">
+                <text x="228" y="208" textAnchor="middle" fill="#3F556C" fontSize="12" fontFamily="Inter Variable, system-ui, sans-serif">
                   ED50 UTM Zone 31N Easting (m): 435,040 to 435,060 E
                 </text>
                 <text
-                  x="16"
+                  x="14"
                   y="102"
                   textAnchor="middle"
-                  fill="#40566C"
-                  fontSize="11"
-                  fontFamily="IBM Plex Sans"
-                  transform="rotate(-90 16 102)"
+                  fill="#3F556C"
+                  fontSize="12"
+                  fontFamily="Inter Variable, system-ui, sans-serif"
+                  transform="rotate(-90 14 102)"
                 >
                   Northing (m)
                 </text>
-                <text x="50" y="164" textAnchor="end" fill="#52677B" fontSize="10">
+                <text x="54" y="164" textAnchor="end" fill="#52677B" fontSize="11" fontFamily="Inter Variable, system-ui, sans-serif">
                   6478558
                 </text>
-                <text x="50" y="104" textAnchor="end" fill="#52677B" fontSize="10">
+                <text x="54" y="104" textAnchor="end" fill="#52677B" fontSize="11" fontFamily="Inter Variable, system-ui, sans-serif">
                   6478564
                 </text>
-                <text x="50" y="44" textAnchor="end" fill="#52677B" fontSize="10">
+                <text x="54" y="44" textAnchor="end" fill="#52677B" fontSize="11" fontFamily="Inter Variable, system-ui, sans-serif">
                   6478570
                 </text>
 
-                <line x1="168" y1="72" x2="275" y2="136" stroke="#71869A" strokeDasharray="4 3" strokeWidth="1.5" />
-                <text x="236" y="96" fill="#40566C" fontSize="11" fontWeight="600">
+                <line x1="168" y1="72" x2="275" y2="136" stroke="#6F8499" strokeDasharray="4 3" strokeWidth="1.5" />
+                <text x="236" y="96" fill="#3F556C" fontSize="12" fontWeight="600" fontFamily="Inter Variable, system-ui, sans-serif">
                   {separationM ? `~${separationM.toFixed(1)} m separation` : '~9.4 m separation'}
                 </text>
 
@@ -194,7 +194,7 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
                   stroke="#086E80"
                   strokeWidth="2.5"
                 />
-                <text x="182" y="66" fill="#13263A" fontSize="12" fontWeight="600">
+                <text x="182" y="66" fill="#13263A" fontSize="12" fontWeight="600" fontFamily="Inter Variable, system-ui, sans-serif">
                   15/9-F-1 C (NPD 7405)
                 </text>
 
@@ -206,7 +206,7 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
                   stroke="#94600B"
                   strokeWidth="2.5"
                 />
-                <text x="288" y="140" fill="#13263A" fontSize="12" fontWeight="600">
+                <text x="288" y="140" fill="#13263A" fontSize="12" fontWeight="600" fontFamily="Inter Variable, system-ui, sans-serif">
                   15/9-F-15 (NPD 6184)
                 </text>
               </svg>
@@ -215,8 +215,8 @@ export const WellMap: React.FC<WellMapProps> = ({ wells, activeCase }) => {
         </div>
 
         <div className="overflow-x-auto lg:col-span-6">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead className="bg-[var(--surface-head)] text-[var(--ink-secondary)]">
               <tr>
                 <th className="px-3 py-2 font-semibold">Wellbore</th>
                 <th className="px-3 py-2 font-semibold">NPD ID</th>

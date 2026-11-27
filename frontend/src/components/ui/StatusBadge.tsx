@@ -38,7 +38,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[var(--radius-badge)] border px-2.5 py-1 text-xs font-semibold leading-tight ${TONE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[var(--radius-badge)] border px-2.5 py-0.5 text-xs font-semibold leading-[1.3] ${TONE_CLASSES[tone]} ${className}`}
     >
       {IconComp && <IconComp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
       <span>{children}</span>

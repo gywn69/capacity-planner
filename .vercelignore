@@ -1,0 +1,11 @@
+.venv
+frontend/node_modules
+design-research
+archive
+redesign-v2
+docs/screenshots
+scripts
+backend/tests
+.pytest_cache
+__pycache__
+*.pyc

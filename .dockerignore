@@ -1,0 +1,14 @@
+.venv
+.git
+.vercel
+.pytest_cache
+__pycache__
+*.pyc
+api
+frontend
+design-research
+archive
+redesign-v2
+docs
+scripts
+backend/tests

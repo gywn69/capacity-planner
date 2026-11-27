@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type * as echarts from 'echarts';
 import { AlertTriangle, CheckCircle2, Copy, RotateCcw } from 'lucide-react';
 import { useScenario } from '../context/ScenarioContext';
@@ -75,7 +76,7 @@ function shortLithologyLabel(lith: string | null, status: string, spanM: number)
 }
 
 export const GeologyPage: React.FC = () => {
-  const { draftParams, geologyContext, setGeologyContext, applyEstimatedRate } = useScenario();
+  const { draftParams, lastRun, isStale, geologyContext, setGeologyContext, applyEstimatedRate } = useScenario();
   const [activeCase, setActiveCase] = useState<'F15' | 'F1C'>('F15');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -350,7 +351,7 @@ export const GeologyPage: React.FC = () => {
                   textAlign: 'center',
                   textVerticalAlign: 'middle',
                   fill: statusCode === 2 ? CHART_COLORS.danger : CHART_COLORS.ink,
-                  font: `${statusCode === 2 ? 600 : 500} 10px "IBM Plex Sans", sans-serif`,
+                  font: `${statusCode === 2 ? 600 : 500} 12px "Inter Variable", system-ui, sans-serif`,
                 },
               },
             ],
@@ -367,10 +368,11 @@ export const GeologyPage: React.FC = () => {
       inverse: true,
       min: minMd,
       max: maxMd,
-      axisLabel: { color: CHART_COLORS.inkSecondary, formatter: '{value} m' },
+      axisLabel: { color: CHART_COLORS.inkSecondary, fontSize: 12, formatter: '{value} m' },
     };
 
     return {
+      animation: false,
       textStyle: BASE_TEXT_STYLE,
       tooltip: {
         ...BASE_TOOLTIP,
@@ -499,9 +501,13 @@ export const GeologyPage: React.FC = () => {
     ? filteredIntervals.length
     : Math.min(filteredIntervals.length, intervalPage * INTERVAL_PAGE_SIZE);
 
+  const geoOodKeys = (lastRun?.result.outside_training_marginal_range ?? []).filter((k) =>
+    ['diam', 'rop', 'age', 'load', 'wash', 'bulk', 'route', 'rate', 'rate_prev'].includes(k)
+  );
+
   if (loading) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <RouteHeading title="Geology" subtitle="Historical drilling intervals and geometric cuttings rate" />
         <EmptyErrorState
           variant="loading"
@@ -514,7 +520,7 @@ export const GeologyPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <RouteHeading title="Geology" subtitle="Historical drilling intervals and geometric cuttings rate" />
         <EmptyErrorState variant="error" title="Failed to load geology datasets" description={error} />
       </div>
@@ -522,7 +528,7 @@ export const GeologyPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       <RouteHeading
         title="Geology"
         subtitle="Historical Volve well-log intervals (Measured Depth MD) and explicit geometric rate calculator"
@@ -531,7 +537,11 @@ export const GeologyPage: React.FC = () => {
             <StatusBadge tone="neutral" icon="info">
               Historical record (never auto-edits scenario)
             </StatusBadge>
-            <div role="group" aria-label="Select historical well case" className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5">
+            <div
+              role="group"
+              aria-label="Select historical well case"
+              className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5"
+            >
               {(['F15', 'F1C'] as const).map((well) => (
                 <button
                   key={well}
@@ -543,7 +553,7 @@ export const GeologyPage: React.FC = () => {
                     setIntervalFilter('');
                     setIntervalPage(1);
                   }}
-                  className={`min-h-[38px] rounded-[6px] px-4 py-1.5 text-sm font-semibold ${
+                  className={`min-h-[38px] rounded-[6px] px-4 py-1.5 text-[13.5px] font-semibold ${
                     activeCase === well
                       ? 'bg-[var(--brand)] text-white'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
@@ -557,39 +567,44 @@ export const GeologyPage: React.FC = () => {
         }
       />
 
-      {/* Case summary metrics */}
-      <section className="panel-surface grid grid-cols-2 gap-4 p-4 sm:grid-cols-4">
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Hole diameter ({activeCase})</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">{caseSummary.diam} in</p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Drilling intervals</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
-            {caseSummary.count} <span className="text-xs font-normal text-[var(--ink-muted)]">(27 total F15+F1C)</span>
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Nominal rock volume</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
-            {caseSummary.totalVol.toFixed(2)} m3{' '}
-            <span className="text-xs font-normal text-[var(--ink-muted)]">
-              ({allTotalNominalVol.toFixed(2)} m3 combined)
-            </span>
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Measured depth span</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
-            {caseSummary.minMd} to {caseSummary.maxMd} m MD
-          </p>
+      {/* Hairline-divided Case Summary Metrics */}
+      <section className="panel-surface overflow-hidden">
+        <div className="kpi-band-bg grid grid-cols-2 divide-y divide-[var(--line)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Hole diameter ({activeCase})</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+              {caseSummary.diam} in
+            </p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Drilling intervals</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+              {caseSummary.count}{' '}
+              <span className="text-xs font-normal text-[var(--ink-muted)]">(27 total F15+F1C)</span>
+            </p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Nominal rock volume</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+              {caseSummary.totalVol.toFixed(2)} m3{' '}
+              <span className="text-xs font-normal text-[var(--ink-muted)]">
+                ({allTotalNominalVol.toFixed(2)} m3 combined)
+              </span>
+            </p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Measured depth span</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+              {caseSummary.minMd} to {caseSummary.maxMd} m MD
+            </p>
+          </div>
         </div>
       </section>
 
       {activeCase === 'F1C' && (
         <div
           role="note"
-          className="rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-2.5 text-xs text-[var(--danger)]"
+          className="rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-2.5 text-[13px] text-[var(--danger)]"
         >
           <strong>F1C lithology conflict &amp; uncovered interval:</strong> Reports 8 and 10 overlap at{' '}
           <strong>1560 to 1660 m MD</strong> (<em>Claystone with thin limestone stringers</em> vs{' '}
@@ -598,8 +613,8 @@ export const GeologyPage: React.FC = () => {
         </div>
       )}
 
-      {/* Upper 8/4 split: Well log chart + Geometric rate calculator */}
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
+      {/* Upper 8/4 split: Well log chart + Active Scenario Envelope & Geometric rate calculator */}
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-12">
         <div className="min-w-0 xl:col-span-8">
           <ChartFrame
             title={`${activeCase === 'F15' ? '15/9-F-15' : '15/9-F-1 C'} Well-log tracks (Measured Depth MD)`}
@@ -610,7 +625,7 @@ export const GeologyPage: React.FC = () => {
             }
             sourceFootnote="Sources: evidence/phase3/drilling_intervals.csv, lithology_segments.csv, formation_tops.csv. Nominal hole volume uses cylinder geometry without washout/bulk adjustments."
             option={wellLogOption}
-            height={430}
+            height={425}
             onChartClick={(raw) => {
               const p = raw as { data?: Array<string | number> };
               const sid = p?.data?.[3];
@@ -646,8 +661,8 @@ export const GeologyPage: React.FC = () => {
               </>
             }
             fallbackTable={
-              <table className="w-full border-collapse text-left text-xs">
-                <thead className="bg-[var(--surface-subtle)]">
+              <table className="w-full border-collapse text-left text-[13px]">
+                <thead className="bg-[var(--surface-head)]">
                   <tr>
                     <th className="px-3 py-2 font-semibold">MD range (m)</th>
                     <th className="px-3 py-2 text-right font-semibold">ROP (m/h)</th>
@@ -672,11 +687,59 @@ export const GeologyPage: React.FC = () => {
           />
         </div>
 
-        <aside className="space-y-4 xl:col-span-4">
-          <section className="panel-surface space-y-3.5 p-4 sm:p-5">
-            <div className="flex items-start justify-between gap-2 border-b border-[var(--line)] pb-3">
+        <aside className="space-y-3.5 xl:col-span-4">
+          {/* Variant C pattern: Active scenario envelope inspector (geology & inflow terms) */}
+          {draftParams && (
+            <section aria-label="Active scenario envelope" className="panel-surface overflow-hidden">
+              <div className="panel-head-strip flex items-center justify-between gap-2 px-4 py-2.5">
+                <div>
+                  <h2 className="text-[17px] font-semibold text-[var(--ink)]">Active scenario envelope</h2>
+                  <p className="text-xs text-[var(--ink-secondary)]">
+                    Sandbox draft{isStale ? ' (stale)' : ''} · separate from historical Volve log
+                  </p>
+                </div>
+                <Link
+                  to="/"
+                  className="inline-flex min-h-[34px] items-center rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                >
+                  Operations
+                </Link>
+              </div>
+              <div className="p-3.5">
+                <dl className="env-dl">
+                  <div>
+                    <dt>Draft diameter &amp; ROP</dt>
+                    <dd className="tabular-nums">
+                      {draftParams.diam.toFixed(2)} in · {draftParams.rop.toFixed(2)} m/h
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Cuttings inflow (current / prev)</dt>
+                    <dd className="tabular-nums">
+                      {draftParams.rate.toFixed(2)} / {draftParams.rate_prev.toFixed(2)} m3/h
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Load / wash / bulk / route</dt>
+                    <dd className="tabular-nums">
+                      {draftParams.load.toFixed(2)} · {draftParams.wash.toFixed(2)} · {draftParams.bulk.toFixed(2)} · {draftParams.route.toFixed(2)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Geology &amp; rate support</dt>
+                    <dd className={geoOodKeys.length > 0 ? 'font-mono-id text-[var(--warning)]' : 'text-[var(--success)]'}>
+                      {geoOodKeys.length > 0 ? geoOodKeys.join(', ') : 'Inside F15 bounds'}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+          )}
+
+          <section className="panel-surface overflow-hidden">
+            <div className="panel-head-strip flex items-start justify-between gap-2 px-4 py-3">
               <div>
-                <h2 className="text-base font-semibold text-[var(--ink)]">Geometric rate calculator</h2>
+                <h2 className="text-[17px] font-semibold text-[var(--ink)]">Geometric rate calculator</h2>
                 <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                   Separates nominal rock volume rate from estimated surface cuttings inflow.
                 </p>
@@ -691,158 +754,160 @@ export const GeologyPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Compact provenance strip */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2 text-xs">
-              <span className="font-medium text-[var(--ink-secondary)]">
-                Input source:{' '}
-                <strong className="text-[var(--ink)]">
-                  {geologyContext.source === 'historical_interval'
-                    ? `Loaded historical interval (${geologyContext.caseId} ${geologyContext.depthSpanLabel})`
-                    : 'Scenario defaults'}
-                </strong>
-              </span>
-              {geologyContext.intervalSourceId && (
-                <span className="font-mono-id text-[11px] text-[var(--ink-muted)]">
-                  {geologyContext.intervalSourceId}
+            <div className="space-y-3 p-4">
+              {/* Compact provenance strip */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2 text-xs">
+                <span className="font-medium text-[var(--ink-secondary)]">
+                  Input source:{' '}
+                  <strong className="text-[var(--ink)]">
+                    {geologyContext.source === 'historical_interval'
+                      ? `Loaded historical interval (${geologyContext.caseId} ${geologyContext.depthSpanLabel})`
+                      : 'Scenario defaults'}
+                  </strong>
                 </span>
+                {geologyContext.intervalSourceId && (
+                  <span className="font-mono-id text-xs text-[var(--ink-muted)]">
+                    {geologyContext.intervalSourceId}
+                  </span>
+                )}
+              </div>
+
+              {diamMismatch && (
+                <div
+                  role="note"
+                  className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] p-3 text-xs text-[var(--warning)]"
+                >
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    Context separation active: viewing <strong>{activeCase} ({caseSummary.diam} in)</strong>, while calculator holds{' '}
+                    <strong>{calcDiam.toFixed(2)} in</strong>. Case tabs never overwrite scenario inputs automatically.
+                  </span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="calc-diam" className="block text-xs font-semibold text-[var(--ink)]">
+                    Hole diameter (in)
+                  </label>
+                  <input
+                    id="calc-diam"
+                    type="number"
+                    step="0.25"
+                    min="0.1"
+                    value={Number(calcDiam.toFixed(2))}
+                    onChange={(e) => setCalcDiam(Math.max(0.01, Number(e.target.value) || 0.01))}
+                    className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[14px]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="calc-rop" className="block text-xs font-semibold text-[var(--ink)]">
+                    ROP (m/h)
+                  </label>
+                  <input
+                    id="calc-rop"
+                    type="number"
+                    step="0.5"
+                    min="0.1"
+                    value={Number(calcRop.toFixed(2))}
+                    onChange={(e) => setCalcRop(Math.max(0.01, Number(e.target.value) || 0.01))}
+                    className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[14px]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="calc-load" className="block text-xs font-semibold text-[var(--ink)]">
+                    Load fraction
+                  </label>
+                  <input
+                    id="calc-load"
+                    type="number"
+                    step="0.05"
+                    min="0.01"
+                    max="1"
+                    value={Number(calcLoad.toFixed(2))}
+                    onChange={(e) => setCalcLoad(Math.min(1, Math.max(0.01, Number(e.target.value) || 0.01)))}
+                    className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[14px]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="calc-wash" className="block text-xs font-semibold text-[var(--ink)]">
+                    Washout factor
+                  </label>
+                  <input
+                    id="calc-wash"
+                    type="number"
+                    step="0.05"
+                    min="0.5"
+                    value={Number(calcWash.toFixed(2))}
+                    onChange={(e) => setCalcWash(Math.max(0.01, Number(e.target.value) || 0.01))}
+                    className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[14px]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="calc-bulk" className="block text-xs font-semibold text-[var(--ink)]">
+                    Bulk factor
+                  </label>
+                  <input
+                    id="calc-bulk"
+                    type="number"
+                    step="0.05"
+                    min="0.5"
+                    value={Number(calcBulk.toFixed(2))}
+                    onChange={(e) => setCalcBulk(Math.max(0.01, Number(e.target.value) || 0.01))}
+                    className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[14px]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="calc-route" className="block text-xs font-semibold text-[var(--ink)]">
+                    Route fraction
+                  </label>
+                  <input
+                    id="calc-route"
+                    type="number"
+                    step="0.05"
+                    min="0"
+                    max="1"
+                    value={Number(calcRoute.toFixed(2))}
+                    onChange={(e) => setCalcRoute(Math.min(1, Math.max(0, Number(e.target.value) || 0)))}
+                    className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[14px]"
+                  />
+                </div>
+              </div>
+
+              <div className="subtle-surface space-y-2 p-3 text-[13px]">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-[var(--ink-secondary)]">Nominal rock rate (cylinder):</span>
+                  <span className="tabular-nums font-semibold text-[var(--ink)]">
+                    {nominalRockRateM3h.toFixed(2)} m3/h
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-2">
+                  <span className="font-semibold text-[var(--ink)]">Estimated cuttings inflow:</span>
+                  <span className="tabular-nums text-[18px] font-semibold text-[var(--brand)]">
+                    {estimatedInflowM3h.toFixed(2)} m3/h
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={!draftParams || estimatedInflowM3h <= 0}
+                onClick={handleApplyRate}
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
+              >
+                Apply estimated rate to scenario
+              </button>
+
+              {applyFeedback && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--success-line)] bg-[var(--success-soft)] p-3 text-xs text-[var(--success)]"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{applyFeedback}</span>
+                </div>
               )}
             </div>
-
-            {diamMismatch && (
-              <div
-                role="note"
-                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] p-3 text-xs text-[var(--warning)]"
-              >
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  Context separation active: viewing <strong>{activeCase} ({caseSummary.diam} in)</strong>, while calculator holds{' '}
-                  <strong>{calcDiam.toFixed(2)} in</strong>. Case tabs never overwrite scenario inputs automatically.
-                </span>
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label htmlFor="calc-diam" className="block text-xs font-medium text-[var(--ink)]">
-                  Hole diameter (in)
-                </label>
-                <input
-                  id="calc-diam"
-                  type="number"
-                  step="0.25"
-                  min="0.1"
-                  value={Number(calcDiam.toFixed(2))}
-                  onChange={(e) => setCalcDiam(Math.max(0.01, Number(e.target.value) || 0.01))}
-                  className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="calc-rop" className="block text-xs font-medium text-[var(--ink)]">
-                  ROP (m/h)
-                </label>
-                <input
-                  id="calc-rop"
-                  type="number"
-                  step="0.5"
-                  min="0.1"
-                  value={Number(calcRop.toFixed(2))}
-                  onChange={(e) => setCalcRop(Math.max(0.01, Number(e.target.value) || 0.01))}
-                  className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="calc-load" className="block text-xs font-medium text-[var(--ink)]">
-                  Load fraction
-                </label>
-                <input
-                  id="calc-load"
-                  type="number"
-                  step="0.05"
-                  min="0.01"
-                  max="1"
-                  value={Number(calcLoad.toFixed(2))}
-                  onChange={(e) => setCalcLoad(Math.min(1, Math.max(0.01, Number(e.target.value) || 0.01)))}
-                  className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="calc-wash" className="block text-xs font-medium text-[var(--ink)]">
-                  Washout factor
-                </label>
-                <input
-                  id="calc-wash"
-                  type="number"
-                  step="0.05"
-                  min="0.5"
-                  value={Number(calcWash.toFixed(2))}
-                  onChange={(e) => setCalcWash(Math.max(0.01, Number(e.target.value) || 0.01))}
-                  className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="calc-bulk" className="block text-xs font-medium text-[var(--ink)]">
-                  Bulk factor
-                </label>
-                <input
-                  id="calc-bulk"
-                  type="number"
-                  step="0.05"
-                  min="0.5"
-                  value={Number(calcBulk.toFixed(2))}
-                  onChange={(e) => setCalcBulk(Math.max(0.01, Number(e.target.value) || 0.01))}
-                  className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="calc-route" className="block text-xs font-medium text-[var(--ink)]">
-                  Route fraction
-                </label>
-                <input
-                  id="calc-route"
-                  type="number"
-                  step="0.05"
-                  min="0"
-                  max="1"
-                  value={Number(calcRoute.toFixed(2))}
-                  onChange={(e) => setCalcRoute(Math.min(1, Math.max(0, Number(e.target.value) || 0)))}
-                  className="tabular-nums mt-1 min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-sm"
-                />
-              </div>
-            </div>
-
-            <div className="subtle-surface space-y-2 p-3 text-xs">
-              <div className="flex items-baseline justify-between">
-                <span className="text-[var(--ink-secondary)]">Nominal rock rate (cylinder):</span>
-                <span className="tabular-nums font-semibold text-[var(--ink)]">
-                  {nominalRockRateM3h.toFixed(2)} m3/h
-                </span>
-              </div>
-              <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-2">
-                <span className="font-semibold text-[var(--ink)]">Estimated cuttings inflow:</span>
-                <span className="tabular-nums text-lg font-semibold text-[var(--brand)]">
-                  {estimatedInflowM3h.toFixed(2)} m3/h
-                </span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              disabled={!draftParams || estimatedInflowM3h <= 0}
-              onClick={handleApplyRate}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
-            >
-              Apply estimated rate to scenario
-            </button>
-
-            {applyFeedback && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-[var(--radius-control)] border border-[var(--success-line)] bg-[var(--success-soft)] p-3 text-xs text-[var(--success)]"
-              >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{applyFeedback}</span>
-              </div>
-            )}
           </section>
 
           <Disclosure title="Mud fluid log & formation tops" summary={`${fluidRows.length} fluid checks · ${caseTops.length} tops`}>
@@ -851,7 +916,7 @@ export const GeologyPage: React.FC = () => {
                 <strong>Mud density caution:</strong> Logged F1C oil-based mud (Enviromul Yellow, 1.40 sg) is drilling fluid density, not cuttings bulk density or container capacity.
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left">
+                <table className="w-full border-collapse text-left text-[13px]">
                   <thead>
                     <tr className="border-b border-[var(--line)] text-[var(--ink-muted)]">
                       <th className="py-1 pr-2 font-semibold">Marker ({activeCase})</th>
@@ -879,10 +944,10 @@ export const GeologyPage: React.FC = () => {
       <section className="panel-surface p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+            <h2 className="text-[17px] sm:text-[18px] font-semibold text-[var(--ink)]">
               Historical drilling intervals ({activeCase}: {caseIntervals.length} rows · 27 total across F15 &amp; F1C)
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+            <p className="mt-0.5 text-[14px] text-[var(--ink-secondary)]">
               Click &quot;Load to calc&quot; to transfer an interval&apos;s diameter and interval ROP into the calculator. Scenario rate updates only on explicit Apply.
             </p>
           </div>
@@ -899,7 +964,7 @@ export const GeologyPage: React.FC = () => {
                 setIntervalPage(1);
               }}
               placeholder="Filter MD or locator…"
-              className="min-h-[38px] w-44 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)]"
+              className="min-h-[38px] w-48 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 text-[13px] text-[var(--ink)]"
             />
             <button
               type="button"
@@ -912,8 +977,8 @@ export const GeologyPage: React.FC = () => {
         </div>
 
         <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
-          <table className="w-full min-w-[680px] border-collapse text-left text-xs">
-            <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+          <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
+            <thead className="bg-[var(--surface-head)] text-[var(--ink-secondary)]">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Locator</th>
                 <th className="px-3 py-2.5 font-semibold">MD (m)</th>
@@ -957,7 +1022,7 @@ export const GeologyPage: React.FC = () => {
                           <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                         {copiedId === row.source_id && (
-                          <span className="text-[11px] font-semibold text-[var(--brand)]">Copied</span>
+                          <span className="text-xs font-semibold text-[var(--brand)]">Copied</span>
                         )}
                       </div>
                     </td>

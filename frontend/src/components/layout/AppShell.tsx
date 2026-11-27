@@ -58,11 +58,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const activePreset = presets.find((p) => p.id === activePresetId);
 
   const renderNavLinks = (compact = false, onNavigate?: () => void) => (
-    <nav aria-label="Workspace navigation" className="flex flex-1 flex-col gap-5">
+    <nav aria-label="Workspace navigation" className="flex flex-1 flex-col gap-4">
       {NAV_GROUPS.map((group) => (
         <div key={group.label}>
           {!compact && (
-            <p className="px-3 pb-1.5 text-xs font-semibold text-[var(--ink-muted)]">{group.label}</p>
+            <p className="px-3 pb-1 text-xs font-semibold text-[var(--ink-muted)]">{group.label}</p>
           )}
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {group.items.map((item) => {
@@ -74,8 +74,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   onClick={onNavigate}
                   aria-label={item.label}
                   className={({ isActive }) =>
-                    `group relative flex min-h-[44px] items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium transition-colors duration-150 ${
-                      compact ? 'justify-center px-2' : ''
+                    `group relative flex min-h-[40px] items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-1.5 text-[14px] font-medium transition-colors duration-150 ${
+                      compact ? 'justify-center px-2 min-h-[44px]' : ''
                     } ${
                       isActive
                         ? 'bg-[var(--brand-soft)] font-semibold text-[var(--brand)]'
@@ -125,12 +125,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   );
 
   const engineDetailsBlock = (
-    <div className="mt-4 border-t border-[var(--line)] pt-3">
+    <div className="mt-3 border-t border-[var(--line)] pt-2.5">
       <button
         type="button"
         aria-expanded={engineDetailsOpen}
         onClick={() => setEngineDetailsOpen((v) => !v)}
-        className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-2 text-left text-xs font-semibold text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]"
+        className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-xs font-semibold text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]"
       >
         <span>Engine details</span>
         {engineDetailsOpen ? (
@@ -140,7 +140,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         )}
       </button>
       {engineDetailsOpen && (
-        <div className="mt-2 space-y-1.5 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface)] p-3 text-xs text-[var(--ink-secondary)]">
+        <div className="mt-2 space-y-1.5 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] p-2.5 text-xs text-[var(--ink-secondary)]">
           <div className="flex justify-between gap-2">
             <span className="text-[var(--ink-muted)]">Engine</span>
             <span className="font-mono-id font-medium text-[var(--ink)]">
@@ -162,7 +162,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           {health?.model_sha256 && (
             <div className="pt-1">
               <div className="text-[var(--ink-muted)]">models.joblib SHA-256</div>
-              <div className="font-mono-id break-all text-[11px] text-[var(--ink)]">
+              <div className="font-mono-id break-all text-xs text-[var(--ink)]">
                 {health.model_sha256}
               </div>
             </div>
@@ -170,7 +170,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           {lastRun?.run_id && (
             <div className="pt-1">
               <div className="text-[var(--ink-muted)]">Last run ID</div>
-              <div className="font-mono-id break-all text-[11px] text-[var(--ink)]">{lastRun.run_id}</div>
+              <div className="font-mono-id break-all text-xs text-[var(--ink)]">{lastRun.run_id}</div>
             </div>
           )}
         </div>
@@ -185,10 +185,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           Skip to main content
         </a>
 
-        {/* Top frosted utility ContextBar */}
+        {/* Glass surface 1 of max 2 (R-10): Top sticky utility bar */}
         <header className="glass-surface sticky top-0 z-30 border-b">
-          <div className="mx-auto flex min-h-[56px] max-w-[1600px] flex-wrap items-center justify-between gap-2.5 px-4 py-1.5 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3">
+          <div className="mx-auto flex min-h-[48px] max-w-[1560px] flex-wrap items-center justify-between gap-2 px-3 py-1.5 sm:px-6 lg:px-7">
+            <div className="flex items-center gap-2.5">
               {/* Mobile/tablet drawer trigger (<1024px) */}
               <Dialog.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 <Dialog.Trigger asChild>
@@ -201,7 +201,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   </button>
                 </Dialog.Trigger>
                 <Dialog.Portal>
-                  <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.35)]" />
+                  <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.38)]" />
                   <Dialog.Content
                     aria-describedby={undefined}
                     className="fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] flex-col border-r border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--shadow-overlay)]"
@@ -211,7 +211,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                         <Dialog.Title className="text-base font-bold text-[var(--ink)]">
                           Capacity Planner
                         </Dialog.Title>
-                        <p className="text-xs text-[var(--ink-muted)]">IDEAS 2026 Phase 7</p>
+                        <p className="text-xs text-[var(--ink-muted)]">Daylight Precision · Phase 6</p>
                       </div>
                       <Dialog.Close asChild>
                         <button
@@ -230,7 +230,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               </Dialog.Root>
 
               <div className="flex items-baseline gap-2.5">
-                <span className="text-base font-bold tracking-[-0.01em] text-[var(--ink)]">
+                <span className="text-base font-bold tracking-[-0.015em] text-[var(--ink)]">
                   Capacity Planner
                 </span>
                 <span className="hidden text-xs font-medium text-[var(--ink-muted)] sm:inline">
@@ -239,7 +239,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <StatusBadge tone="warning" icon="warning">
                 Synthetic sandbox
               </StatusBadge>
@@ -249,7 +249,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               {activePreset && (
                 <span
                   title={activePreset.label}
-                  className="hidden max-w-[240px] truncate rounded-[var(--radius-badge)] border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] md:inline-block"
+                  className="hidden max-w-[240px] truncate rounded-[var(--radius-badge)] border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)] md:inline-block"
                 >
                   {activePreset.label}
                 </span>
@@ -266,25 +266,25 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           </div>
         </header>
 
-        <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-5 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-7 xl:px-8">
-          {/* Compact rail (1024px - 1279px) */}
+        <div className="mx-auto flex w-full max-w-[1560px] flex-1 gap-4 px-3 py-2.5 sm:gap-5 sm:px-6 sm:py-3 lg:px-7">
+          {/* Solid opaque compact rail (1024px - 1279px) */}
           <aside
             aria-label="Primary compact navigation"
-            className="glass-surface hidden w-[64px] shrink-0 flex-col rounded-[var(--radius-panel)] border p-2 lg:flex xl:hidden sticky top-[72px] self-start max-h-[calc(100vh-88px)] overflow-y-auto"
+            className="panel-surface hidden w-[64px] shrink-0 flex-col p-2 lg:flex xl:hidden sticky top-[62px] self-start max-h-[calc(100vh-76px)] overflow-y-auto"
           >
             {renderNavLinks(true)}
           </aside>
 
-          {/* Full left rail (>=1280px) */}
+          {/* Solid opaque full left rail (>=1280px) */}
           <aside
             aria-label="Primary navigation"
-            className="glass-surface hidden w-[212px] shrink-0 flex-col rounded-[var(--radius-panel)] border p-3 xl:flex sticky top-[72px] self-start max-h-[calc(100vh-88px)] overflow-y-auto"
+            className="panel-surface hidden w-[212px] shrink-0 flex-col p-3 xl:flex sticky top-[62px] self-start max-h-[calc(100vh-76px)] overflow-y-auto"
           >
             {renderNavLinks(false)}
             {engineDetailsBlock}
           </aside>
 
-          <main id="main-content" className="min-w-0 flex-1 pb-10">
+          <main id="main-content" className="min-w-0 flex-1 pb-8">
             {children}
           </main>
         </div>

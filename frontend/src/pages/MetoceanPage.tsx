@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type * as echarts from 'echarts';
 import { RotateCcw, ZoomIn } from 'lucide-react';
+import { useScenario } from '../context/ScenarioContext';
 import { api } from '../lib/api';
 import { BASE_AXIS, BASE_TEXT_STYLE, BASE_TOOLTIP, CHART_COLORS } from '../lib/chartTheme';
 import { ChartFrame } from '../components/ui/ChartFrame';
@@ -37,6 +39,7 @@ interface LogisticsEventRow {
 const EVENT_LANE_Y = [0.82, 0.5, 0.2] as const;
 
 export const MetoceanPage: React.FC = () => {
+  const { draftParams, lastRun, isStale } = useScenario();
   const [activeCase, setActiveCase] = useState<'F15' | 'F1C'>('F15');
   const [tzMode, setTzMode] = useState<'utc' | 'local'>('utc');
   const [envelope, setEnvelope] = useState<'12_3' | '15_4'>('12_3');
@@ -138,6 +141,7 @@ export const MetoceanPage: React.FC = () => {
     });
 
     return {
+      animation: false,
       textStyle: BASE_TEXT_STYLE,
       axisPointer: {
         link: [{ xAxisIndex: 'all' }],
@@ -203,7 +207,7 @@ export const MetoceanPage: React.FC = () => {
           data: timeLabels,
           axisLabel: {
             color: CHART_COLORS.inkSecondary,
-            fontSize: 11,
+            fontSize: 12,
             formatter: (v: string) => v.slice(5),
           },
         },
@@ -219,7 +223,7 @@ export const MetoceanPage: React.FC = () => {
           name: 'Events',
           nameLocation: 'middle',
           nameGap: 36,
-          nameTextStyle: { color: CHART_COLORS.inkMuted, fontSize: 11 },
+          nameTextStyle: { color: CHART_COLORS.inkMuted, fontSize: 12 },
         },
         {
           ...BASE_AXIS,
@@ -261,7 +265,7 @@ export const MetoceanPage: React.FC = () => {
             show: true,
             position: 'right',
             formatter: (p: { data?: { shortTitle?: string } }) => p.data?.shortTitle ?? '',
-            fontSize: 10,
+            fontSize: 12,
             color: CHART_COLORS.ink,
           },
           labelLayout: { hideOverlap: true },
@@ -288,7 +292,7 @@ export const MetoceanPage: React.FC = () => {
                   position: 'insideEndTop',
                   formatter: `Hypothetical wind limit (${windLimit} m/s)`,
                   color: CHART_COLORS.danger,
-                  fontSize: 11,
+                  fontSize: 12,
                 },
               },
             ],
@@ -315,7 +319,7 @@ export const MetoceanPage: React.FC = () => {
                   position: 'insideEndTop',
                   formatter: `Hypothetical Hs limit (${waveLimit} m)`,
                   color: CHART_COLORS.danger,
-                  fontSize: 11,
+                  fontSize: 12,
                 },
               },
             ],
@@ -361,9 +365,17 @@ export const MetoceanPage: React.FC = () => {
     applyZoom(startPct, Math.max(startPct + 12, endPct));
   };
 
+  const metOodKeys = (lastRun?.result.outside_training_marginal_range ?? []).filter((k) =>
+    ['wind', 'wave', 'wind_slope', 'wave_slope', 'eta', 'transfer_rate', 'booked'].includes(k)
+  );
+  const scenarioEnvKey: '12_3' | '15_4' =
+    draftParams && Math.abs(draftParams.wind_limit - 15) < 1e-6 && Math.abs(draftParams.wave_limit - 4) < 1e-6
+      ? '15_4'
+      : '12_3';
+
   if (loading) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <RouteHeading title="Offshore Metocean" subtitle="Historical ERA5 reanalysis and DDR waiting-on-weather" />
         <EmptyErrorState
           variant="loading"
@@ -376,7 +388,7 @@ export const MetoceanPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <RouteHeading title="Offshore Metocean" subtitle="Historical ERA5 reanalysis and DDR waiting-on-weather" />
         <EmptyErrorState variant="error" title="Failed to load metocean evidence" description={error} />
       </div>
@@ -384,7 +396,7 @@ export const MetoceanPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       <RouteHeading
         title="Offshore Metocean"
         subtitle="Retrospective ECMWF ERA5 hourly reanalysis synchronized with DDR waiting-on-weather minutes (not a live or issued forecast)"
@@ -393,7 +405,11 @@ export const MetoceanPage: React.FC = () => {
             <StatusBadge tone="neutral" icon="info">
               ERA5 reanalysis (retrospective)
             </StatusBadge>
-            <div role="group" aria-label="Select well metocean period" className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5">
+            <div
+              role="group"
+              aria-label="Select well metocean period"
+              className="inline-flex rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] p-0.5"
+            >
               {(['F15', 'F1C'] as const).map((c) => (
                 <button
                   key={c}
@@ -404,7 +420,7 @@ export const MetoceanPage: React.FC = () => {
                     setSelectedEvent(null);
                     applyZoom(0, 100);
                   }}
-                  className={`min-h-[38px] rounded-[6px] px-3.5 py-1.5 text-sm font-semibold ${
+                  className={`min-h-[38px] rounded-[6px] px-3.5 py-1.5 text-[13.5px] font-semibold ${
                     activeCase === c ? 'bg-[var(--brand)] text-white' : 'text-[var(--ink-secondary)]'
                   }`}
                 >
@@ -416,8 +432,8 @@ export const MetoceanPage: React.FC = () => {
         }
       />
 
-      {/* Controls bar */}
-      <section className="glass-surface flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-panel)] border px-4 py-2.5">
+      {/* Glass surface 2 of max 2 (R-10): Controls bar */}
+      <section className="glass-surface flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-panel)] border px-4 py-2">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="text-xs font-semibold text-[var(--ink-secondary)]">Axis time:</span>
@@ -446,7 +462,7 @@ export const MetoceanPage: React.FC = () => {
               id="metocean-envelope"
               value={envelope}
               onChange={(e) => setEnvelope(e.target.value as '12_3' | '15_4')}
-              className="min-h-[38px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--ink)]"
+              className="min-h-[38px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1 text-[13px] font-medium text-[var(--ink)]"
             >
               <option value="12_3">12 m/s wind &amp; 3 m Hs (hypothetical)</option>
               <option value="15_4">15 m/s wind &amp; 4 m Hs (hypothetical)</option>
@@ -467,52 +483,127 @@ export const MetoceanPage: React.FC = () => {
         </button>
       </section>
 
-      {/* Computed summary strip */}
-      <section className="panel-surface grid grid-cols-2 gap-4 p-4 sm:grid-cols-5">
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">ERA5 hourly samples</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
-            {stats.count} <span className="text-xs font-normal text-[var(--ink-muted)]">(274 total)</span>
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Max 10 m wind (reanalysis)</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--physics)]">
-            {stats.maxWind.toFixed(2)} m/s
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Max wave Hs (reanalysis)</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--hybrid)]">
-            {stats.maxHs.toFixed(2)} m
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Logged WOW hours</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--pure-ml)]">
-            {stats.totalWowH.toFixed(2)} h
-          </p>
-          {stats.totalWowH === 0 && (
-            <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
-              0 logged WOW hours; see partial coverage
+      {/* Hairline-divided Computed Summary Strip */}
+      <section className="panel-surface overflow-hidden">
+        <div className="kpi-band-bg grid grid-cols-2 divide-y divide-[var(--line)] sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">ERA5 hourly samples</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+              {stats.count} <span className="text-xs font-normal text-[var(--ink-muted)]">(274 total)</span>
             </p>
-          )}
-        </div>
-        <div>
-          <p className="text-xs font-semibold text-[var(--ink-muted)]">Partial-logged hours</p>
-          <p className="tabular-nums mt-0.5 text-xl font-semibold text-[var(--ink)]">
-            {stats.partialHours}
-          </p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Max 10 m wind (reanalysis)</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--physics)]">
+              {stats.maxWind.toFixed(2)} m/s
+            </p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Max wave Hs (reanalysis)</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--hybrid)]">
+              {stats.maxHs.toFixed(2)} m
+            </p>
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Logged WOW hours</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--pure-ml)]">
+              {stats.totalWowH.toFixed(2)} h
+            </p>
+            {stats.totalWowH === 0 && (
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                0 logged WOW hours; see partial coverage
+              </p>
+            )}
+          </div>
+          <div className="px-4 py-3">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Partial-logged hours</p>
+            <p className="tabular-nums mt-0.5 text-[24px] font-semibold leading-tight text-[var(--ink)]">
+              {stats.partialHours}
+            </p>
+          </div>
         </div>
       </section>
+
+      {/* Variant C pattern: Active scenario envelope inspector (metocean & vessel limits) */}
+      {draftParams && (
+        <section aria-label="Active scenario envelope" className="panel-surface overflow-hidden">
+          <div className="panel-head-strip flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+            <div>
+              <h2 className="text-[17px] font-semibold text-[var(--ink)]">Active scenario envelope</h2>
+              <p className="text-xs text-[var(--ink-secondary)]">
+                Live Operations draft{isStale ? ' (stale)' : ''} compared against hypothetical chart limits (retrospective ERA5 below stays independent).
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setEnvelope(scenarioEnvKey)}
+                className="inline-flex min-h-[34px] items-center rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand)] hover:bg-[#d5eaee]"
+              >
+                Match chart threshold ({draftParams.wind_limit} m/s, {draftParams.wave_limit} m)
+              </button>
+              <Link
+                to="/"
+                className="inline-flex min-h-[34px] items-center rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+              >
+                Edit on Operations
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
+            <dl className="env-dl">
+              <div>
+                <dt>Scenario 10 m wind vs limit</dt>
+                <dd className="tabular-nums">
+                  {draftParams.wind.toFixed(2)} / {draftParams.wind_limit.toFixed(0)} m/s (slope{' '}
+                  {draftParams.wind_slope >= 0 ? '+' : ''}
+                  {draftParams.wind_slope.toFixed(3)} m/s/h)
+                </dd>
+              </div>
+              <div>
+                <dt>Scenario wave Hs vs limit</dt>
+                <dd className="tabular-nums">
+                  {draftParams.wave.toFixed(2)} / {draftParams.wave_limit.toFixed(0)} m (slope{' '}
+                  {draftParams.wave_slope >= 0 ? '+' : ''}
+                  {draftParams.wave_slope.toFixed(3)} m/h)
+                </dd>
+              </div>
+              <div>
+                <dt>Metocean marginal support</dt>
+                <dd className={metOodKeys.length > 0 ? 'font-mono-id text-[var(--warning)]' : 'text-[var(--success)]'}>
+                  {metOodKeys.length > 0 ? metOodKeys.join(', ') : 'Inside F15 bounds'}
+                </dd>
+              </div>
+            </dl>
+            <dl className="env-dl">
+              <div>
+                <dt>Planned vessel ETA</dt>
+                <dd className="tabular-nums">{draftParams.eta.toFixed(2)} h (+1.5 h setup)</dd>
+              </div>
+              <div>
+                <dt>Transfer capacity &amp; booked volume</dt>
+                <dd className="tabular-nums">
+                  {draftParams.transfer_rate.toFixed(1)} m3/h · {draftParams.booked.toFixed(1)} m3 booked
+                </dd>
+              </div>
+              <div>
+                <dt>Chart threshold overlay</dt>
+                <dd className="tabular-nums">
+                  {windLimit} m/s wind · {waveLimit} m Hs (hypothetical)
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      )}
 
       {/* Synchronized 3-panel chart + 3-lane event annotation strip */}
       <ChartFrame
         title={`Synchronized ERA5 wind, wave Hs, and DDR WOW (${activeCase}, ${tzMode.toUpperCase()})`}
         caption="Linked crosshair and brush zoom across staggered event lanes, 10 m wind, wave Hs, and waiting-on-weather minutes. Thresholds are hypothetical envelopes, not live limits."
-        sourceFootnote="Sources: evidence/phase3/metocean_integrated.csv (274 hourly ERA5 reanalysis samples) and logistics_events.csv. Retrospective only — not an issued operational forecast or DP clearance."
+        sourceFootnote="Sources: evidence/phase3/metocean_integrated.csv (274 hourly ERA5 reanalysis samples) and logistics_events.csv. Retrospective only; not an issued operational forecast or DP clearance."
         option={chartOption}
-        height={535}
+        height={530}
         onChartReady={setChartInstance}
         onChartClick={(raw) => {
           const p = raw as { data?: { eventObj?: LogisticsEventRow } };
@@ -545,8 +636,8 @@ export const MetoceanPage: React.FC = () => {
           </>
         }
         fallbackTable={
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-[var(--surface-subtle)]">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead className="bg-[var(--surface-head)]">
               <tr>
                 <th className="px-3 py-2 font-semibold">Timestamp ({tzMode.toUpperCase()})</th>
                 <th className="px-3 py-2 text-right font-semibold">Wind (m/s)</th>
@@ -571,10 +662,10 @@ export const MetoceanPage: React.FC = () => {
       />
 
       {selectedEvent && (
-        <div className="panel-surface flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-[var(--brand)] px-4 py-3 text-xs">
+        <div className="panel-surface flex flex-wrap items-center justify-between gap-2 border-l-4 border-l-[var(--brand)] px-4 py-3 text-[13px]">
           <div>
             <p className="font-semibold text-[var(--ink)]">Focused event window: {selectedEvent.event}</p>
-            <p className="mt-0.5 text-[var(--ink-secondary)]">
+            <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
               {tzMode === 'utc' ? `${selectedEvent.start_utc} to ${selectedEvent.end_utc}` : `${selectedEvent.start_local} to ${selectedEvent.end_local}`}{' '}
               · Stream: {selectedEvent.stream ?? 'Unspecified'} · Locator:{' '}
               <span className="font-mono-id">{selectedEvent.locator_report_index_field}</span>
@@ -586,7 +677,7 @@ export const MetoceanPage: React.FC = () => {
               applyZoom(0, 100);
               setSelectedEvent(null);
             }}
-            className="min-h-[34px] rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 font-semibold text-[var(--ink)]"
+            className="min-h-[36px] rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--ink)]"
           >
             Show full window
           </button>
@@ -595,15 +686,15 @@ export const MetoceanPage: React.FC = () => {
 
       {/* Historical Logistics Events Table */}
       <section className="panel-surface p-4 sm:p-5">
-        <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+        <h2 className="text-[17px] sm:text-[18px] font-semibold text-[var(--ink)]">
           Historical DDR vessel &amp; waste logistics events ({activeCase})
         </h2>
-        <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+        <p className="mt-0.5 text-[14px] text-[var(--ink-secondary)]">
           Use &quot;Zoom to event&quot; to inspect the synchronized metocean window around any logged event. Note: F15 slurry transfer is distinct from skip delivery; F1C 50 t (40 t + 10 t) is transferred mass, not tank capacity.
         </p>
         <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
-          <table className="w-full min-w-[700px] border-collapse text-left text-xs">
-            <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+          <table className="w-full min-w-[700px] border-collapse text-left text-[13px]">
+            <thead className="bg-[var(--surface-head)] text-[var(--ink-secondary)]">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Start ({tzMode.toUpperCase()})</th>
                 <th className="px-3 py-2.5 font-semibold">End ({tzMode.toUpperCase()})</th>

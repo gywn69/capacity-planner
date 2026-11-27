@@ -1,4 +1,4 @@
-"""Full-stack Playwright E2E, axe-core WCAG 2.1 AA, responsive overflow, and screenshot verification."""
+"""Full-stack Playwright E2E, axe-core WCAG 2.1 AA, responsive overflow, and V2.3 layout verification."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from playwright.sync_api import Page, sync_playwright
 ROOT_DIR = Path(__file__).resolve().parents[1]
 VENV_PYTHON = ROOT_DIR / ".venv" / "Scripts" / "python.exe"
 AXE_PATH = ROOT_DIR / "frontend" / "node_modules" / "axe-core" / "axe.min.js"
-SCREENSHOT_DIR = ROOT_DIR / "docs" / "screenshots"
+SCREENSHOT_DIR = ROOT_DIR / "docs" / "screenshots" / "v23"
 BASE_URL = "http://127.0.0.1:8000"
 
 
@@ -43,6 +43,12 @@ def check_no_page_overflow(page: Page, label: str) -> None:
         )
 
 
+def check_no_em_dash(page: Page, route_name: str) -> None:
+    has_em = page.evaluate("() => document.body.innerText.includes('\\u2014')")
+    if has_em:
+        raise AssertionError(f"ANTISLOP R-02 violation: em dash found in rendered UI text on {route_name}")
+
+
 def run_axe(page: Page, route_name: str, axe_source: str) -> None:
     page.evaluate(axe_source)
     results = page.evaluate(
@@ -55,6 +61,11 @@ def run_axe(page: Page, route_name: str, axe_source: str) -> None:
             for v in severe
         ]
         raise AssertionError(f"Axe WCAG AA violations on {route_name}:\n" + "\n".join(summary))
+
+
+def open_more_menu_item(page: Page, item_name: str) -> None:
+    page.get_by_role("button", name="More actions").click()
+    page.get_by_role("menuitem", name=item_name).click()
 
 
 def main() -> None:
@@ -122,10 +133,33 @@ def main() -> None:
             assert page.get_by_text("Advance Transfer", exact=False).count() == 0, "Banned wording 'Advance Transfer' found"
             page.wait_for_timeout(450)
 
+            # Verify Inter Variable font loaded & V2.3 1440x900 layout acceptance targets
+            desktop_geo = page.evaluate(
+                """() => {
+                  const box = (el) => {
+                    if (!el) return null;
+                    const r = el.getBoundingClientRect();
+                    return { top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY) };
+                  };
+                  const fonts = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, ''));
+                  return {
+                    fonts,
+                    chart: box(document.querySelector('main canvas')),
+                    guarded: box(document.querySelector('[data-testid="ops-guarded-callout"]')),
+                  };
+                }"""
+            )
+            assert "Inter Variable" in desktop_geo["fonts"], f"Inter Variable not loaded: {desktop_geo['fonts']}"
+            assert desktop_geo["chart"] and desktop_geo["chart"]["top"] <= 530, (
+                f"1440x900 chart top {desktop_geo['chart']} exceeds 530px target"
+            )
+            assert desktop_geo["guarded"] and desktop_geo["guarded"]["bottom"] <= 900, (
+                f"1440x900 guarded callout {desktop_geo['guarded']} exceeds 900px fold"
+            )
+
             check_no_page_overflow(page, "ops-1440")
-            run_axe(page, "Operations (/)", axe_source)
-            page.screenshot(path=str(SCREENSHOT_DIR / "ops-1440-fold.png"), full_page=False)
-            page.screenshot(path=str(SCREENSHOT_DIR / "ops-1440.png"), full_page=True)
+            check_no_em_dash(page, "Operations (/)")
+            run_axe(page, "Operations (/) 1440x900", axe_source)
 
             # Responsive viewport matrix on Operations
             for name, width, height in [
@@ -136,7 +170,27 @@ def main() -> None:
                 page.set_viewport_size({"width": width, "height": height})
                 page.wait_for_timeout(350)
                 check_no_page_overflow(page, name)
-                page.screenshot(path=str(SCREENSHOT_DIR / f"{name}.png"), full_page=True)
+                if name == "ops-390":
+                    mobile_geo = page.evaluate(
+                        """() => {
+                          const box = (el) => {
+                            if (!el) return null;
+                            const r = el.getBoundingClientRect();
+                            return { top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY) };
+                          };
+                          return {
+                            kpi: box(document.querySelector('[data-testid="ops-first-kpi"]')),
+                            chart: box(document.querySelector('main canvas')),
+                          };
+                        }"""
+                    )
+                    assert mobile_geo["kpi"] and mobile_geo["kpi"]["top"] <= 600, (
+                        f"390x844 first KPI top {mobile_geo['kpi']} exceeds 600px target"
+                    )
+                    assert mobile_geo["chart"] and mobile_geo["chart"]["top"] <= 1100, (
+                        f"390x844 chart top {mobile_geo['chart']} exceeds 1100px target"
+                    )
+                    run_axe(page, "Operations (/) 390x844", axe_source)
 
             # 320px narrow stress check
             page.set_viewport_size({"width": 320, "height": 640})
@@ -147,8 +201,13 @@ def main() -> None:
             page.set_viewport_size({"width": 1440, "height": 900})
             page.wait_for_timeout(300)
 
-            # Keyboard Escape + axe on Import JSON dialog
-            page.get_by_role("button", name="Import JSON").click()
+            # Secondary actions menu Escape + Import JSON dialog Escape & axe
+            page.get_by_role("button", name="More actions").click()
+            page.get_by_role("menuitem", name="Import JSON").wait_for(timeout=3000)
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(150)
+
+            open_more_menu_item(page, "Import JSON")
             page.get_by_role("heading", name="Import 20-key scenario JSON").wait_for(timeout=3000)
             run_axe(page, "Import JSON dialog", axe_source)
             page.keyboard.press("Escape")
@@ -170,17 +229,17 @@ def main() -> None:
             page.wait_for_timeout(300)
             assert page.get_by_text("0.95 h").count() == 0, "Expected full time to change after editing fill=4.5"
 
-            # Optional Dock editor toggle + invalid fill >= cap blocks run & preserves previous run
-            page.get_by_role("button", name="Dock editor").click()
+            # Optional Dock editor toggle via secondary menu + invalid fill >= cap blocks run & preserves previous run
+            open_more_menu_item(page, "Dock editor")
             fill_input = page.locator("#scenario-field-fill")
             fill_input.click()
             fill_input.fill("20")
             fill_input.blur()
             page.get_by_text("Fill must be strictly less than capacity").wait_for(timeout=3000)
-            page.get_by_role("button", name="Collapse editor").click()
+            open_more_menu_item(page, "Collapse editor")
 
-            # Reset restores exact preset
-            page.get_by_role("button", name="Reset", exact=True).click()
+            # Reset restores exact preset via secondary menu
+            open_more_menu_item(page, "Reset")
             with page.expect_response(lambda r: r.url.endswith("/api/forecast") and r.request.method == "POST"):
                 page.get_by_role("button", name="Run forecast").first.click()
             page.get_by_text("0.95 h").first.wait_for(timeout=10000)
@@ -201,8 +260,8 @@ def main() -> None:
             assert page.get_by_text("Physics: Clear").count() == 0, "Banned alert state 'Clear' found on Forecast Lab"
             page.wait_for_timeout(400)
             check_no_page_overflow(page, "forecast-1440")
+            check_no_em_dash(page, "AI Forecast Lab (/forecast)")
             run_axe(page, "AI Forecast Lab (/forecast)", axe_source)
-            page.screenshot(path=str(SCREENSHOT_DIR / "forecast-1440.png"), full_page=True)
 
             page.get_by_role("tab", name="Support & policy gate").click()
             page.get_by_text("20-feature marginal training range audit").wait_for(timeout=3000)
@@ -217,16 +276,17 @@ def main() -> None:
                 page.get_by_role("button", name="Run forecast").first.click()
             page.get_by_text("0.95 h").first.wait_for(timeout=10000)
 
-            # 3. Geology (/geology)
+            # 3. Geology (/geology) + Active scenario envelope
             page.get_by_role("link", name="Geology", exact=True).click()
             page.get_by_text("12.25 in").first.wait_for(timeout=5000)
+            page.get_by_role("heading", name="Active scenario envelope").wait_for(timeout=5000)
             page.get_by_role("button", name="Volve 15/9-F-1 C").click()
             page.get_by_text("1560 to 1660 m MD").first.wait_for(timeout=5000)
             page.get_by_text("Context separation active:").wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "geology-1440")
+            check_no_em_dash(page, "Geology (/geology)")
             run_axe(page, "Geology (/geology)", axe_source)
-            page.screenshot(path=str(SCREENSHOT_DIR / "geology-1440.png"), full_page=True)
 
             # Load interval to calc and apply explicitly
             page.get_by_role("button", name="Load to calc").first.click()
@@ -236,26 +296,29 @@ def main() -> None:
 
             # Reset scenario back to clean in-support run before Decisions
             page.get_by_role("link", name="Operations", exact=True).click()
-            page.get_by_role("button", name="Reset", exact=True).click()
+            open_more_menu_item(page, "Reset")
             with page.expect_response(lambda r: r.url.endswith("/api/forecast") and r.request.method == "POST"):
                 page.get_by_role("button", name="Run forecast").first.click()
             page.get_by_text("0.95 h").first.wait_for(timeout=10000)
 
-            # 4. Offshore Metocean (/metocean)
+            # 4. Offshore Metocean (/metocean) + Active scenario envelope
             page.get_by_role("link", name="Offshore Metocean", exact=True).click()
             page.get_by_text("(274 total)").wait_for(timeout=5000)
+            page.get_by_role("heading", name="Active scenario envelope").wait_for(timeout=5000)
             page.get_by_text("0 logged WOW hours; see partial coverage").wait_for(timeout=5000)
             page.get_by_text("Offline graticule default").wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "metocean-1440")
+            check_no_em_dash(page, "Offshore Metocean (/metocean)")
             run_axe(page, "Offshore Metocean (/metocean)", axe_source)
-            page.screenshot(path=str(SCREENSHOT_DIR / "metocean-1440.png"), full_page=True)
 
             page.get_by_role("button", name="Zoom to event").first.click()
             page.get_by_text("Focused event window:").wait_for(timeout=3000)
             page.get_by_role("button", name="LOCAL").click()
             page.locator("#metocean-envelope").select_option("15_4")
             page.get_by_text("Hypothetical threshold (15 m/s, 4 m)").wait_for(timeout=3000)
+            page.get_by_role("button", name="Match chart threshold (12 m/s, 3 m)").click()
+            page.get_by_text("Hypothetical threshold (12 m/s, 3 m)").wait_for(timeout=3000)
 
             # 5. Decisions & HSSE (/decisions)
             page.get_by_role("link", name="Decisions & HSSE", exact=True).click()
@@ -264,21 +327,18 @@ def main() -> None:
             page.get_by_text("0.0 kg").first.wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "decisions-1440")
+            check_no_em_dash(page, "Decisions & HSSE (/decisions)")
             run_axe(page, "Decisions & HSSE (/decisions)", axe_source)
-            page.screenshot(path=str(SCREENSHOT_DIR / "decisions-1440.png"), full_page=True)
 
-            # Toggle signed delta bars
             page.get_by_role("button", name="Signed delta bars").click()
             page.get_by_text("Signed proxy deltas vs Baseline schedule").wait_for(timeout=3000)
 
-            # Test separate sensitivity
             page.get_by_role("tab", name="Hypothetical economic sensitivity").click()
             rate_in = page.locator("#sens-rig-rate")
             rate_in.fill("10")
             page.get_by_text("Frozen guarded sandbox pick").wait_for(timeout=3000)
             page.get_by_role("tab", name="Frozen policy & Pareto").click()
 
-            # Test all 7 HSSE checkboxes -> still HOLD
             fulfilled_btns = page.get_by_role("radio", name="Fulfilled", exact=True)
             assert fulfilled_btns.count() == 7, f"Expected 7 HSSE criteria, found {fulfilled_btns.count()}"
             for i in range(7):
@@ -288,7 +348,6 @@ def main() -> None:
             )
             page.get_by_text("Actual operational decision: HOLD").wait_for(timeout=3000)
 
-            # Test JSON and CSV snapshot exports
             with page.expect_download() as json_dl:
                 page.get_by_role("button", name="Export JSON").click()
             assert json_dl.value.suggested_filename.endswith(".json")
@@ -302,10 +361,9 @@ def main() -> None:
             page.get_by_text("Showing 1–12 of 36").first.wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "evidence-1440")
+            check_no_em_dash(page, "Evidence Center (/evidence) Benchmarks")
             run_axe(page, "Evidence Center (/evidence)", axe_source)
-            page.screenshot(path=str(SCREENSHOT_DIR / "evidence-1440.png"), full_page=True)
 
-            # Check split filter updates chart title without pooling
             page.locator("#bench-split-select").select_option("structural")
             page.get_by_text("split: structural").first.wait_for(timeout=3000)
 
@@ -320,10 +378,11 @@ def main() -> None:
             page.get_by_role("link", name="Evidence Center", exact=True).click()
             page.get_by_role("tab", name="Case timelines & logs").click()
             page.get_by_text("74.75 h total").wait_for(timeout=5000)
+            check_no_em_dash(page, "Evidence Center (/evidence) Timelines")
             page.get_by_role("tab", name="Sources, claims & raw downloads").click()
             page.get_by_text("Volve_extracted_reports.zip").first.wait_for(timeout=5000)
+            check_no_em_dash(page, "Evidence Center (/evidence) Sources")
 
-            # Verify raw zip download HTTP 200
             with urllib.request.urlopen(f"{BASE_URL}/api/evidence/volve_raw_zip/download", timeout=5.0) as zip_resp:
                 assert zip_resp.status == 200
                 assert len(zip_resp.read(64)) > 0
@@ -333,7 +392,7 @@ def main() -> None:
             if page_errors:
                 raise AssertionError(f"Uncaught page errors detected:\n" + "\n".join(page_errors))
 
-            print("E2E verification, offline axe-core WCAG 2.1 AA, responsive overflow, and screenshots: PASS")
+            print("E2E verification, offline axe-core WCAG 2.1 AA, responsive overflow, and V2.3 layout targets: PASS")
             browser.close()
     finally:
         server_proc.terminate()

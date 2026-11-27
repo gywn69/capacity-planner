@@ -1,0 +1,83 @@
+{
+  "name": "Daylight Precision",
+  "version": "2.3.0",
+  "lineage": {
+    "primaryVisualFoundation": "Variant B (Daylight Glass)",
+    "layoutEfficiency": "Variant A (Precision)",
+    "scientificPattern": "Variant C (Spatial Intelligence Active Scenario Envelope on Geology and Offshore Metocean)"
+  },
+  "dials": {
+    "energy": 2,
+    "rhythm": 3,
+    "motion": 1
+  },
+  "typography": {
+    "primaryUiFont": "\"Inter Variable\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "technicalMonoFont": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "numericStyle": "tabular-nums",
+    "scalePx": {
+      "pageTitle": "28px-30px",
+      "sectionTitle": "17px-18px",
+      "primaryKpi": "32px-36px",
+      "body": "14px-15px",
+      "table": "13px-14px",
+      "chartLabel": "12px-13px",
+      "supportingCaptionMin": "12px"
+    }
+  },
+  "colors": {
+    "canvas": "#F2F5F9",
+    "canvasCool": "#E8EFF6",
+    "surface": "#FFFFFF",
+    "surfaceHead": "#F5F8FB",
+    "surfaceSubtle": "#F7FAFC",
+    "surfaceSunken": "#EEF3F7",
+    "glass": "rgba(255, 255, 255, 0.82)",
+    "glassStrong": "rgba(255, 255, 255, 0.94)",
+    "line": "#DAE3EC",
+    "lineStrong": "#BAC7D5",
+    "controlLine": "#6F8499",
+    "ink": "#13263A",
+    "inkSecondary": "#3F556B",
+    "inkMuted": "#52677B",
+    "brand": "#086E80",
+    "brandHover": "#065B6B",
+    "brandSoft": "#E3F1F3",
+    "brandLine": "#B7DDE3",
+    "physics": "#08788A",
+    "pureMl": "#6250AE",
+    "pureMlSoft": "#EFEAF8",
+    "pureMlLine": "#D1C4EE",
+    "hybrid": "#94600B",
+    "discharge": "#94600B",
+    "danger": "#A12A35",
+    "dangerSoft": "#FCEAEC",
+    "dangerLine": "#E7B6BC",
+    "warning": "#855108",
+    "warningSoft": "#FFF3DA",
+    "warningLine": "#E9C98E",
+    "success": "#176849",
+    "successSoft": "#E7F4ED",
+    "successLine": "#B4DEC6",
+    "focus": "#185ED0"
+  },
+  "shapeAndElevation": {
+    "radiusPanel": "12px",
+    "radiusControl": "8px",
+    "radiusBadge": "6px",
+    "shadowPanel": "0 1px 2px rgba(19, 38, 58, 0.04), 0 4px 14px rgba(19, 38, 58, 0.04)",
+    "shadowOverlay": "0 14px 36px rgba(19, 38, 58, 0.14), 0 2px 8px rgba(19, 38, 58, 0.06)",
+    "glassMaxElementsPerViewport": 2
+  },
+  "acceptanceTargets": {
+    "desktop1440x900": {
+      "chartTopMaxPx": 530,
+      "guardedOptionAboveFold": true
+    },
+    "mobile390x844": {
+      "firstKpiTopMaxPx": 600,
+      "firstChartTopMaxPx": 1100,
+      "horizontalOverflow": false
+    }
+  }
+}

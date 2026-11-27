@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import type * as echarts from 'echarts';
@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronRight,
+  MoreHorizontal,
   PanelRightClose,
   PanelRightOpen,
   Play,
@@ -66,6 +67,7 @@ export const OperationsPage: React.FC = () => {
   const [selectedPresetChoice, setSelectedPresetChoice] = useState<string>(activePresetId);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [dockedEditor, setDockedEditor] = useState(false);
+  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
@@ -73,9 +75,33 @@ export const OperationsPage: React.FC = () => {
   const [expandedOptions, setExpandedOptions] = useState<Record<string, boolean>>({});
   const [mobileTableDialogOpen, setMobileTableDialogOpen] = useState(false);
 
-  React.useEffect(() => {
+  const actionsMenuRef = useRef<HTMLDivElement | null>(null);
+  const actionsTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
     setSelectedPresetChoice(activePresetId);
   }, [activePresetId]);
+
+  useEffect(() => {
+    if (!actionsMenuOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (actionsMenuRef.current && !actionsMenuRef.current.contains(e.target as Node)) {
+        setActionsMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActionsMenuOpen(false);
+        actionsTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [actionsMenuOpen]);
 
   const validationError = draftParams ? validateDraftParams(draftParams) : null;
 
@@ -130,8 +156,9 @@ export const OperationsPage: React.FC = () => {
           distance: 6,
           formatter: () => formatHorizonHours(o.physics_full_h),
           color: CHART_COLORS.physics,
+          fontFamily: '"Inter Variable", system-ui, sans-serif',
           fontWeight: 600,
-          fontSize: 11,
+          fontSize: 12,
         },
       };
     });
@@ -150,8 +177,9 @@ export const OperationsPage: React.FC = () => {
           distance: 6,
           formatter: () => formatHorizonHours(o.physics_release_h),
           color: CHART_COLORS.discharge,
+          fontFamily: '"Inter Variable", system-ui, sans-serif',
           fontWeight: 600,
-          fontSize: 11,
+          fontSize: 12,
         },
       };
     });
@@ -198,8 +226,9 @@ export const OperationsPage: React.FC = () => {
     });
 
     return {
+      animation: false,
       textStyle: BASE_TEXT_STYLE,
-      grid: { left: 96, right: 24, top: 28, bottom: 38, containLabel: false },
+      grid: { left: 96, right: 24, top: 26, bottom: 38, containLabel: false },
       tooltip: {
         ...BASE_TOOLTIP,
         trigger: 'item',
@@ -232,7 +261,7 @@ export const OperationsPage: React.FC = () => {
         name: 'Hours from t0 (0 to 24 h capped horizon)',
         nameLocation: 'middle',
         nameGap: 24,
-        axisLabel: { color: CHART_COLORS.inkSecondary, formatter: '{value} h' },
+        axisLabel: { color: CHART_COLORS.inkSecondary, fontSize: 12, formatter: '{value} h' },
       },
       yAxis: {
         ...BASE_AXIS,
@@ -258,14 +287,13 @@ export const OperationsPage: React.FC = () => {
                   const spanPx = p2[0] - p1[0];
                   const thresholdX = api.coord([4, api.value(0)])[0];
                   const capX = api.coord([24, api.value(0)])[0];
-                  // Place label clear of the 4 h threshold line whenever the gap spans across x = 4 h,
-                  // and omit inline gap text when the span is too narrow or hugs the 24 h cap label.
+                  // Keep gap annotation clear of the 4 h threshold and 24 h cap labels.
                   const midX = (p1[0] + p2[0]) / 2;
                   const labelX =
                     Math.abs(midX - thresholdX) < 58 && p2[0] - thresholdX > 64
                       ? (thresholdX + p2[0]) / 2
                       : midX;
-                  const showGapText = spanPx >= 135 && capX - labelX > 72;
+                  const showGapText = spanPx >= 150 && capX - labelX > 76;
                   return {
                     type: 'group',
                     children: [
@@ -280,11 +308,11 @@ export const OperationsPage: React.FC = () => {
                               type: 'text',
                               style: {
                                 x: labelX,
-                                y: p1[1] - 13,
-                                text: `Gap ${baselineGap.text} (point est.)`,
+                                y: p1[1] - 14,
+                                text: `Gap ${baselineGap.text}`,
                                 textAlign: 'center',
                                 fill: CHART_COLORS.inkSecondary,
-                                font: '600 10px "IBM Plex Sans", sans-serif',
+                                font: '600 12px "Inter Variable", system-ui, sans-serif',
                               },
                             },
                           ]
@@ -302,15 +330,15 @@ export const OperationsPage: React.FC = () => {
                 'Full residual range',
                 fullBandData,
                 -7,
-                'rgba(8, 120, 138, 0.12)',
-                'rgba(8, 120, 138, 0.42)'
+                CHART_COLORS.physicsFill,
+                CHART_COLORS.physicsBorder
               ),
               makeBandSeries(
                 'Discharge residual range',
                 releaseBandData,
                 7,
-                'rgba(148, 96, 11, 0.11)',
-                'rgba(148, 96, 11, 0.42)'
+                CHART_COLORS.dischargeFill,
+                CHART_COLORS.dischargeBorder
               ),
             ]
           : []),
@@ -326,6 +354,11 @@ export const OperationsPage: React.FC = () => {
             borderWidth: 1.5,
           },
           data: fullPoints,
+          markArea: {
+            silent: true,
+            itemStyle: { color: CHART_COLORS.alertZoneFill },
+            data: [[{ xAxis: 0 }, { xAxis: 4 }]],
+          },
           markLine: {
             symbol: ['none', 'none'],
             silent: true,
@@ -340,8 +373,9 @@ export const OperationsPage: React.FC = () => {
                   distance: 4,
                   formatter: '4 h threshold',
                   color: CHART_COLORS.danger,
+                  fontFamily: '"Inter Variable", system-ui, sans-serif',
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 12,
                 },
               },
               {
@@ -355,8 +389,9 @@ export const OperationsPage: React.FC = () => {
                   align: 'right',
                   formatter: '24 h cap',
                   color: CHART_COLORS.inkSecondary,
+                  fontFamily: '"Inter Variable", system-ui, sans-serif',
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 12,
                 },
               },
             ],
@@ -401,7 +436,7 @@ export const OperationsPage: React.FC = () => {
 
   if (isBooting && !lastRun) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-3">
         <RouteHeading title="Operations" subtitle="Scenario planning · 24 h horizon" />
         <EmptyErrorState
           variant="loading"
@@ -414,7 +449,7 @@ export const OperationsPage: React.FC = () => {
 
   if (bootError && !lastRun) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-3">
         <RouteHeading title="Operations" subtitle="Scenario planning · 24 h horizon" />
         <EmptyErrorState
           variant="error"
@@ -447,8 +482,8 @@ export const OperationsPage: React.FC = () => {
   const renderFullComparisonTable = () => {
     if (!result || !baseline) return null;
     return (
-      <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">
-        <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+      <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
+        <thead className="bg-[var(--surface-head)] text-[var(--ink-secondary)]">
           <tr>
             <th className="px-3 py-2.5 font-semibold">Option</th>
             <th className="px-3 py-2.5 font-semibold">Full (no transfer)</th>
@@ -546,7 +581,7 @@ export const OperationsPage: React.FC = () => {
                 {isExpanded && (
                   <tr className="border-t border-[var(--line)] bg-[var(--surface-subtle)]">
                     <td colSpan={10} className="px-4 py-3 text-xs text-[var(--ink-secondary)]">
-                      <p className="mb-1.5 text-[var(--ink)]">{OPTION_DESCRIPTIONS[optId]}</p>
+                      <p className="mb-1.5 text-[13px] text-[var(--ink)]">{OPTION_DESCRIPTIONS[optId]}</p>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         <div>
                           <strong className="text-[var(--ink)]">Response proxy inputs:</strong>{' '}
@@ -579,18 +614,19 @@ export const OperationsPage: React.FC = () => {
 
   const analysisStack = result && baseline && (
     <>
+      {/* Full-width Event Comparison Timeline */}
       <ChartFrame
         title="Event comparison timeline (0 to 24 h horizon)"
-        caption="Frozen Phase 6 physics estimates across the four matched options. Time to full assumes zero transfer; first discharge requires planned ETA + 1.5 h setup inside hypothetical weather limits."
+        caption="Frozen Phase 6 physics estimates across the four matched options. Time to full assumes zero transfer; first discharge requires ETA + 1.5 h setup inside weather limits."
         sourceFootnote={`Source: Frozen Phase 6 discrete simulator (15-min step, 24 h cap). Residual bars show ${RESIDUAL_RANGE_NOTE} (+/-2.95 h full, +/-14.00 h release).`}
         option={timelineOption}
-        height={230}
+        height={212}
         headerActions={
           <button
             type="button"
             aria-pressed={showResidualBands}
             onClick={() => setShowResidualBands((v) => !v)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
           >
             <span>{showResidualBands ? 'Hide residual ranges' : 'Show residual ranges'}</span>
           </button>
@@ -610,14 +646,14 @@ export const OperationsPage: React.FC = () => {
                 <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-secondary)]">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3 w-5 rounded border border-[rgba(8,120,138,0.45)] bg-[rgba(8,120,138,0.12)]"
+                    className="inline-block h-3 w-5 rounded border border-[rgba(8,120,138,0.48)] bg-[rgba(8,120,138,0.14)]"
                   />
                   Full 90th synth. residual range
                 </span>
                 <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-secondary)]">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3 w-5 rounded border border-[rgba(148,96,11,0.45)] bg-[rgba(148,96,11,0.11)]"
+                    className="inline-block h-3 w-5 rounded border border-[rgba(148,96,11,0.48)] bg-[rgba(148,96,11,0.13)]"
                   />
                   Discharge 90th synth. residual range
                 </span>
@@ -626,8 +662,8 @@ export const OperationsPage: React.FC = () => {
           </>
         }
         fallbackTable={
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+          <table className="w-full border-collapse text-left text-[13px]">
+            <thead className="bg-[var(--surface-head)] text-[var(--ink-secondary)]">
               <tr>
                 <th className="px-3 py-2 font-semibold">Option</th>
                 <th className="px-3 py-2 font-semibold">Time to full</th>
@@ -659,13 +695,16 @@ export const OperationsPage: React.FC = () => {
         }
       />
 
-      {/* Guarded option action callout */}
-      <div className="panel-surface flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+      {/* Guarded option action callout (visible above 900px fold on desktop) */}
+      <div
+        data-testid="ops-guarded-callout"
+        className="panel-surface flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-l-[var(--brand)] px-4 py-2.5 sm:px-5"
+      >
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[var(--ink)]">
+          <p className="text-[14px] font-semibold leading-snug text-[var(--ink)]">
             Locked policy selection: {OPTION_LABELS[result.guarded_sandbox_option]}
             {guardedOpt && (
-              <span className="tabular-nums ml-2 text-xs sm:text-sm font-medium text-[var(--brand)]">
+              <span className="tabular-nums ml-2 text-[13.5px] font-semibold text-[var(--brand)]">
                 (Delta Cost{' '}
                 {formatSignedDelta(
                   optionDelta(
@@ -696,21 +735,21 @@ export const OperationsPage: React.FC = () => {
         </div>
         <Link
           to="/decisions"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[var(--brand)] hover:bg-[#d5eaee]"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--brand)] hover:bg-[#d5eaee]"
         >
           <span>Compare Pareto &amp; HSSE</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
 
-      {/* Response comparison immediately after timeline in reading order */}
+      {/* Response comparison table */}
       <section className="panel-surface p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+            <h2 className="text-[17px] sm:text-[18px] font-semibold leading-[1.25] text-[var(--ink)]">
               Response comparison (4 matched options)
             </h2>
-            <p className="mt-0.5 text-xs sm:text-[13px] text-[var(--ink-secondary)]">
+            <p className="mt-0.5 text-[14px] text-[var(--ink-secondary)]">
               Signed delta = option minus baseline (Baseline delta is 0.00 M IDR / 0.0 kg). Negative values show proxy reduction.
             </p>
           </div>
@@ -718,21 +757,21 @@ export const OperationsPage: React.FC = () => {
             <Dialog.Trigger asChild>
               <button
                 type="button"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] lg:hidden"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] lg:hidden"
               >
                 <Table className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Full table</span>
               </button>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.35)]" />
+              <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.38)]" />
               <Dialog.Content
                 aria-describedby={undefined}
                 className="fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[94vw] max-w-[960px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--radius-panel)] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--shadow-overlay)] sm:p-5"
               >
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
-                    <Dialog.Title className="text-base font-semibold text-[var(--ink)]">
+                    <Dialog.Title className="text-[17px] font-semibold text-[var(--ink)]">
                       Response comparison table (4 matched options)
                     </Dialog.Title>
                     <p className="text-xs text-[var(--ink-muted)]">
@@ -787,7 +826,7 @@ export const OperationsPage: React.FC = () => {
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-semibold text-[var(--ink)]">{OPTION_LABELS[optId]}</span>
+                    <span className="text-[14px] font-semibold text-[var(--ink)]">{OPTION_LABELS[optId]}</span>
                     {isGuarded && <StatusBadge tone="brand">Guarded</StatusBadge>}
                   </div>
                   <StatusBadge tone="danger">{row.actual_decision}</StatusBadge>
@@ -826,7 +865,7 @@ export const OperationsPage: React.FC = () => {
       </section>
 
       <Disclosure title="Definitions & scope guardrails" summary="Terminology & 24 h cap">
-        <ul className="m-0 list-disc space-y-1.5 pl-4 text-xs text-[var(--ink-secondary)]">
+        <ul className="m-0 list-disc space-y-1.5 pl-4 text-[14px] text-[var(--ink-secondary)]">
           <li>
             <strong>Time to full (no transfer):</strong> Synthetic time to nominal cap assuming zero discharge, censored at the 24 h horizon.
           </li>
@@ -845,7 +884,7 @@ export const OperationsPage: React.FC = () => {
   );
 
   return (
-    <div className="space-y-3.5 pb-20 sm:pb-0">
+    <div className="space-y-2.5 pb-16 sm:pb-0">
       <RouteHeading
         title="Operations"
         subtitle="Scenario planning · 24 h capped horizon · Synthetic sandbox (no live rig telemetry)"
@@ -854,7 +893,7 @@ export const OperationsPage: React.FC = () => {
             type="button"
             disabled={isRunning || Boolean(validationError) || !draftParams}
             onClick={() => void runForecast()}
-            className="hidden sm:inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
+            className="hidden sm:inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-1.5 text-[14px] font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             <span>{isRunning ? 'Running forecast...' : 'Run forecast'}</span>
@@ -862,20 +901,21 @@ export const OperationsPage: React.FC = () => {
         }
       />
 
-      {/* Compact preset, draft-state & secondary controls toolbar */}
+      {/* Glass surface 2 of max 2 (R-10): Consolidated scenario toolbar with secondary actions menu */}
       <section
-        aria-label="Scenario preset and import controls"
-        className="glass-surface flex flex-col gap-2 rounded-[var(--radius-panel)] border px-3 py-2.5 sm:px-3.5 xl:flex-row xl:items-center xl:justify-between"
+        aria-label="Scenario preset and input controls"
+        className="glass-surface relative z-20 flex flex-col gap-2 rounded-[var(--radius-panel)] border px-2.5 py-2 sm:px-3.5 md:flex-row md:items-center md:justify-between"
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <label htmlFor="preset-select" className="shrink-0 text-xs font-semibold text-[var(--ink-secondary)]">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <label htmlFor="preset-select" className="hidden sm:inline shrink-0 text-xs font-semibold text-[var(--ink-secondary)]">
             Preset
           </label>
           <select
             id="preset-select"
+            aria-label="Scenario preset"
             value={selectedPresetChoice}
             onChange={(e) => setSelectedPresetChoice(e.target.value)}
-            className="min-h-[40px] min-w-0 flex-1 sm:flex-initial sm:min-w-[260px] max-w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 py-1 text-xs sm:text-sm font-medium text-[var(--ink)]"
+            className="min-h-[42px] sm:min-h-[38px] min-w-0 flex-1 basis-[210px] sm:flex-initial sm:min-w-[260px] max-w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-2.5 py-1 text-[13.5px] font-medium text-[var(--ink)]"
           >
             {presets.map((preset) => (
               <option key={preset.id} value={preset.id}>
@@ -886,143 +926,192 @@ export const OperationsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => loadPreset(selectedPresetChoice)}
-            className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
+            className="inline-flex min-h-[42px] sm:min-h-[38px] shrink-0 items-center whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-[13px] font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
           >
             Load preset
           </button>
           <span
-            className={`hidden md:inline-flex shrink-0 items-center rounded-[var(--radius-badge)] border px-2 py-0.5 text-[11px] font-medium ${
-              isStale || presetSelectedDiffers
-                ? 'border-[var(--warning-line)] bg-[var(--warning-soft)] text-[var(--warning)]'
-                : 'border-[var(--line)] bg-[var(--surface-subtle)] text-[var(--ink-muted)]'
+            className={`hidden md:inline text-xs font-medium ${
+              isStale || presetSelectedDiffers ? 'text-[var(--warning)]' : 'text-[var(--ink-muted)]'
             }`}
           >
             {draftStateText}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {!dockedEditor && <ScenarioEditorSheet open={sheetOpen} onOpenChange={setSheetOpen} />}
-          <button
-            type="button"
-            aria-pressed={dockedEditor}
-            onClick={() => setDockedEditor((v) => !v)}
-            className="hidden xl:inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
+        <div className="flex items-center justify-between gap-2 sm:justify-end">
+          <span
+            className={`text-xs font-medium md:hidden ${
+              isStale || presetSelectedDiffers ? 'text-[var(--warning)]' : 'text-[var(--ink-muted)]'
+            }`}
           >
-            {dockedEditor ? (
-              <PanelRightClose className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <PanelRightOpen className="h-4 w-4" aria-hidden="true" />
+            {draftStateText}
+          </span>
+
+          <div className="flex items-center gap-1.5">
+            {!dockedEditor && (
+              <ScenarioEditorSheet
+                open={sheetOpen}
+                onOpenChange={setSheetOpen}
+                triggerClassName="hidden sm:inline-flex"
+              />
             )}
-            <span>{dockedEditor ? 'Collapse editor' : 'Dock editor'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={resetToPreset}
-            className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Reset</span>
-          </button>
 
-          <Dialog.Root open={importOpen} onOpenChange={setImportOpen}>
-            <Dialog.Trigger asChild>
+            {/* Secondary actions menu holding Reset, Import JSON, and Dock editor */}
+            <div ref={actionsMenuRef} className="relative">
               <button
+                ref={actionsTriggerRef}
                 type="button"
-                className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
+                aria-haspopup="menu"
+                aria-expanded={actionsMenuOpen}
+                onClick={() => setActionsMenuOpen((v) => !v)}
+                className="inline-flex min-h-[42px] sm:min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-[13px] font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
               >
-                <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Import JSON</span>
+                <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
+                <span>More actions</span>
               </button>
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.35)]" />
-              <Dialog.Content
-                aria-describedby={undefined}
-                className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-panel)] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-overlay)]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <Dialog.Title className="text-lg font-semibold text-[var(--ink)]">
-                      Import 20-key scenario JSON
-                    </Dialog.Title>
-                    <p className="mt-1 text-xs text-[var(--ink-secondary)]">
-                      Accepts exact 20-key engine objects or exported snapshot files containing an &quot;input&quot; object.
-                    </p>
-                  </div>
-                  <Dialog.Close asChild>
-                    <button
-                      type="button"
-                      aria-label="Close import dialog"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
-                    >
-                      <X className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  </Dialog.Close>
-                </div>
 
-                <form onSubmit={handleImportSubmit} className="mt-4 space-y-3">
-                  <div>
-                    <label htmlFor="import-file" className="block text-xs font-semibold text-[var(--ink)]">
-                      Load from file
-                    </label>
-                    <input
-                      id="import-file"
-                      type="file"
-                      accept=".json,application/json"
-                      onChange={(e) => void handleImportFile(e)}
-                      className="mt-1 block w-full text-xs text-[var(--ink-secondary)]"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="import-json-textarea" className="block text-xs font-semibold text-[var(--ink)]">
-                      Or paste JSON payload
-                    </label>
-                    <textarea
-                      id="import-json-textarea"
-                      rows={8}
-                      value={importText}
-                      onChange={(e) => setImportText(e.target.value)}
-                      placeholder='{"diam": 12.25, "rop": 18.4, ...}'
-                      className="font-mono-id mt-1 w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] p-3 text-xs text-[var(--ink)]"
-                    />
-                  </div>
-                  {importError && (
-                    <div
-                      role="alert"
-                      className="rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] p-3 text-xs font-medium text-[var(--danger)]"
-                    >
-                      {importError}
-                    </div>
-                  )}
-                  <div className="flex justify-end gap-2 pt-2">
-                    <Dialog.Close asChild>
-                      <button
-                        type="button"
-                        className="min-h-[44px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)]"
-                      >
-                        Cancel
-                      </button>
-                    </Dialog.Close>
-                    <button
-                      type="submit"
-                      className="min-h-[44px] rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]"
-                    >
-                      Validate &amp; load draft
-                    </button>
-                  </div>
-                </form>
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
+              {actionsMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Secondary scenario actions"
+                  className="absolute right-0 top-full z-40 mt-1.5 w-52 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-overlay)]"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      resetToPreset();
+                      setActionsMenuOpen(false);
+                    }}
+                    className="flex min-h-[40px] w-full items-center gap-2 rounded-[6px] px-3 py-1.5 text-left text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                  >
+                    <RotateCcw className="h-4 w-4 text-[var(--ink-secondary)]" aria-hidden="true" />
+                    <span>Reset</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setActionsMenuOpen(false);
+                      setImportOpen(true);
+                    }}
+                    className="flex min-h-[40px] w-full items-center gap-2 rounded-[6px] px-3 py-1.5 text-left text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                  >
+                    <Upload className="h-4 w-4 text-[var(--ink-secondary)]" aria-hidden="true" />
+                    <span>Import JSON</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setDockedEditor((v) => !v);
+                      setActionsMenuOpen(false);
+                    }}
+                    className="hidden xl:flex min-h-[40px] w-full items-center gap-2 rounded-[6px] px-3 py-1.5 text-left text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                  >
+                    {dockedEditor ? (
+                      <PanelRightClose className="h-4 w-4 text-[var(--ink-secondary)]" aria-hidden="true" />
+                    ) : (
+                      <PanelRightOpen className="h-4 w-4 text-[var(--ink-secondary)]" aria-hidden="true" />
+                    )}
+                    <span>{dockedEditor ? 'Collapse editor' : 'Dock editor'}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* Import 20-key JSON Modal (launched from secondary actions menu) */}
+      <Dialog.Root open={importOpen} onOpenChange={setImportOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.38)]" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-panel)] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-overlay)]"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <Dialog.Title className="text-[18px] font-semibold text-[var(--ink)]">
+                  Import 20-key scenario JSON
+                </Dialog.Title>
+                <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                  Accepts exact 20-key engine objects or exported snapshot files containing an &quot;input&quot; object.
+                </p>
+              </div>
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  aria-label="Close import dialog"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </Dialog.Close>
+            </div>
+
+            <form onSubmit={handleImportSubmit} className="mt-4 space-y-3">
+              <div>
+                <label htmlFor="import-file" className="block text-xs font-semibold text-[var(--ink)]">
+                  Load from file
+                </label>
+                <input
+                  id="import-file"
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={(e) => void handleImportFile(e)}
+                  className="mt-1 block w-full text-xs text-[var(--ink-secondary)]"
+                />
+              </div>
+              <div>
+                <label htmlFor="import-json-textarea" className="block text-xs font-semibold text-[var(--ink)]">
+                  Or paste JSON payload
+                </label>
+                <textarea
+                  id="import-json-textarea"
+                  rows={8}
+                  value={importText}
+                  onChange={(e) => setImportText(e.target.value)}
+                  placeholder='{"diam": 12.25, "rop": 18.4, ...}'
+                  className="font-mono-id mt-1 w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] p-3 text-xs text-[var(--ink)]"
+                />
+              </div>
+              {importError && (
+                <div
+                  role="alert"
+                  className="rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] p-3 text-xs font-medium text-[var(--danger)]"
+                >
+                  {importError}
+                </div>
+              )}
+              <div className="flex justify-end gap-2 pt-2">
+                <Dialog.Close asChild>
+                  <button
+                    type="button"
+                    className="min-h-[44px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-4 py-2 text-[14px] font-semibold text-[var(--ink)]"
+                  >
+                    Cancel
+                  </button>
+                </Dialog.Close>
+                <button
+                  type="submit"
+                  className="min-h-[44px] rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[var(--brand-hover)]"
+                >
+                  Validate &amp; load draft
+                </button>
+              </div>
+            </form>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
 
       {/* Action / Stale / Error notices */}
       {lastActionNote && !forecastError && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] px-4 py-2 text-xs sm:text-sm text-[var(--brand)]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[var(--brand-line)] bg-[var(--brand-soft)] px-4 py-2 text-[13px] text-[var(--brand)]"
         >
           <span>{lastActionNote}</span>
           <button
@@ -1038,7 +1127,7 @@ export const OperationsPage: React.FC = () => {
       {forecastError && (
         <div
           role="alert"
-          className="flex flex-wrap items-start justify-between gap-3 rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-2.5 text-sm text-[var(--danger)]"
+          className="flex flex-wrap items-start justify-between gap-3 rounded-[var(--radius-control)] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-2.5 text-[14px] text-[var(--danger)]"
         >
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
@@ -1066,7 +1155,7 @@ export const OperationsPage: React.FC = () => {
       {isStale && !forecastError && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] px-4 py-2 text-xs sm:text-sm font-medium text-[var(--warning)]"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-[var(--warning-line)] bg-[var(--warning-soft)] px-4 py-2 text-[13px] font-medium text-[var(--warning)]"
         >
           <span>
             Stale result: draft parameters differ from last evaluated run ({formatUtcTimestamp(lastRun?.evaluated_at_utc)}).
@@ -1082,13 +1171,13 @@ export const OperationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Concise First-Fold Risk Hero & 4-KPI Strip */}
+      {/* Unified Outlook Deck: Risk strip + hairline-divided 4-KPI band (zero nested cards) */}
       {result && baseline && draftParams && (
         <section
           aria-label="Scenario risk summary"
-          className={`panel-surface p-3.5 sm:p-4 ${isStale ? 'opacity-90' : ''}`}
+          className={`panel-surface overflow-hidden ${isStale ? 'opacity-95' : ''}`}
         >
-          <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-col gap-2.5 px-3.5 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:px-4 sm:py-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge
@@ -1097,23 +1186,24 @@ export const OperationsPage: React.FC = () => {
                 >
                   {formatAlertState(result.risk4.guarded_alert)}
                 </StatusBadge>
-                <StatusBadge
-                  tone={result.outside_training_marginal_range.length > 0 ? 'warning' : 'neutral'}
-                  icon="info"
-                >
-                  {result.outside_training_marginal_range.length > 0
-                    ? `Outside support (${result.outside_training_marginal_range.length} keys) · Physics fallback`
-                    : 'Inside F15 marginal bounds'}
-                </StatusBadge>
+                {result.outside_training_marginal_range.length > 0 ? (
+                  <StatusBadge tone="warning" icon="warning">
+                    Outside support ({result.outside_training_marginal_range.length} keys) · Physics fallback
+                  </StatusBadge>
+                ) : (
+                  <span className="text-xs font-medium text-[var(--ink-secondary)]">
+                    Inside F15 marginal bounds
+                  </span>
+                )}
                 {isStale && <StatusBadge tone="warning">Stale output</StatusBadge>}
               </div>
 
-              <h2 className="mt-2 text-base sm:text-lg font-semibold leading-snug text-[var(--ink)]">
+              <h2 className="mt-1.5 text-[17px] sm:text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[var(--ink)]">
                 {fullPrecedesRelease
                   ? 'Storage projected to fill before first simulated discharge'
                   : 'First simulated discharge precedes projected no-transfer fill'}
               </h2>
-              <p className="mt-0.5 text-xs sm:text-[13px] text-[var(--ink-secondary)]">
+              <p className="mt-0.5 text-[14px] leading-[1.4] text-[var(--ink-secondary)]">
                 {pointGap ? (
                   <>
                     Point-estimate gap:{' '}
@@ -1128,12 +1218,15 @@ export const OperationsPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Synthetic current fill/cap bar */}
-            <div className="w-full sm:w-[228px] shrink-0 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] px-3 py-2">
-              <div className="flex items-baseline justify-between text-xs">
+            {/* Synthetic fill ratio meter: compact inline strip on mobile, right-docked meter on sm+ */}
+            <div className="w-full sm:w-[230px] shrink-0 rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface-subtle)] px-2.5 py-1.5 sm:py-2">
+              <div className="flex items-baseline justify-between gap-2 text-xs">
                 <span className="font-semibold text-[var(--ink)]">Synthetic fill</span>
                 <span className="tabular-nums font-semibold text-[var(--ink)]">
                   {draftParams.fill.toFixed(2)} / {draftParams.cap.toFixed(2)} m3
+                  <span className="ml-1 font-normal text-[var(--ink-muted)] sm:hidden">
+                    ({fillRatioPct.toFixed(1)}%)
+                  </span>
                 </span>
               </div>
               <div
@@ -1142,7 +1235,7 @@ export const OperationsPage: React.FC = () => {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Scenario synthetic fill ratio"
-                className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--line)]"
+                className="mt-1 h-1.5 sm:h-2 w-full overflow-hidden rounded-full bg-[var(--line)]"
               >
                 <div
                   className="h-full rounded-full"
@@ -1152,17 +1245,20 @@ export const OperationsPage: React.FC = () => {
                   }}
                 />
               </div>
-              <p className="mt-1 text-[11px] text-[var(--ink-muted)]">
-                {fillRatioPct.toFixed(1)}% synthetic initial ratio (not live telemetry)
+              <p className="mt-1 hidden text-xs text-[var(--ink-muted)] sm:block">
+                {fillRatioPct.toFixed(1)}% synthetic ratio (not live telemetry)
               </p>
             </div>
           </div>
 
-          {/* 4-Metric Strip (2x2 on mobile >=360px, 4-col on lg) */}
-          <div className="mt-3 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 lg:grid-cols-4">
-            <div className="subtle-surface px-3 py-2.5">
+          {/* Hairline-divided KPI Band: 2-col on mobile >=360px, 4-col on lg+ */}
+          <div className="kpi-band-bg grid grid-cols-1 border-t border-[var(--line)] min-[360px]:grid-cols-2 lg:grid-cols-4">
+            <div
+              data-testid="ops-first-kpi"
+              className="border-b border-[var(--line)] px-3 py-2 min-[360px]:border-r sm:px-4 sm:py-2.5 lg:border-b-0"
+            >
               <p className="text-xs font-semibold text-[var(--ink-muted)]">Time to full (no transfer)</p>
-              <p className="tabular-nums mt-0.5 text-[28px] sm:text-[32px] font-semibold leading-tight text-[var(--physics)]">
+              <p className="tabular-nums mt-0.5 text-[32px] xl:text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--physics)]">
                 {isCapped24h(baseline.physics_full_h) ? (
                   <>
                     24.00 h{' '}
@@ -1172,15 +1268,15 @@ export const OperationsPage: React.FC = () => {
                   formatHorizonHours(baseline.physics_full_h)
                 )}
               </p>
-              <p className="tabular-nums mt-0.5 text-[11px] text-[var(--ink-secondary)]">
-                90th synth. range: {baseline.full_validation_error_band_h[0].toFixed(2)}–
+              <p className="tabular-nums mt-0.5 text-xs text-[var(--ink-secondary)]">
+                90th synth. range: {baseline.full_validation_error_band_h[0].toFixed(2)} to{' '}
                 {baseline.full_validation_error_band_h[1].toFixed(2)} h
               </p>
             </div>
 
-            <div className="subtle-surface px-3 py-2.5">
+            <div className="border-b border-[var(--line)] px-3 py-2 sm:px-4 sm:py-2.5 lg:border-r lg:border-b-0">
               <p className="text-xs font-semibold text-[var(--ink-muted)]">First simulated discharge</p>
-              <p className="tabular-nums mt-0.5 text-[28px] sm:text-[32px] font-semibold leading-tight text-[var(--discharge)]">
+              <p className="tabular-nums mt-0.5 text-[32px] xl:text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--discharge)]">
                 {isCapped24h(baseline.physics_release_h) ? (
                   <>
                     24.00 h{' '}
@@ -1190,28 +1286,28 @@ export const OperationsPage: React.FC = () => {
                   formatHorizonHours(baseline.physics_release_h)
                 )}
               </p>
-              <p className="tabular-nums mt-0.5 text-[11px] text-[var(--ink-secondary)]">
-                90th synth. range: {baseline.release_validation_error_band_h[0].toFixed(2)}–
+              <p className="tabular-nums mt-0.5 text-xs text-[var(--ink-secondary)]">
+                90th synth. range: {baseline.release_validation_error_band_h[0].toFixed(2)} to{' '}
                 {baseline.release_validation_error_band_h[1].toFixed(2)} h
               </p>
             </div>
 
-            <div className="subtle-surface px-3 py-2.5">
+            <div className="border-b border-[var(--line)] px-3 py-2 min-[360px]:border-b-0 min-[360px]:border-r sm:px-4 sm:py-2.5">
               <p className="text-xs font-semibold text-[var(--ink-muted)]">Blocked inflow equiv.</p>
-              <p className="tabular-nums mt-0.5 text-[26px] sm:text-[28px] font-semibold leading-tight text-[var(--ink)]">
+              <p className="tabular-nums mt-0.5 text-[32px] xl:text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink)]">
                 {baseline.physics_blocked_h.toFixed(2)} h
               </p>
-              <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                 Rejected inflow / rate (not rig NPT)
               </p>
             </div>
 
-            <div className="subtle-surface px-3 py-2.5">
+            <div className="px-3 py-2 sm:px-4 sm:py-2.5">
               <p className="text-xs font-semibold text-[var(--ink-muted)]">Guarded sandbox pick</p>
-              <p className="mt-0.5 text-base sm:text-lg font-semibold leading-snug text-[var(--brand)]">
+              <p className="mt-1 text-[17px] sm:text-[18px] font-semibold leading-[1.25] text-[var(--brand)]">
                 {OPTION_LABELS[result.guarded_sandbox_option]}
               </p>
-              <p className="tabular-nums mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+              <p className="tabular-nums mt-0.5 text-xs text-[var(--ink-secondary)]">
                 Delta Cost{' '}
                 {guardedOpt
                   ? formatSignedDelta(
@@ -1231,32 +1327,34 @@ export const OperationsPage: React.FC = () => {
         </section>
       )}
 
-      {/* Main layout: full-width by default (slide-over editor drawer), or independent 8/4 columns when docked */}
+      {/* Main layout: full-width timeline & table by default, or 8/4 when editor is docked */}
       {dockedEditor ? (
-        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
-          <div className="min-w-0 space-y-4 xl:col-span-8">{analysisStack}</div>
-          <aside className="hidden xl:block xl:col-span-4 space-y-4">
-            <section className="panel-surface p-4">
-              <div className="mb-3 border-b border-[var(--line)] pb-2.5">
-                <h2 className="text-base font-semibold text-[var(--ink)]">Scenario inputs (20 keys)</h2>
+        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-12">
+          <div className="min-w-0 space-y-2.5 xl:col-span-8">{analysisStack}</div>
+          <aside className="hidden xl:block xl:col-span-4 space-y-3">
+            <section className="panel-surface overflow-hidden">
+              <div className="panel-head-strip px-4 py-3">
+                <h2 className="text-[17px] font-semibold text-[var(--ink)]">Scenario inputs (20 keys)</h2>
                 <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  Exact floating-point draft precision preserved; use Run forecast in header to evaluate.
+                  Exact draft precision preserved; click Run forecast above to evaluate.
                 </p>
               </div>
-              <ScenarioEditorBody hideRunButton />
+              <div className="p-4">
+                <ScenarioEditorBody hideRunButton />
+              </div>
             </section>
           </aside>
         </div>
       ) : (
-        <div className="space-y-4">{analysisStack}</div>
+        <div className="space-y-2.5">{analysisStack}</div>
       )}
 
-      {/* Mobile sticky primary action bar (<640px) */}
-      <div className="glass-surface fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t px-3 py-2 sm:hidden">
+      {/* Mobile sticky primary action bar (<640px): solid opaque surface */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[var(--line)] bg-[var(--surface)] px-3 py-2 shadow-[0_-4px_12px_rgba(19,38,58,0.06)] sm:hidden">
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
-          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 text-[13px] font-semibold text-[var(--ink)]"
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           <span>Edit</span>
@@ -1265,7 +1363,7 @@ export const OperationsPage: React.FC = () => {
           type="button"
           disabled={isRunning || Boolean(validationError) || !draftParams}
           onClick={() => void runForecast()}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
         >
           <Play className="h-4 w-4" aria-hidden="true" />
           <span>{isRunning ? 'Running forecast...' : 'Run forecast'}</span>

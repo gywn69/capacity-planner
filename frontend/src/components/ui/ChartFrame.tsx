@@ -61,7 +61,7 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
   useEffect(() => {
     const chart = instanceRef.current;
     if (!chart || showTable) return;
-    chart.setOption(option, { notMerge: true, lazyUpdate: false });
+    chart.setOption({ animation: false, ...option }, { notMerge: true, lazyUpdate: false });
   }, [option, showTable]);
 
   useEffect(() => {
@@ -77,11 +77,15 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
   const computedAria = ariaLabel ?? (typeof caption === 'string' ? `${title}. ${caption}` : title);
 
   return (
-    <section className={`panel-surface p-4 sm:p-5 ${className}`}>
+    <section className={`panel-surface px-3.5 py-3 sm:px-4 sm:py-3.5 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-[260px]">
-          <h2 className="text-base font-semibold leading-snug text-[var(--ink)]">{title}</h2>
-          {caption && <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">{caption}</p>}
+          <h2 className="text-[17px] sm:text-[18px] font-semibold leading-[1.25] tracking-[-0.015em] text-[var(--ink)]">
+            {title}
+          </h2>
+          {caption && (
+            <p className="mt-0.5 text-[14px] leading-[1.4] text-[var(--ink-secondary)]">{caption}</p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {headerActions}
@@ -90,7 +94,7 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
               type="button"
               onClick={() => setShowTable((prev) => !prev)}
               aria-pressed={showTable}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)]"
             >
               <Table className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{showTable ? 'Show chart' : 'Data table'}</span>
@@ -99,9 +103,11 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
         </div>
       </div>
 
-      {legendContent && <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5">{legendContent}</div>}
+      {legendContent && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">{legendContent}</div>
+      )}
 
-      <div className="mt-2">
+      <div className="mt-1.5">
         {showTable && fallbackTable ? (
           <div className="overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)] bg-[var(--surface)]">
             {fallbackTable}
@@ -116,7 +122,9 @@ export const ChartFrame: React.FC<ChartFrameProps> = ({
         )}
       </div>
 
-      <div className="mt-2 border-t border-[var(--line)] pt-2 text-xs leading-relaxed text-[var(--ink-muted)]">{sourceFootnote}</div>
+      <div className="mt-2 border-t border-[var(--line)] pt-1.5 text-xs leading-[1.45] text-[var(--ink-muted)]">
+        {sourceFootnote}
+      </div>
     </section>
   );
 };

@@ -26,7 +26,7 @@ export const Disclosure: React.FC<DisclosureProps> = ({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex min-h-[44px] w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)] rounded-[var(--radius-control)]"
+        className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[var(--radius-control)] px-4 py-2 text-left text-[14px] font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
       >
         <span className="flex items-center gap-2">
           {open ? (
@@ -39,7 +39,7 @@ export const Disclosure: React.FC<DisclosureProps> = ({
         {summary && <span className="text-xs font-normal text-[var(--ink-muted)]">{summary}</span>}
       </button>
       {open && (
-        <div id={panelId} className="border-t border-[var(--line)] px-4 py-3 text-sm text-[var(--ink-secondary)]">
+        <div id={panelId} className="border-t border-[var(--line)] px-4 py-3 text-[14px] text-[var(--ink-secondary)]">
           {children}
         </div>
       )}

@@ -65,7 +65,7 @@ const PrecisionField: React.FC<NumericFieldProps> = ({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={inputId} className="text-[13px] font-medium text-[var(--ink)]">
+        <label htmlFor={inputId} className="text-[13.5px] font-medium text-[var(--ink)]">
           {field.label}{' '}
           <span className="font-normal text-[var(--ink-muted)]">({field.unit})</span>
         </label>
@@ -73,7 +73,7 @@ const PrecisionField: React.FC<NumericFieldProps> = ({
           type="button"
           onClick={() => setShowRangeHint((v) => !v)}
           aria-expanded={showRangeHint}
-          className="font-mono-id rounded px-1.5 py-0.5 text-[11px] text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+          className="font-mono-id rounded px-1.5 py-0.5 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
           title={`Exact draft: ${value}`}
         >
           {field.key}
@@ -89,7 +89,7 @@ const PrecisionField: React.FC<NumericFieldProps> = ({
         onBlur={handleBlur}
         aria-invalid={Boolean(errorText)}
         aria-describedby={errorText ? `${inputId}-err` : undefined}
-        className={`tabular-nums min-h-[40px] w-full rounded-[var(--radius-control)] border bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--ink)] transition-colors ${
+        className={`tabular-nums min-h-[40px] w-full rounded-[var(--radius-control)] border bg-[var(--surface)] px-3 py-1.5 text-[14px] text-[var(--ink)] transition-colors ${
           errorText
             ? 'border-[var(--danger)] bg-[var(--danger-soft)]'
             : isOutsideTraining
@@ -104,7 +104,7 @@ const PrecisionField: React.FC<NumericFieldProps> = ({
       )}
       {(showRangeHint || isOutsideTraining) && (
         <p
-          className={`text-[11px] ${
+          className={`text-xs ${
             isOutsideTraining ? 'font-medium text-[var(--warning)]' : 'text-[var(--ink-muted)]'
           }`}
         >
@@ -142,7 +142,7 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({
 
   if (!schema || !draftParams) {
     return (
-      <div className="p-4 text-sm text-[var(--ink-muted)]">
+      <div className="p-4 text-[14px] text-[var(--ink-muted)]">
         Loading 20-key scenario schema...
       </div>
     );
@@ -180,7 +180,7 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({
         if (fields.length === 0 && group !== 'Metocean') return null;
         return (
           <fieldset key={group} className="m-0 space-y-2.5 border-0 p-0">
-            <legend className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+            <legend className="text-xs font-semibold text-[var(--ink-secondary)]">
               {group}
             </legend>
             {fields.map((field) => (
@@ -204,7 +204,7 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({
               <div className="space-y-1">
                 <label
                   htmlFor="scenario-envelope-select"
-                  className="text-[13px] font-medium text-[var(--ink)]"
+                  className="text-[13.5px] font-medium text-[var(--ink)]"
                 >
                   Hypothetical weather envelope
                 </label>
@@ -218,12 +218,12 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({
                       updateDraftEnvelope(12, 3);
                     }
                   }}
-                  className="min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--ink)]"
+                  className="min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-[14px] text-[var(--ink)]"
                 >
                   <option value="12_3">12 m/s wind, 3 m Hs (hypothetical)</option>
                   <option value="15_4">15 m/s wind, 4 m Hs (hypothetical)</option>
                 </select>
-                <p className="text-[11px] text-[var(--ink-muted)]">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Paired engine limits only; not a certified vessel DP limit.
                 </p>
               </div>
@@ -265,7 +265,7 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({
                 onRunAndClose?.();
               });
             }}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--brand)] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[var(--brand-hover)] disabled:opacity-55"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             <span>{isRunning ? 'Running Phase 6 engine...' : runButtonLabel}</span>
@@ -285,21 +285,21 @@ export const ScenarioEditorSheet: React.FC<{
     <Dialog.Trigger asChild>
       <button
         type="button"
-        className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)] ${triggerClassName}`}
+        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--ink)] hover:border-[var(--control-line)] hover:bg-[var(--surface-subtle)] ${triggerClassName}`}
       >
         <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Edit scenario</span>
       </button>
     </Dialog.Trigger>
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.35)]" />
+      <Dialog.Overlay className="fixed inset-0 z-40 bg-[rgba(19,38,58,0.38)]" />
       <Dialog.Content
         aria-describedby={undefined}
-        className="glass-surface fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col overflow-y-auto border-l p-5 shadow-[var(--shadow-overlay)]"
+        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[430px] flex-col overflow-y-auto border-l border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-overlay)]"
       >
         <div className="mb-4 flex items-center justify-between border-b border-[var(--line)] pb-3">
           <div>
-            <Dialog.Title className="text-base font-semibold text-[var(--ink)]">
+            <Dialog.Title className="text-[17px] font-semibold text-[var(--ink)]">
               Edit scenario inputs (20 keys)
             </Dialog.Title>
             <p className="text-xs text-[var(--ink-muted)]">
@@ -324,7 +324,7 @@ export const ScenarioEditorSheet: React.FC<{
           <Dialog.Close asChild>
             <button
               type="button"
-              className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+              className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2 text-[14px] font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
             >
               Keep draft &amp; close
             </button>
