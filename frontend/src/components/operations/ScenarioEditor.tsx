@@ -214,8 +214,8 @@ export const ScenarioEditorBody: React.FC<ScenarioEditorBodyProps> = ({ onRunAnd
                   }}
                   className="min-h-[40px] w-full rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--ink)]"
                 >
-                  <option value="12_3">Envelope A: 12 m/s wind, 3 m Hs (hypothetical)</option>
-                  <option value="15_4">Envelope B: 15 m/s wind, 4 m Hs (hypothetical)</option>
+                  <option value="12_3">12 m/s wind, 3 m Hs (hypothetical)</option>
+                  <option value="15_4">15 m/s wind, 4 m Hs (hypothetical)</option>
                 </select>
                 <p className="text-[11px] text-[var(--ink-muted)]">
                   Paired engine limits only; not a certified vessel DP limit.

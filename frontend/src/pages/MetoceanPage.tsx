@@ -174,10 +174,10 @@ export const MetoceanPage: React.FC = () => {
         },
       ],
       grid: [
-        { left: 64, right: 24, top: 18, height: 52 },
-        { left: 64, right: 24, top: 88, height: 112 },
-        { left: 64, right: 24, top: 222, height: 112 },
-        { left: 64, right: 24, top: 356, height: 96 },
+        { left: 64, right: 24, top: 18, height: 50 },
+        { left: 64, right: 24, top: 86, height: 110 },
+        { left: 64, right: 24, top: 218, height: 110 },
+        { left: 64, right: 24, top: 350, height: 92 },
       ],
       xAxis: [
         { type: 'category', gridIndex: 0, data: timeLabels, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { show: false } },
@@ -487,7 +487,7 @@ export const MetoceanPage: React.FC = () => {
         caption="Linked brush and crosshair across logistics events, 10 m wind, significant wave height Hs, and waiting-on-weather minutes. Threshold lines are hypothetical."
         sourceFootnote="Sources: evidence/phase3/metocean_integrated.csv (274 hourly ERA5 samples) and logistics_events.csv. Not an issued operational forecast or vessel DP clearance."
         option={chartOption}
-        height={510}
+        height={535}
         onChartClick={(raw) => {
           const p = raw as { data?: { eventObj?: LogisticsEventRow } };
           if (p?.data?.eventObj) {
@@ -507,6 +507,10 @@ export const MetoceanPage: React.FC = () => {
             <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">
               <span className="inline-block h-3 w-3 bg-[var(--wow-bar,var(--pure-ml))]" aria-hidden="true" />
               Logged WOW (min/h)
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs text-[var(--danger)]">
+              <span className="inline-block h-0 w-0 border-x-[5px] border-b-[8px] border-x-transparent border-b-[var(--danger)]" aria-hidden="true" />
+              Partial DDR hour (&lt;60 min logged)
             </span>
             <span className="inline-flex items-center gap-2 text-xs text-[var(--danger)]">
               <span className="inline-block h-0.5 w-4 border-b-2 border-dashed border-[var(--danger)]" aria-hidden="true" />

@@ -182,7 +182,7 @@ def main() -> None:
                 page.get_by_role("button", name="Run forecast").first.click()
             page.wait_for_timeout(300)
 
-            page.get_by_role("link", name="AI Forecast Lab").click()
+            page.get_by_role("link", name="AI Forecast Lab", exact=True).click()
             page.get_by_text("Physics fallback active: AI outputs are research only").wait_for(timeout=5000)
             page.get_by_text("wind, wave, wind_slope, wave_slope").wait_for(timeout=5000)
             page.get_by_text("Uncalibrated model score").wait_for(timeout=5000)
@@ -197,7 +197,7 @@ def main() -> None:
             page.get_by_text("Global Phase 5 aggregate reference only").wait_for(timeout=5000)
 
             # Restore In-Support preset for remaining pages
-            page.get_by_role("link", name="Operations").click()
+            page.get_by_role("link", name="Operations", exact=True).click()
             page.locator("#preset-select").select_option("in_support_f15")
             page.get_by_role("button", name="Load preset").click()
             with page.expect_response(lambda r: r.url.endswith("/api/forecast") and r.request.method == "POST"):
@@ -205,7 +205,7 @@ def main() -> None:
             page.get_by_text("0.95 h").first.wait_for(timeout=10000)
 
             # 3. Geology (/geology)
-            page.get_by_role("link", name="Geology").click()
+            page.get_by_role("link", name="Geology", exact=True).click()
             page.get_by_text("12.25 in").first.wait_for(timeout=5000)
             page.get_by_role("button", name="Volve 15/9-F-1 C").click()
             page.get_by_text("1560 to 1660 m MD").first.wait_for(timeout=5000)
@@ -222,14 +222,14 @@ def main() -> None:
             page.get_by_text("Run forecast on Operations to update engine results").wait_for(timeout=3000)
 
             # Reset scenario back to clean in-support run before Decisions
-            page.get_by_role("link", name="Operations").click()
+            page.get_by_role("link", name="Operations", exact=True).click()
             page.get_by_role("button", name="Reset", exact=True).click()
             with page.expect_response(lambda r: r.url.endswith("/api/forecast") and r.request.method == "POST"):
                 page.get_by_role("button", name="Run forecast").first.click()
             page.get_by_text("0.95 h").first.wait_for(timeout=10000)
 
             # 4. Offshore Metocean (/metocean)
-            page.get_by_role("link", name="Offshore Metocean").click()
+            page.get_by_role("link", name="Offshore Metocean", exact=True).click()
             page.get_by_text("(274 total)").wait_for(timeout=5000)
             page.get_by_text("Offline graticule default").wait_for(timeout=5000)
             page.wait_for_timeout(450)
@@ -242,7 +242,7 @@ def main() -> None:
             page.get_by_text("Hypothetical threshold (15 m/s, 4 m)").wait_for(timeout=3000)
 
             # 5. Decisions & HSSE (/decisions)
-            page.get_by_role("link", name="Decisions & HSSE").click()
+            page.get_by_role("link", name="Decisions & HSSE", exact=True).click()
             page.get_by_text("Frozen four-option comparison").wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "decisions-1440")
@@ -257,7 +257,7 @@ def main() -> None:
             page.get_by_role("tab", name="Frozen policy & Pareto").click()
 
             # Test all 7 HSSE checkboxes -> still HOLD
-            fulfilled_btns = page.get_by_role("radio", name="Fulfilled")
+            fulfilled_btns = page.get_by_role("radio", name="Fulfilled", exact=True)
             assert fulfilled_btns.count() == 7, f"Expected 7 HSSE criteria, found {fulfilled_btns.count()}"
             for i in range(7):
                 fulfilled_btns.nth(i).click()
@@ -275,13 +275,22 @@ def main() -> None:
             assert csv_dl.value.suggested_filename.endswith(".csv")
 
             # 6. Evidence Center (/evidence)
-            page.get_by_role("link", name="Evidence Center").click()
+            page.get_by_role("link", name="Evidence Center", exact=True).click()
             page.get_by_text("Physics leads MAE on all 3 fresh F1C targets").wait_for(timeout=5000)
             page.wait_for_timeout(450)
             check_no_page_overflow(page, "evidence-1440")
             run_axe(page, "Evidence Center (/evidence)", axe_source)
             page.screenshot(path=str(SCREENSHOT_DIR / "evidence-1440.png"), full_page=True)
 
+            # Check 200% font/text scaling reflow on Operations
+            page.get_by_role("link", name="Operations", exact=True).click()
+            page.get_by_text("0.95 h").first.wait_for(timeout=5000)
+            page.evaluate("document.documentElement.style.fontSize = '28px'")
+            page.wait_for_timeout(200)
+            check_no_page_overflow(page, "ops-1440-200pct-text")
+            page.evaluate("document.documentElement.style.fontSize = ''")
+
+            page.get_by_role("link", name="Evidence Center", exact=True).click()
             page.get_by_role("tab", name="Case timelines & logs").click()
             page.get_by_text("74.75 h total").wait_for(timeout=5000)
             page.get_by_role("tab", name="Sources, claims & raw downloads").click()

@@ -57,4 +57,27 @@
   - `npm --prefix frontend run lint` -> **0 errors**
   - `npm --prefix frontend run build` -> **built `frontend/dist` in 1m 40s** (2288 modules transformed)
 
+---
+
+## Milestone 6 — Visual Screenshot Audit, E2E + Axe QA, & Final Delivery Gate
+- **Visual Audit Fixes Applied**:
+  1. `OperationsPage.tsx`: Repositioned `4 h threshold` and `24 h cap` timeline labels horizontally above the plot (`grid.top: 44`) so they never collide with residual range bars.
+  2. `OperationsPage.tsx` & `ScenarioEditor.tsx`: Moved Response comparison table full-width below the 8/4 grid so all 10 columns fit at `1280px` and `1440px` without clipping; switched to 2x2 option cards below `1024px` (`lg`); shortened envelope select labels.
+  3. `GeologyPage.tsx`: Added explicit `encode: { x: 2, y: [0, 1] }` on well-log custom series so Track 1 (`Interval ROP 0..36 m/h`) and Track 2 (`Nominal rock 0..28 m3`) scale cleanly instead of using MD depths; widened `MD (m)` left margin to prevent tick overlap.
+  4. `EvidenceCenterPage.tsx`: Added explicit `Physics / Pure ML / Hybrid` legend to Phase 6 grouped MAE chart.
+  5. `MetoceanPage.tsx`: Adjusted bottom panel height (`535px`) for date/dataZoom clearance and added `Partial DDR hour (<60 min logged)` legend marker.
+  6. `frontend/index.html`: Replaced stray em dash in `<title>` with `|` for strict Anti-Slop R-02 compliance.
+- **Final Verification Commands & Observed Outputs**:
+  - `.\.venv\Scripts\python.exe scripts/smoke_engine.py` -> **PASS** (`example_input`, `example_in_support`, SHA-256 manifest, invalid inputs, HOLD invariant)
+  - `.\.venv\Scripts\python.exe -m pytest -c pytest.ini backend/tests -v` -> **7 passed in 15.20s**
+  - `npm --prefix frontend run typecheck` -> **0 errors**
+  - `npm --prefix frontend run lint` -> **0 errors**
+  - `npm --prefix frontend run build` -> **built `frontend/dist` in 45.00s**
+  - `python scripts/e2e_verify.py` -> **PASS** (`E2E verification, offline axe-core WCAG 2.1 AA, responsive overflow, and 9 screenshots: PASS`; 0 console errors, 0 page errors, 0 critical/serious axe-core violations across all 6 routes, 0 horizontal overflow at 1440x900, 1280x800, 768x1024, 390x844, 320x640, and 200% text scaling).
+- **Anti-Slop Delivery Gate & UI Skill Checklist**:
+  - North Sea Daylight palette (`#F1F5F9` / `#FFFFFF` / `#086E80` / `#94600B` / `#A12A35`) applied; glassmorphism (`backdrop-filter: blur(16px)` with `@supports` & `prefers-reduced-transparency` fallback) capped strictly to navigation rail, utility header, and floating scenario sheet.
+  - Zero em dashes (`—`), zero buzzwords, zero fabricated stats/testimonials/AIS routes.
+  - Click-through verified in Playwright: preset load, `fill=4.5` stale state + real `POST /api/forecast`, `fill=20` validation block, `Reset`, `Import JSON` `Escape` close, OOD `/forecast` violating keys + SHAP tab, `/geology` F1C switch + `Load to calc` + `Apply estimated rate to scenario`, `/metocean` UTC/LOCAL + envelope + offline graticule, `/decisions` separate sensitivity + 7/7 HSSE `Fulfilled` keeping `HOLD` + JSON/CSV downloads, `/evidence` episodes + benchmark filters + `Volve_extracted_reports.zip` HTTP 200.
+
+
 

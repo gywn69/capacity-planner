@@ -623,6 +623,24 @@ export const EvidenceCenterPage: React.FC = () => {
             sourceFootnote={`Source: ${benchmarks[benchPhase].label}. Splits remain strictly separated without cross-split aggregation.`}
             option={benchmarkSummaryChart}
             height={280}
+            legendContent={
+              benchPhase === 'phase6' ? (
+                <>
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
+                    <span className="inline-block h-3 w-3 rounded-sm bg-[var(--physics)]" aria-hidden="true" />
+                    Physics (lowest MAE on all 3 fresh targets)
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
+                    <span className="inline-block h-3 w-3 rounded-sm bg-[var(--pure-ml)]" aria-hidden="true" />
+                    Pure ML
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
+                    <span className="inline-block h-3 w-3 rounded-sm bg-[var(--hybrid)]" aria-hidden="true" />
+                    Hybrid
+                  </span>
+                </>
+              ) : undefined
+            }
           />
 
           {activeBenchDataset && (

@@ -155,7 +155,7 @@ export const OperationsPage: React.FC = () => {
 
     return {
       textStyle: BASE_TEXT_STYLE,
-      grid: { left: 108, right: 24, top: 34, bottom: 42, containLabel: false },
+      grid: { left: 108, right: 28, top: 44, bottom: 42, containLabel: false },
       tooltip: {
         ...BASE_TOOLTIP,
         trigger: 'item',
@@ -237,8 +237,10 @@ export const OperationsPage: React.FC = () => {
                 lineStyle: { color: CHART_COLORS.danger, type: 'dashed', width: 1.5 },
                 label: {
                   show: true,
-                  position: 'insideEndTop',
-                  formatter: '4 h t0 risk threshold',
+                  position: 'end',
+                  rotate: 0,
+                  distance: 6,
+                  formatter: '4 h threshold',
                   color: CHART_COLORS.danger,
                   fontWeight: 600,
                   fontSize: 11,
@@ -249,7 +251,10 @@ export const OperationsPage: React.FC = () => {
                 lineStyle: { color: CHART_COLORS.inkMuted, type: 'dotted', width: 1.5 },
                 label: {
                   show: true,
-                  position: 'insideStartBottom',
+                  position: 'end',
+                  rotate: 0,
+                  distance: 6,
+                  align: 'right',
                   formatter: '24 h cap',
                   color: CHART_COLORS.inkSecondary,
                   fontWeight: 600,
@@ -809,34 +814,69 @@ export const OperationsPage: React.FC = () => {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
+            </>
+          )}
+        </div>
 
-              {/* Response comparison across all 4 options */}
-              <section className="panel-surface p-5 sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-lg font-semibold text-[var(--ink)]">
-                      Response comparison (4 matched options)
-                    </h2>
-                    <p className="mt-1 text-[13px] text-[var(--ink-secondary)]">
-                      Negative deltas indicate proxy reduction relative to Baseline Schedule (Delta = option minus baseline; Baseline delta is 0).
-                    </p>
-                  </div>
+        {/* Desktop Right Rail Scenario Editor (>=1280px) */}
+        <aside className="hidden xl:block xl:col-span-4 space-y-5">
+          <section className="panel-surface p-5">
+            <div className="border-b border-[var(--line)] pb-3 mb-4">
+              <h2 className="text-base font-semibold text-[var(--ink)]">Scenario inputs (20 keys)</h2>
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                Exact floating-point draft precision preserved; values formatted for readability.
+              </p>
+            </div>
+            <ScenarioEditorBody />
+          </section>
+
+          <Disclosure title="Definitions & scope guardrails" summary="Terminology & 24 h cap">
+            <ul className="m-0 list-disc space-y-1.5 pl-4 text-xs text-[var(--ink-secondary)]">
+              <li>
+                <strong>Time-to-full (no transfer):</strong> Synthetic time to nominal cap assuming zero discharge, capped at 24 h.
+              </li>
+              <li>
+                <strong>First simulated discharge:</strong> Earliest simulated transfer start after ETA + 1.5 h setup inside hypothetical weather limits, not full unloading.
+              </li>
+              <li>
+                <strong>Blocked inflow equivalent:</strong> Potential inflow rejected while full divided by inflow rate; not rig NPT.
+              </li>
+              <li>
+                <strong>Actual decision: HOLD:</strong> All outputs belong to a synthetic sandbox; actual HSSE clearance is unknown.
+              </li>
+            </ul>
+          </Disclosure>
+        </aside>
+      </div>
+
+      {/* Full-width Response Comparison below the 8/4 timeline+editor grid so all 10 columns fit cleanly on laptop & desktop */}
+      {result && baseline && (
+        <section className="panel-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold text-[var(--ink)]">
+                Response comparison (4 matched options)
+              </h2>
+              <p className="mt-1 text-[13px] text-[var(--ink-secondary)]">
+                Negative deltas indicate proxy reduction relative to Baseline Schedule (Delta = option minus baseline; Baseline delta is 0).
+              </p>
+            </div>
                   <button
                     type="button"
                     onClick={() => setShowMobileFullTable((v) => !v)}
-                    className="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] md:hidden"
+                    className="inline-flex min-h-[38px] items-center rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] lg:hidden"
                   >
                     {showMobileFullTable ? 'Show summary cards' : 'Show full table'}
                   </button>
                 </div>
 
-                {/* Desktop & tablet table (with isolated horizontal scroll if narrow) */}
+                {/* Desktop table (full width on >=1024px so all columns fit cleanly without clipping) */}
                 <div
                   className={`mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)] ${
-                    showMobileFullTable ? 'block' : 'hidden md:block'
+                    showMobileFullTable ? 'block' : 'hidden lg:block'
                   }`}
                 >
-                  <table className="w-full min-w-[760px] border-collapse text-left text-[13px]">
+                  <table className="w-full min-w-[700px] border-collapse text-left text-[13px]">
                     <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                       <tr>
                         <th className="px-3 py-2.5 font-semibold">Option</th>
@@ -964,9 +1004,9 @@ export const OperationsPage: React.FC = () => {
                   </table>
                 </div>
 
-                {/* Mobile summary cards (<768px) */}
+                {/* Mobile & tablet summary cards (<1024px) */}
                 {!showMobileFullTable && (
-                  <div className="mt-4 space-y-3 md:hidden">
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
                     {DISPLAY_ORDER.map((optId) => {
                       const row = optionsByName.get(optId);
                       if (!row) return null;
@@ -1029,41 +1069,8 @@ export const OperationsPage: React.FC = () => {
                     })}
                   </div>
                 )}
-              </section>
-            </>
-          )}
-        </div>
-
-        {/* Desktop Right Rail Scenario Editor (>=1280px) */}
-        <aside className="hidden xl:block xl:col-span-4 space-y-5">
-          <section className="panel-surface p-5">
-            <div className="border-b border-[var(--line)] pb-3 mb-4">
-              <h2 className="text-base font-semibold text-[var(--ink)]">Scenario inputs (20 keys)</h2>
-              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                Exact floating-point draft precision preserved; values formatted for readability.
-              </p>
-            </div>
-            <ScenarioEditorBody />
-          </section>
-
-          <Disclosure title="Definitions & scope guardrails" summary="Terminology & 24 h cap">
-            <ul className="m-0 list-disc space-y-1.5 pl-4 text-xs text-[var(--ink-secondary)]">
-              <li>
-                <strong>Time-to-full (no transfer):</strong> Synthetic time to nominal cap assuming zero discharge, capped at 24 h.
-              </li>
-              <li>
-                <strong>First simulated discharge:</strong> Earliest simulated transfer start after ETA + 1.5 h setup inside hypothetical weather limits, not full unloading.
-              </li>
-              <li>
-                <strong>Blocked inflow equivalent:</strong> Potential inflow rejected while full divided by inflow rate; not rig NPT.
-              </li>
-              <li>
-                <strong>Actual decision: HOLD:</strong> All outputs belong to a synthetic sandbox; actual HSSE clearance is unknown.
-              </li>
-            </ul>
-          </Disclosure>
-        </aside>
-      </div>
+        </section>
+      )}
     </div>
   );
 };

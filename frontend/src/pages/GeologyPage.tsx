@@ -209,6 +209,7 @@ export const GeologyPage: React.FC = () => {
       type: 'custom',
       xAxisIndex: gridIdx,
       yAxisIndex: gridIdx,
+      encode: { x: 2, y: [0, 1] },
       renderItem: (
         _params: unknown,
         api: {
@@ -246,6 +247,7 @@ export const GeologyPage: React.FC = () => {
       type: 'custom',
       xAxisIndex: 2,
       yAxisIndex: 2,
+      encode: { y: [0, 1] },
       renderItem: (
         _params: unknown,
         api: {
@@ -354,13 +356,13 @@ export const GeologyPage: React.FC = () => {
         },
       },
       grid: [
-        { left: 68, width: '27%', top: 42, bottom: 38 },
-        { left: '41%', width: '25%', top: 42, bottom: 38 },
-        { left: '72%', right: 20, top: 42, bottom: 38 },
+        { left: 86, width: '25%', top: 36, bottom: 42 },
+        { left: '42%', width: '24%', top: 36, bottom: 42 },
+        { left: '72%', right: 20, top: 36, bottom: 42 },
       ],
       xAxis: [
-        { ...BASE_AXIS, gridIndex: 0, type: 'value', min: 0, name: 'Interval ROP (m/h)', nameLocation: 'middle', nameGap: 24 },
-        { ...BASE_AXIS, gridIndex: 1, type: 'value', min: 0, name: 'Nominal rock (m3)', nameLocation: 'middle', nameGap: 24 },
+        { ...BASE_AXIS, gridIndex: 0, type: 'value', min: 0, max: 36, interval: 12, name: 'Interval ROP (m/h)', nameLocation: 'middle', nameGap: 26 },
+        { ...BASE_AXIS, gridIndex: 1, type: 'value', min: 0, max: 28, interval: 7, name: 'Nominal rock (m3)', nameLocation: 'middle', nameGap: 26 },
         {
           ...BASE_AXIS,
           gridIndex: 2,
@@ -372,11 +374,11 @@ export const GeologyPage: React.FC = () => {
           splitLine: { show: false },
           name: activeCase === 'F1C' ? 'Lithology & conflict' : 'Phase 2 correlation',
           nameLocation: 'middle',
-          nameGap: 24,
+          nameGap: 26,
         },
       ],
       yAxis: [
-        { ...yAxisShared, gridIndex: 0, name: 'MD (m)', nameLocation: 'middle', nameGap: 48 },
+        { ...yAxisShared, gridIndex: 0, name: 'MD (m)', nameLocation: 'middle', nameGap: 62 },
         { ...yAxisShared, gridIndex: 1, axisLabel: { show: false } },
         { ...yAxisShared, gridIndex: 2, axisLabel: { show: false } },
       ],
