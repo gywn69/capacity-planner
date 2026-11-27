@@ -1,0 +1,606 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import type * as echarts from 'echarts';
+import { RotateCcw } from 'lucide-react';
+import { api } from '../lib/api';
+import { BASE_AXIS, BASE_TEXT_STYLE, BASE_TOOLTIP, CHART_COLORS } from '../lib/chartTheme';
+import { ChartFrame } from '../components/ui/ChartFrame';
+import { EmptyErrorState } from '../components/ui/EmptyErrorState';
+import { RouteHeading } from '../components/ui/RouteHeading';
+import { StatusBadge } from '../components/ui/StatusBadge';
+import { WellMap, type WellLocationRow } from '../components/metocean/WellMap';
+
+interface MetoceanRow {
+  case_id: string;
+  time_utc: string;
+  time_local: string;
+  timestamp_ms: number;
+  wow_minutes: number;
+  logged_minutes: number;
+  wind10_ms: number;
+  wind_direction_deg: number;
+  hs_m: number;
+  metocean_status: string;
+}
+
+interface LogisticsEventRow {
+  case_id: string;
+  start_local: string;
+  end_local: string;
+  event: string;
+  stream: string | null;
+  incremental_transfer_t: number | null;
+  locator_report_index_field: string;
+  start_utc: string;
+  end_utc: string;
+}
+
+export const MetoceanPage: React.FC = () => {
+  const [activeCase, setActiveCase] = useState<'F15' | 'F1C'>('F15');
+  const [tzMode, setTzMode] = useState<'utc' | 'local'>('utc');
+  const [envelope, setEnvelope] = useState<'12_3' | '15_4'>('12_3');
+  const [zoomRange, setZoomRange] = useState<{ start: number; end: number }>({ start: 0, end: 100 });
+  const [selectedEvent, setSelectedEvent] = useState<LogisticsEventRow | null>(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [metRows, setMetRows] = useState<MetoceanRow[]>([]);
+  const [events, setEvents] = useState<LogisticsEventRow[]>([]);
+  const [wells, setWells] = useState<WellLocationRow[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    Promise.all([
+      api.getEvidence<MetoceanRow>('metocean_integrated'),
+      api.getEvidence<LogisticsEventRow>('logistics_events'),
+      api.getEvidence<WellLocationRow>('well_locations'),
+    ])
+      .then(([mRes, eRes, wRes]) => {
+        if (!active) return;
+        setMetRows(mRes.rows);
+        setEvents(eRes.rows);
+        setWells(wRes.rows);
+      })
+      .catch((err) => {
+        if (active) setError(err instanceof Error ? err.message : 'Failed to load metocean datasets.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const caseMet = useMemo(
+    () => metRows.filter((r) => r.case_id === activeCase),
+    [metRows, activeCase]
+  );
+
+  const caseEvents = useMemo(
+    () => events.filter((e) => e.case_id === activeCase),
+    [events, activeCase]
+  );
+
+  const stats = useMemo(() => {
+    const maxWind = caseMet.length > 0 ? Math.max(...caseMet.map((r) => Number(r.wind10_ms))) : 0;
+    const maxHs = caseMet.length > 0 ? Math.max(...caseMet.map((r) => Number(r.hs_m))) : 0;
+    const totalWowH = caseMet.reduce((acc, r) => acc + Number(r.wow_minutes || 0), 0) / 60;
+    const partialHours = caseMet.filter((r) => Number(r.logged_minutes) < 60).length;
+    return { count: caseMet.length, maxWind, maxHs, totalWowH, partialHours };
+  }, [caseMet]);
+
+  const windLimit = envelope === '12_3' ? 12 : 15;
+  const waveLimit = envelope === '12_3' ? 3 : 4;
+
+  const chartOption = useMemo<echarts.EChartsCoreOption>(() => {
+    if (caseMet.length === 0) return {};
+    const timeLabels = caseMet.map((r) =>
+      tzMode === 'utc' ? r.time_utc.slice(0, 16) : r.time_local.slice(0, 16)
+    );
+    const windVals = caseMet.map((r) => Number(r.wind10_ms));
+    const hsVals = caseMet.map((r) => Number(r.hs_m));
+    const wowVals = caseMet.map((r) => Number(r.wow_minutes));
+    const partialPoints = caseMet
+      .map((r, i) => (Number(r.logged_minutes) < 60 ? [i, Number(r.wow_minutes), Number(r.logged_minutes)] : null))
+      .filter((x): x is [number, number, number] => x !== null);
+
+    // Map logistics events to nearest index on the hourly axis without overlapping labels
+    const eventPoints = caseEvents.map((ev, idx) => {
+      const targetStr = tzMode === 'utc' ? ev.start_utc.slice(0, 13) : ev.start_local.slice(0, 13).replace('T', ' ');
+      let matchIdx = timeLabels.findIndex((lbl) => lbl.startsWith(targetStr));
+      if (matchIdx < 0) {
+        const evMs = Date.parse(ev.start_utc);
+        let bestDiff = Infinity;
+        caseMet.forEach((r, i) => {
+          const diff = Math.abs(r.timestamp_ms - evMs);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            matchIdx = i;
+          }
+        });
+      }
+      return {
+        value: [Math.max(0, matchIdx), idx % 2 === 0 ? 0.65 : 0.3],
+        eventObj: ev,
+        shortTitle: ev.event.length > 26 ? `${ev.event.slice(0, 26)}...` : ev.event,
+      };
+    });
+
+    return {
+      textStyle: BASE_TEXT_STYLE,
+      axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      tooltip: {
+        ...BASE_TOOLTIP,
+        trigger: 'axis',
+        formatter: (items: Array<{ axisValue?: string; seriesName?: string; data?: unknown }>) => {
+          const first = items[0];
+          if (!first) return '';
+          const header = `<strong>${first.axisValue} (${tzMode.toUpperCase()})</strong>`;
+          const lines = items
+            .map((it) => {
+              if (it.seriesName === 'Vessel / logistics events') {
+                const d = it.data as { eventObj?: LogisticsEventRow };
+                if (d?.eventObj) {
+                  return `<span style="color:#086E80">Event: ${d.eventObj.event}</span>`;
+                }
+                return '';
+              }
+              if (it.seriesName === 'Partial DDR hour') {
+                const arr = it.data as [number, number, number];
+                return `Partial DDR log: ${arr[2]} logged min`;
+              }
+              return `${it.seriesName}: <strong>${Number(it.data).toFixed(2)}</strong>`;
+            })
+            .filter(Boolean);
+          return `${header}<br/>${lines.join('<br/>')}`;
+        },
+      },
+      dataZoom: [
+        {
+          type: 'slider',
+          xAxisIndex: [0, 1, 2, 3],
+          start: zoomRange.start,
+          end: zoomRange.end,
+          bottom: 6,
+          height: 22,
+        },
+        {
+          type: 'inside',
+          xAxisIndex: [0, 1, 2, 3],
+          start: zoomRange.start,
+          end: zoomRange.end,
+        },
+      ],
+      grid: [
+        { left: 64, right: 24, top: 18, height: 52 },
+        { left: 64, right: 24, top: 88, height: 112 },
+        { left: 64, right: 24, top: 222, height: 112 },
+        { left: 64, right: 24, top: 356, height: 96 },
+      ],
+      xAxis: [
+        { type: 'category', gridIndex: 0, data: timeLabels, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { show: false } },
+        { type: 'category', gridIndex: 1, data: timeLabels, axisLabel: { show: false }, axisTick: { show: false } },
+        { type: 'category', gridIndex: 2, data: timeLabels, axisLabel: { show: false }, axisTick: { show: false } },
+        {
+          ...BASE_AXIS,
+          type: 'category',
+          gridIndex: 3,
+          data: timeLabels,
+          axisLabel: {
+            color: CHART_COLORS.inkSecondary,
+            fontSize: 11,
+            formatter: (v: string) => v.slice(5),
+          },
+        },
+      ],
+      yAxis: [
+        {
+          gridIndex: 0,
+          type: 'value',
+          min: 0,
+          max: 1,
+          axisLabel: { show: false },
+          splitLine: { show: false },
+          name: 'Events',
+          nameLocation: 'middle',
+          nameGap: 36,
+          nameTextStyle: { color: CHART_COLORS.inkMuted, fontSize: 11 },
+        },
+        {
+          ...BASE_AXIS,
+          gridIndex: 1,
+          type: 'value',
+          name: 'Wind (m/s)',
+          nameLocation: 'middle',
+          nameGap: 42,
+        },
+        {
+          ...BASE_AXIS,
+          gridIndex: 2,
+          type: 'value',
+          name: 'Hs (m)',
+          nameLocation: 'middle',
+          nameGap: 42,
+        },
+        {
+          ...BASE_AXIS,
+          gridIndex: 3,
+          type: 'value',
+          min: 0,
+          max: 60,
+          name: 'WOW (min/h)',
+          nameLocation: 'middle',
+          nameGap: 42,
+        },
+      ],
+      series: [
+        {
+          name: 'Vessel / logistics events',
+          type: 'scatter',
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+          symbol: 'pin',
+          symbolSize: 18,
+          itemStyle: { color: CHART_COLORS.brand },
+          label: {
+            show: true,
+            position: 'right',
+            formatter: (p: { data?: { shortTitle?: string } }) => p.data?.shortTitle ?? '',
+            fontSize: 10,
+            color: CHART_COLORS.ink,
+          },
+          labelLayout: { hideOverlap: true },
+          data: eventPoints,
+        },
+        {
+          name: 'ERA5 10 m Wind (m/s)',
+          type: 'line',
+          xAxisIndex: 1,
+          yAxisIndex: 1,
+          showSymbol: false,
+          lineStyle: { color: CHART_COLORS.physics, width: 2 },
+          itemStyle: { color: CHART_COLORS.physics },
+          data: windVals,
+          markLine: {
+            symbol: ['none', 'none'],
+            silent: true,
+            data: [
+              {
+                yAxis: windLimit,
+                lineStyle: { color: CHART_COLORS.danger, type: 'dashed', width: 1.5 },
+                label: {
+                  show: true,
+                  position: 'insideEndTop',
+                  formatter: `Hypothetical wind limit (${windLimit} m/s)`,
+                  color: CHART_COLORS.danger,
+                  fontSize: 11,
+                },
+              },
+            ],
+          },
+        },
+        {
+          name: 'ERA5 Wave Hs (m)',
+          type: 'line',
+          xAxisIndex: 2,
+          yAxisIndex: 2,
+          showSymbol: false,
+          lineStyle: { color: CHART_COLORS.hybrid, width: 2 },
+          itemStyle: { color: CHART_COLORS.hybrid },
+          data: hsVals,
+          markLine: {
+            symbol: ['none', 'none'],
+            silent: true,
+            data: [
+              {
+                yAxis: waveLimit,
+                lineStyle: { color: CHART_COLORS.danger, type: 'dashed', width: 1.5 },
+                label: {
+                  show: true,
+                  position: 'insideEndTop',
+                  formatter: `Hypothetical Hs limit (${waveLimit} m)`,
+                  color: CHART_COLORS.danger,
+                  fontSize: 11,
+                },
+              },
+            ],
+          },
+        },
+        {
+          name: 'DDR WOW (min/h)',
+          type: 'bar',
+          xAxisIndex: 3,
+          yAxisIndex: 3,
+          itemStyle: { color: CHART_COLORS.wowBar },
+          data: wowVals,
+        },
+        {
+          name: 'Partial DDR hour',
+          type: 'scatter',
+          xAxisIndex: 3,
+          yAxisIndex: 3,
+          symbol: 'triangle',
+          symbolSize: 8,
+          itemStyle: { color: CHART_COLORS.danger },
+          data: partialPoints,
+        },
+      ],
+    };
+  }, [caseMet, caseEvents, tzMode, windLimit, waveLimit, zoomRange]);
+
+  const handleEventSelect = (ev: LogisticsEventRow) => {
+    setSelectedEvent(ev);
+    const evMs = Date.parse(ev.start_utc);
+    let idx = caseMet.findIndex((r) => Math.abs(r.timestamp_ms - evMs) <= 3600_000);
+    if (idx < 0) idx = 0;
+    const total = Math.max(1, caseMet.length - 1);
+    const startPct = Math.max(0, Math.floor(((idx - 10) / total) * 100));
+    const endPct = Math.min(100, Math.ceil(((idx + 12) / total) * 100));
+    setZoomRange({ start: startPct, end: Math.max(startPct + 10, endPct) });
+  };
+
+  if (loading) {
+    return (
+      <div className="space-y-5">
+        <RouteHeading title="Offshore Metocean" subtitle="Historical ERA5 reanalysis and DDR waiting-on-weather" />
+        <EmptyErrorState
+          variant="loading"
+          title="Loading ERA5 reanalysis and DDR logistics logs"
+          description="Reading 274 hourly synchronized records for Volve F15 and F1C."
+        />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="space-y-5">
+        <RouteHeading title="Offshore Metocean" subtitle="Historical ERA5 reanalysis and DDR waiting-on-weather" />
+        <EmptyErrorState variant="error" title="Failed to load metocean evidence" description={error} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-5">
+      <RouteHeading
+        title="Offshore Metocean"
+        subtitle="Retrospective ECMWF ERA5 hourly reanalysis synchronized with DDR waiting-on-weather minutes (not a live forecast)"
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge tone="neutral" icon="info">
+              Historical ERA5 reanalysis
+            </StatusBadge>
+            <div role="group" aria-label="Select well metocean period" className="inline-flex rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] p-0.5">
+              {(['F15', 'F1C'] as const).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={activeCase === c}
+                  onClick={() => {
+                    setActiveCase(c);
+                    setSelectedEvent(null);
+                    setZoomRange({ start: 0, end: 100 });
+                  }}
+                  className={`min-h-[38px] rounded-[8px] px-3.5 py-1.5 text-sm font-semibold ${
+                    activeCase === c ? 'bg-[var(--brand)] text-white' : 'text-[var(--ink-secondary)]'
+                  }`}
+                >
+                  {c === 'F15' ? 'F15 (168 h)' : 'F1C (106 h)'}
+                </button>
+              ))}
+            </div>
+          </div>
+        }
+      />
+
+      {/* Controls bar */}
+      <section className="glass-surface flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-panel)] border px-4 py-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-[var(--ink-secondary)]">Timezone:</span>
+            {(['utc', 'local'] as const).map((tz) => (
+              <button
+                key={tz}
+                type="button"
+                aria-pressed={tzMode === tz}
+                onClick={() => setTzMode(tz)}
+                className={`min-h-[38px] rounded-[var(--radius-control)] border px-3 py-1 text-xs font-semibold ${
+                  tzMode === tz
+                    ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]'
+                    : 'border-[var(--control-line)] bg-[var(--surface)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                {tz.toUpperCase()}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label htmlFor="metocean-envelope" className="text-xs font-semibold text-[var(--ink-secondary)]">
+              Hypothetical envelope:
+            </label>
+            <select
+              id="metocean-envelope"
+              value={envelope}
+              onChange={(e) => setEnvelope(e.target.value as '12_3' | '15_4')}
+              className="min-h-[38px] rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--ink)]"
+            >
+              <option value="12_3">12 m/s wind &amp; 3 m Hs (hypothetical)</option>
+              <option value="15_4">15 m/s wind &amp; 4 m Hs (hypothetical)</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setZoomRange({ start: 0, end: 100 });
+            setSelectedEvent(null);
+          }}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--control-line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-subtle)]"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Reset zoom</span>
+        </button>
+      </section>
+
+      {/* Computed summary strip */}
+      <section className="panel-surface grid grid-cols-2 gap-4 p-4 sm:grid-cols-5">
+        <div>
+          <p className="text-xs font-semibold text-[var(--ink-muted)]">ERA5 hourly samples</p>
+          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--ink)]">
+            {stats.count} <span className="text-xs font-normal text-[var(--ink-muted)]">(274 total)</span>
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-[var(--ink-muted)]">Max 10 m wind</p>
+          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--physics)]">
+            {stats.maxWind.toFixed(2)} m/s
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-[var(--ink-muted)]">Max wave Hs</p>
+          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--hybrid)]">
+            {stats.maxHs.toFixed(2)} m
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-[var(--ink-muted)]">Logged WOW hours</p>
+          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--pure-ml)]">
+            {stats.totalWowH.toFixed(2)} h
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-[var(--ink-muted)]">Partial-logged hours</p>
+          <p className="tabular-nums mt-1 text-xl font-semibold text-[var(--ink)]">
+            {stats.partialHours}
+          </p>
+        </div>
+      </section>
+
+      {/* Synchronized 3-panel chart + event annotation strip */}
+      <ChartFrame
+        title={`Synchronized ERA5 wind, wave Hs, and DDR WOW (${activeCase}, ${tzMode.toUpperCase()})`}
+        caption="Linked brush and crosshair across logistics events, 10 m wind, significant wave height Hs, and waiting-on-weather minutes. Threshold lines are hypothetical."
+        sourceFootnote="Sources: evidence/phase3/metocean_integrated.csv (274 hourly ERA5 samples) and logistics_events.csv. Not an issued operational forecast or vessel DP clearance."
+        option={chartOption}
+        height={510}
+        onChartClick={(raw) => {
+          const p = raw as { data?: { eventObj?: LogisticsEventRow } };
+          if (p?.data?.eventObj) {
+            handleEventSelect(p.data.eventObj);
+          }
+        }}
+        legendContent={
+          <>
+            <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">
+              <span className="inline-block h-0.5 w-4 bg-[var(--physics)]" aria-hidden="true" />
+              ERA5 Wind 10 m (m/s)
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">
+              <span className="inline-block h-0.5 w-4 bg-[var(--hybrid)]" aria-hidden="true" />
+              ERA5 Wave Hs (m)
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">
+              <span className="inline-block h-3 w-3 bg-[var(--wow-bar,var(--pure-ml))]" aria-hidden="true" />
+              Logged WOW (min/h)
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs text-[var(--danger)]">
+              <span className="inline-block h-0.5 w-4 border-b-2 border-dashed border-[var(--danger)]" aria-hidden="true" />
+              Hypothetical threshold ({windLimit} m/s, {waveLimit} m)
+            </span>
+          </>
+        }
+        fallbackTable={
+          <table className="w-full border-collapse text-left text-xs">
+            <thead className="bg-[var(--surface-subtle)]">
+              <tr>
+                <th className="px-3 py-2 font-semibold">Timestamp ({tzMode.toUpperCase()})</th>
+                <th className="px-3 py-2 text-right font-semibold">Wind (m/s)</th>
+                <th className="px-3 py-2 text-right font-semibold">Hs (m)</th>
+                <th className="px-3 py-2 text-right font-semibold">WOW (min)</th>
+                <th className="px-3 py-2 text-right font-semibold">Logged (min)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {caseMet.map((r) => (
+                <tr key={r.time_utc} className="border-t border-[var(--line)]">
+                  <td className="tabular-nums px-3 py-1.5">{tzMode === 'utc' ? r.time_utc : r.time_local}</td>
+                  <td className="tabular-nums px-3 py-1.5 text-right">{Number(r.wind10_ms).toFixed(2)}</td>
+                  <td className="tabular-nums px-3 py-1.5 text-right">{Number(r.hs_m).toFixed(2)}</td>
+                  <td className="tabular-nums px-3 py-1.5 text-right">{Number(r.wow_minutes).toFixed(0)}</td>
+                  <td className="tabular-nums px-3 py-1.5 text-right">{Number(r.logged_minutes).toFixed(0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+      />
+
+      {selectedEvent && (
+        <div className="panel-surface border-l-4 border-l-[var(--brand)] px-4 py-3 text-xs">
+          <p className="font-semibold text-[var(--ink)]">Selected event: {selectedEvent.event}</p>
+          <p className="mt-0.5 text-[var(--ink-secondary)]">
+            {tzMode === 'utc' ? `${selectedEvent.start_utc} to ${selectedEvent.end_utc}` : `${selectedEvent.start_local} to ${selectedEvent.end_local}`}{' '}
+            · Stream: {selectedEvent.stream ?? 'Unspecified'} · Locator: {selectedEvent.locator_report_index_field}
+          </p>
+        </div>
+      )}
+
+      {/* Historical Logistics Events Table */}
+      <section className="panel-surface p-5">
+        <h2 className="text-lg font-semibold text-[var(--ink)]">
+          Historical DDR vessel &amp; waste logistics events ({activeCase})
+        </h2>
+        <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+          Click an event row to inspect and zoom the synchronized timeline. Note: F15 slurry transfer is distinct from skip delivery; F1C 50 t (40 t + 10 t) is transferred mass, not tank volume or capacity.
+        </p>
+        <div className="mt-3 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--line)]">
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+            <thead className="bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+              <tr>
+                <th className="px-3 py-2.5 font-semibold">Start ({tzMode.toUpperCase()})</th>
+                <th className="px-3 py-2.5 font-semibold">End ({tzMode.toUpperCase()})</th>
+                <th className="px-3 py-2.5 font-semibold">Stream</th>
+                <th className="px-3 py-2.5 font-semibold">Logged event</th>
+                <th className="px-3 py-2.5 text-right font-semibold">Mass (t)</th>
+                <th className="px-3 py-2.5 font-semibold">DDR locator</th>
+              </tr>
+            </thead>
+            <tbody>
+              {caseEvents.map((ev, idx) => (
+                <tr
+                  key={`${ev.case_id}-${idx}`}
+                  onClick={() => handleEventSelect(ev)}
+                  className={`border-t border-[var(--line)] cursor-pointer ${
+                    selectedEvent === ev ? 'bg-[var(--brand-soft)]/50' : 'hover:bg-[var(--surface-subtle)]'
+                  }`}
+                >
+                  <td className="tabular-nums px-3 py-2.5">
+                    {tzMode === 'utc' ? ev.start_utc : ev.start_local}
+                  </td>
+                  <td className="tabular-nums px-3 py-2.5">
+                    {tzMode === 'utc' ? ev.end_utc : ev.end_local}
+                  </td>
+                  <td className="px-3 py-2.5 font-medium">{ev.stream ?? 'Not specified'}</td>
+                  <td className="px-3 py-2.5 font-medium text-[var(--ink)]">{ev.event}</td>
+                  <td className="tabular-nums px-3 py-2.5 text-right">
+                    {ev.incremental_transfer_t !== null ? `${ev.incremental_transfer_t} t` : 'Unknown'}
+                  </td>
+                  <td className="font-mono-id px-3 py-2.5 text-[var(--ink-secondary)]">
+                    {ev.locator_report_index_field}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <WellMap wells={wells} activeCase={activeCase} />
+    </div>
+  );
+};

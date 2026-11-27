@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  --canvas: #F1F5F9;
+  --canvas-cool: #E7EFF4;
+  --surface: #FFFFFF;
+  --surface-subtle: #F7FAFC;
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --line: #D6E0E9;
+  --control-line: #71869A;
+  --ink: #13263A;
+  --ink-secondary: #40566C;
+  --ink-muted: #52677B;
+  --brand: #086E80;
+  --brand-hover: #065B6B;
+  --brand-soft: #E3F1F3;
+  --physics: #08788A;
+  --pure-ml: #6250AE;
+  --hybrid: #94600B;
+  --discharge: #94600B;
+  --danger: #A12A35;
+  --danger-soft: #FCEAEC;
+  --warning: #855108;
+  --warning-soft: #FFF3DA;
+  --success: #176849;
+  --success-soft: #E7F4ED;
+  --focus: #185ED0;
+  --radius-panel: 16px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
+  --shadow-panel: 0 2px 8px rgba(19, 38, 58, 0.045), 0 12px 32px rgba(19, 38, 58, 0.04);
+  --shadow-overlay: 0 8px 28px rgba(19, 38, 58, 0.12), 0 2px 8px rgba(19, 38, 58, 0.06);
+}
