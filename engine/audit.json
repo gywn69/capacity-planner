@@ -1,0 +1,25 @@
+{
+  "model_sha256": "99e71306bff4011c12d4ad54f7d38a0c0f8837cbb0ca2b41dcfef3c4a24142e3",
+  "policy_sha256": "ea3ae9cb9e57e30fc997305b2e12a498d194cce623380c08e905cfd773ba280e",
+  "fresh_seeds": [
+    20261127,
+    20261128,
+    20261129
+  ],
+  "fresh_scenarios": 12000,
+  "validation_scenarios": 4000,
+  "policy_records": 96000,
+  "all_actual_decisions": "HOLD",
+  "runtime_checks": [
+    "volume balance",
+    "six policies per scenario",
+    "nonnegative oracle regret",
+    "valid and out-of-support inference",
+    "invalid input rejection"
+  ],
+  "not_tested": [
+    "external field validation",
+    "fallback dataset regeneration branch",
+    "deployment"
+  ]
+}

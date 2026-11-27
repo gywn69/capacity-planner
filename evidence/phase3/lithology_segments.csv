@@ -1,0 +1,18 @@
+source_id,md_start,md_end,progress_m,nominal_m3,lithology,status,lith_sources
+15_9_F_1_C_2014_02_22_7.json#activity[0],1364,1380,16,2.482866647577739,,uncovered,
+15_9_F_1_C_2014_02_22_7.json#activity[0],1380,1482,102,15.828274878308088,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_22_7.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_22_7.json#activity[6],1482,1500,18,2.7932249785249565,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_22_7.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_22_7.json#activity[6],1500,1502,2,0.3103583309472174,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_23_8.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_23_8.json#activity[0],1502,1522,20,3.1035833094721736,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_23_8.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_23_8.json#activity[3],1522,1531,9,1.3966124892624783,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_23_8.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_23_8.json#activity[5],1531,1540,9,1.3966124892624783,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_23_8.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_23_8.json#activity[14],1540,1560,20,3.1035833094721736,Shale with some limestone stringers,reported,15_9_F_1_C_2014_02_23_8.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_23_8.json#activity[14],1560,1660,100,15.51791654736087,Claystone with thin limestone stringers | Shale with some limestone stringers,overlap_conflict,15_9_F_1_C_2014_02_23_8.json#lithShowInfo[0];15_9_F_1_C_2014_02_25_10.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_24_9.json#activity[0],1660,1684,24,3.7242999713666087,Claystone with thin limestone stringers,reported,15_9_F_1_C_2014_02_25_10.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_26_11.json#activity[3],1684,1692,8,1.2414333237888695,Claystone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_26_11.json#activity[5],1692,1723,31,4.8105541296818695,Claystone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_26_11.json#activity[7],1723,1764,41,6.362345784417956,Claystone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[0]
+15_9_F_1_C_2014_02_26_11.json#activity[7],1764,1776,12,1.8621499856833041,Claysone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[1]
+15_9_F_1_C_2014_02_26_11.json#activity[8],1776,1864,88,13.655766561677565,Claysone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[1]
+15_9_F_1_C_2014_02_26_11.json#activity[15],1864,1924,60,9.310749928416522,Claysone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[1]
+15_9_F_1_C_2014_02_26_11.json#activity[17],1924,2080,156,24.207949813882955,Claysone with limestone stringers,reported,15_9_F_1_C_2014_02_26_11.json#lithShowInfo[1]

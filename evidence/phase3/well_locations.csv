@@ -1,0 +1,3 @@
+case,wellbore,npdid,ed50_utm31_e_m,ed50_utm31_n_m,wgs84_lon_approx,wgs84_lat_approx,total_md_m,tvd_m,water_depth_m,source
+F15,15/9-F-15,6184,435053.56,6478560.47,1.8859472964,58.4409712579,4105,3185,91,https://factpages.sodir.no/en/wellbore/pageview/development/all/6184
+F1C,15/9-F-1 C,7405,435046.53,6478566.77,1.8858251155,58.4410267838,4094,3181,91,https://factpages.sodir.no/en/wellbore/pageview/development/all/7405

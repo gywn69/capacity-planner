@@ -1,0 +1,18 @@
+case_id,report_index,docName,distDrill,md,sum24Hr,explicit_drilled_m,difference_m
+F15,0,15_9_F_15_2008_09_24,,1381,,,
+F15,1,15_9_F_15_2008_09_25,,1381,"Performed slip and cut. Had problems with deadline anchor. RIH with 12 1/4"" BHA while circulation. Packed off in rathole at 1374 m MD. Circulated rathole clean. RIH with 12 1/4"" BHA to TD at 1381 m MD. Drilled 12 1/4"" hole from 1381 m to 1416 m MD. Observed pack off tendencies. Circulated hole clean with 1,5 times bottoms up. POOH with 12 1/4"" BHA to shoe at 1368 m MD for condtioning mud.",,
+F15,2,15_9_F_15_2008_09_26,251.0,1632,"Circulated and conditioned mud inside 20"" csg to get mud inside specification. Washed down from 1368 m to 1416 m MD. Drilled 12 1/4"" section from 1416 m to 1723 m.",251.0,0.0
+F15,3,15_9_F_15_2008_09_27,248.0,1880,"Drilled 12 1/4"" section from 1723 m to 1799 m. Circulated and reamed off btm while waiting for transfer of cuttings slurry to boat. Drilled 12 1/4"" section from 1799 m to 1998 m.",248.0,0.0
+F15,4,15_9_F_15_2008_09_28,347.0,2227,"Drilled 12 1/4"" section from 1998 m to 2136 m. Halted drilling due priority given to frack job in F-5. Drilled 12 1/4"" section from 2136 m to 2320 m with limited ROP.",345.0,-2.0
+F15,5,15_9_F_15_2008_09_29,309.0,2536,"Drilled 12 1/4"" section from 2320 m to 2536 m. Circulated hole clean. POOH with 12 1/4"" BHA on 5 1/2"" DP from 2536 m to 2400 m. Dropped gyro. Flow checked well. Pumped slug. POOH with 12 1/4"" BHA on 5 1/2"" DP from 2400 m to 1313 m (inside 20"" csg shoe).",309.0,0.0
+F15,6,15_9_F_15_2008_09_30,,2536,,,
+F1C,7,15_9_F_1_C_2014_02_22,138.0,1502,"Drilled 17 1/2"" hole from 1364 m to 1482 m. Circulated bottoms up. Perform check trip to 10 m inside 20"" shoe. Drilled 17 1/2"" hole to 1502 m.",138.0,0.0
+F1C,8,15_9_F_1_C_2014_02_23,158.0,1660,"Drilled 17 1/2"" hole from 1502 m to 1540 m. WOW circulated well clean. POOH with 17 1/2"" BHA to inside 20"" shoe. Performed general service on drilling equipment while WOW. RIH with 17 1/2"" BHA to 1540 m. Drilled 17 1/2"" hole to 1660 m.",158.0,0.0
+F1C,9,15_9_F_1_C_2014_02_24,24.0,1684,"Drilled 17 1/2"" hole from 1660 m to 1684 m. Waited one weather, not able to discharge cuttings to vessel due to bad weather.
+Circulated well clean. POOH with 17 1/2"" BHA on 5 1/2"" DP to inside 20"" shoe. Performed general rig service and PM on drilling equipment.",24.0,0.0
+F1C,10,15_9_F_1_C_2014_02_25,0.0,1684,"Waited one weather, not able to discharge cuttings to vessel due to bad weather.
+Performed general rig service and PM on drilling equipment. Transferred 50 ton cottings to Blue Guardian. Established circulation, down link battery on. RIH with 17 1/2"" BHA to 1585 m.",,
+F1C,11,15_9_F_1_C_2014_02_26,396.0,2080,"Waited one weather, not able to discharge cuttings to vessel due to bad weather. RIH with 17 1/2"" BHA  to 1684 m. Drilled 17 1/2"" hole from 1684 m to 1864 m.
+Waited one weather, not able to discharge cuttings to vessel due to bad weather. Circulated well clean. Pumped out of hole to 1713 m.
+POOH with 17 1/2"" BHA to 1319 m, inside 20"" shoe. RIH with 17 1/2"" BHA to 1864 m.
+Drilled 17 1/2"" hole from 1864 m to 2080 m.",396.0,0.0

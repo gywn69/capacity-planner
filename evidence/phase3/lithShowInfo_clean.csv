@@ -1,0 +1,6 @@
+case_id,docName,report_index,field_index,raw_file,report_start,report_end,dTim,lithology,mdBottom,mdTop,show,tvdBottom,tvdTop
+F1C,15_9_F_1_C_2014_02_22,7,0,15_9_F_1_C_2014_02_22_7.json,2014-02-21T00:00:00+01:00,2014-02-22T00:00:00+01:00,2014-02-22T00:00:00+01:00,Shale with some limestone stringers,1500,1380,,,
+F1C,15_9_F_1_C_2014_02_23,8,0,15_9_F_1_C_2014_02_23_8.json,2014-02-22T00:00:00+01:00,2014-02-23T00:00:00+01:00,2014-02-23T00:00:00+01:00,Shale with some limestone stringers,1660,1500,,,
+F1C,15_9_F_1_C_2014_02_25,10,0,15_9_F_1_C_2014_02_25_10.json,2014-02-24T00:00:00+01:00,2014-02-25T00:00:00+01:00,2014-02-25T00:00:00+01:00,Claystone with thin limestone stringers,1684,1560,,1658.0,1542.0
+F1C,15_9_F_1_C_2014_02_26,11,0,15_9_F_1_C_2014_02_26_11.json,2014-02-25T00:00:00+01:00,2014-02-26T00:00:00+01:00,2014-02-26T00:00:00+01:00,Claystone with limestone stringers,1764,1684,,1733.0,1658.0
+F1C,15_9_F_1_C_2014_02_26,11,1,15_9_F_1_C_2014_02_26_11.json,2014-02-25T00:00:00+01:00,2014-02-26T00:00:00+01:00,2014-02-26T00:00:00+01:00,Claysone with limestone stringers,2080,1764,,1937.0,1733.0

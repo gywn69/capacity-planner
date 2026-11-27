@@ -1,0 +1,13 @@
+split,target,half_width_h,coverage
+validation,full,2.949766230429101,0.900125
+validation,release,14.0,0.903875
+validation,blocked,7.257468145925243,0.9000625
+fresh,full,2.949766230429101,0.930125
+fresh,release,14.0,0.867375
+fresh,blocked,7.257468145925243,0.9131875
+stress_new,full,2.949766230429101,0.802625
+stress_new,release,14.0,0.891125
+stress_new,blocked,7.257468145925243,0.88725
+structural,full,2.949766230429101,0.80475
+structural,release,14.0,0.895
+structural,blocked,7.257468145925243,0.889

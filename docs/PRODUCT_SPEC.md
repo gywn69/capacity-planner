@@ -1,0 +1,24 @@
+# Product specification — Phase 7
+## Users and job
+Primary: offshore drilling/logistics planner comparing the risk of inventory exhaustion before capacity is released. Secondary: drilling engineer/geologist, marine coordinator, HSSE reviewer, economic analyst, competition judge. Research demonstrator only; no real-world authorization. Core task: assess a scenario, understand uncertainty, compare alternatives, and hand off evidence for human review. Input stream is volume-based synthetic cutting inventory, including F1C inspired cases; observed 50 tonnes remains historical evidence, not volume calibration.
+
+## Scope and navigation (six routes; eight functions consolidated)
+| Route | Primary task | Data / action | Required output |
+|---|---|---|---|
+| / | Operations / scenario | Select in-support or out-of-support synthetic preset; edit inputs; Run forecast | fill vs capacity, time-to-full without transfer, first discharge, blocked-equivalent, risk4 alert, support label, last run, quick compare link |
+| /geology | Geology | case F15/F1C, historical interval table, lithology/formation track, diameter/ROP/progress, geometric rate calculator | measured depth axis increases downward; conflict hatching for 1560–1660m F1C; separate nominal rock and estimated inflow; explicit user can apply estimated rate to scenario |
+| /metocean | Offshore metocean | synchronized historical wind, Hs and WOW, time range and UTC/local selector, well coordinates | two near-coincident markers (cluster or distinguish by case selector); no invented AIS/route; chart brush/tooltip; hypothetical envelope comparison separately labelled; historical ERA5 not live forecast |
+| /forecast | AI Forecast Lab | inspect same last-run result across physics, pure ML, hybrid; residual bands; support reasons, classifier score | time values, 24h cap, risk4 t0 vs rolling distinction, clear disagreement; show raw research-only AI for OOD, no fake SHAP per inference |
+| /decisions | Decision workspace + impact + HSSE | compare four options and cost/CO2 proxies; editable sensitivity; three-state hypothetical checklist | guarded option and alternatives, delta option-minus-baseline, Pareto only if computed, real HSSE unknown/HOLD; export JSON/CSV evidence snapshot |
+| /evidence | Evidence center | case timeline, benchmarks by phase, filter split and model, source locator, limitations | actual counts from tables, MAE/FPR/recall and paired cost tradeoffs; Phase6 fallback 0/12k switches, citations; raw files downloadable via whitelist |
+
+Operations first; no landing page or authentication. Global context: case/preset, mode SANDBOX, 24h horizon, engine version/hash, last run. Case history selection does not silently alter scenario. Explicit load preset/apply button, input changes mark prior forecast stale. Shared state persists navigation; reset restores exact fixture. Viewport desktop use left rail and main work area; mobile use accessible menu and stack critical metrics. No dead filters.
+
+## Inputs
+20 numeric engine keys in ENGINE_CONTRACT; visible groups: geology and rate; inventory; vessel; metocean. Basic panel cap/fill/rate/eta/wind/wave and envelope, advanced rest. Distinguish nominal cap from effective actual unknown; age is reference age. Calculated geometric rate = pi*(diam*0.0254)^2/4*rop*load*wash*bulk*route, optional explicit Apply. Existing rate is measured/synthetic observed inflow input and not overwritten automatically. Reset and import validate exact keys. No fake sensor. Envelopes only paired (12,3) or (15,4), both hypothetical. Error if fill>=cap, no forecast; still HOLD. No partial numeric inputs treated as zero.
+
+## Decision and impact
+The four options: baseline, advance_2h, reserve_2m3, combined. Show fixed frozen cost model values and delta from baseline using corresponding same model; optional cost sensitivity separately and user-controlled; costs in million IDR; CO2 kg; response cost/fuel; blocked-equivalent hours not actual downtime. Negative delta means reduction. Show conflict where one option costs less but emits more. Pareto computed on displayed proxy cost and CO2 only; never represent as safety-qualified. User may set simulated criteria to fulfilled/not fulfilled/unknown; display eligibility for hypothetical analysis only; baseline actual HOLD too. No operational control endpoints.
+
+## MVP order
+P0 engine smoke, API and operations -> scenario state and real results -> decision workspace -> evidence & HSSE. P1 geological and metocean views, forecast lab, exports, responsive and accessibility. P2 only if all P0/P1 pass: optional local replay scrubber, scenario comparison, offline map context (licensed data), refined chart export. Never add fake routes/telemetry for aesthetics. No external AI API, chatbot, hardware claims, real-time feed, predictive maintenance or optimization route not in engine.

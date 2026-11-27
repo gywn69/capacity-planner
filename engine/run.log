@@ -1,0 +1,4 @@
+LOCKED {'enabled': True, 'margin': 0.0, 'allow': 2.0, 'rescue_threshold': 0.43, 'balanced_threshold': 0.407, 'residual90': {'full': 2.949766230429101, 'release': 14.0, 'blocked': 7.257468145925243}}
+finished fresh
+finished stress_new
+finished structural

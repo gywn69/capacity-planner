@@ -1,0 +1,159 @@
+{
+  "mode": "SYNTHETIC_SANDBOX",
+  "actual_decision": "HOLD",
+  "actual_hsse": "unknown",
+  "outside_training_marginal_range": [],
+  "ai_advisory_status": "eligible_for_sandbox_advisory",
+  "risk4": {
+    "physics_alert": true,
+    "ai_score_uncalibrated_research": 0.9994591904161522,
+    "guarded_alert": true,
+    "ai_rescue_used": false
+  },
+  "conditional_cost_min": {
+    "physics": "reserve_2m3",
+    "pure_ml": "baseline",
+    "hybrid": "reserve_2m3"
+  },
+  "guarded_sandbox_option": "reserve_2m3",
+  "ai_policy_switch": false,
+  "options": [
+    {
+      "option": "baseline",
+      "actual_hsse": "unknown",
+      "actual_decision": "HOLD",
+      "response_cost_proxy_million": 0,
+      "response_fuel_proxy_L": 0,
+      "physics_full_h": 0.9512183692830207,
+      "full_validation_error_band_h": [
+        0,
+        3.900984599712122
+      ],
+      "physics_release_h": 8.5,
+      "release_validation_error_band_h": [
+        0,
+        22.5
+      ],
+      "physics_blocked_h": 20.392205573723047,
+      "blocked_validation_error_band_h": [
+        13.134737427797804,
+        24
+      ],
+      "physics_cost_proxy_million": 81.56882229489219,
+      "physics_co2_proxy_kg": 3303.5373029431335,
+      "pure_ml_full_h": 1.0103478993531922,
+      "pure_ml_release_h": 8.764868348001555,
+      "pure_ml_blocked_h": 20.135934536683312,
+      "pure_ml_cost_proxy_million": 80.54373814673325,
+      "pure_ml_co2_proxy_kg": 3262.021394942697,
+      "hybrid_full_h": 0.951931631260223,
+      "hybrid_release_h": 8.42121552971953,
+      "hybrid_blocked_h": 20.090709742404403,
+      "hybrid_cost_proxy_million": 80.36283896961761,
+      "hybrid_co2_proxy_kg": 3254.6949782695137
+    },
+    {
+      "option": "advance_2h",
+      "actual_hsse": "unknown",
+      "actual_decision": "HOLD",
+      "response_cost_proxy_million": 0.5,
+      "response_fuel_proxy_L": 15,
+      "physics_full_h": 0.9512183692830207,
+      "full_validation_error_band_h": [
+        0,
+        3.900984599712122
+      ],
+      "physics_release_h": 6.5,
+      "release_validation_error_band_h": [
+        0,
+        20.5
+      ],
+      "physics_blocked_h": 20.392205573723047,
+      "blocked_validation_error_band_h": [
+        13.134737427797804,
+        24
+      ],
+      "physics_cost_proxy_million": 82.06882229489219,
+      "physics_co2_proxy_kg": 3344.0373029431335,
+      "pure_ml_full_h": 1.0103478993531922,
+      "pure_ml_release_h": 6.665085535324205,
+      "pure_ml_blocked_h": 20.074635948478086,
+      "pure_ml_cost_proxy_million": 80.79854379391234,
+      "pure_ml_co2_proxy_kg": 3292.59102365345,
+      "hybrid_full_h": 0.951931631260223,
+      "hybrid_release_h": 6.408420825580864,
+      "hybrid_blocked_h": 20.08349808429226,
+      "hybrid_cost_proxy_million": 80.83399233716904,
+      "hybrid_co2_proxy_kg": 3294.026689655346
+    },
+    {
+      "option": "reserve_2m3",
+      "actual_hsse": "unknown",
+      "actual_decision": "HOLD",
+      "response_cost_proxy_million": 1.2,
+      "response_fuel_proxy_L": 20,
+      "physics_full_h": 1.3698275072003925,
+      "full_validation_error_band_h": [
+        0,
+        4.319593737629494
+      ],
+      "physics_release_h": 8.5,
+      "release_validation_error_band_h": [
+        0,
+        22.5
+      ],
+      "physics_blocked_h": 19.973596435805675,
+      "blocked_validation_error_band_h": [
+        12.716128289880432,
+        24
+      ],
+      "physics_cost_proxy_million": 81.0943857432227,
+      "physics_co2_proxy_kg": 3289.7226226005196,
+      "pure_ml_full_h": 1.521471741539953,
+      "pure_ml_release_h": 8.764868348001555,
+      "pure_ml_blocked_h": 19.920712927014627,
+      "pure_ml_cost_proxy_million": 80.88285170805851,
+      "pure_ml_co2_proxy_kg": 3281.1554941763698,
+      "hybrid_full_h": 1.3900144026787447,
+      "hybrid_release_h": 8.42121552971953,
+      "hybrid_blocked_h": 19.70267620325083,
+      "hybrid_cost_proxy_million": 80.01070481300333,
+      "hybrid_co2_proxy_kg": 3245.833544926635
+    },
+    {
+      "option": "combined",
+      "actual_hsse": "unknown",
+      "actual_decision": "HOLD",
+      "response_cost_proxy_million": 1.7,
+      "response_fuel_proxy_L": 35,
+      "physics_full_h": 1.3698275072003925,
+      "full_validation_error_band_h": [
+        0,
+        4.319593737629494
+      ],
+      "physics_release_h": 6.5,
+      "release_validation_error_band_h": [
+        0,
+        20.5
+      ],
+      "physics_blocked_h": 19.973596435805675,
+      "blocked_validation_error_band_h": [
+        12.716128289880432,
+        24
+      ],
+      "physics_cost_proxy_million": 81.5943857432227,
+      "physics_co2_proxy_kg": 3330.2226226005196,
+      "pure_ml_full_h": 1.521471741539953,
+      "pure_ml_release_h": 6.665085535324205,
+      "pure_ml_blocked_h": 19.87003892800031,
+      "pure_ml_cost_proxy_million": 81.18015571200124,
+      "pure_ml_co2_proxy_kg": 3313.44630633605,
+      "hybrid_full_h": 1.3900144026787447,
+      "hybrid_release_h": 6.408420825580864,
+      "hybrid_blocked_h": 19.695464545138687,
+      "hybrid_cost_proxy_million": 80.48185818055475,
+      "hybrid_co2_proxy_kg": 3285.1652563124676
+    }
+  ],
+  "limitations": "No actual authorization. 24 h capped targets; time-to-full is without transfer; blocked potential inflow time equivalent is not rig downtime. Bands are validation residual ranges, not guaranteed intervals. Costs and CO2 proxies only."
+}

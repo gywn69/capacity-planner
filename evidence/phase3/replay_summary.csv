@@ -1,0 +1,13 @@
+episode,method,scenarios,alarm_before_stop,median_lead_min
+F15-E1,conservative_schedule,81,81,390.0
+F15-E1,point_schedule,81,81,390.0
+F15-E1,threshold80,81,81,120.0
+F1C-E1,conservative_schedule,81,81,300.0
+F1C-E1,point_schedule,81,81,300.0
+F1C-E1,threshold80,81,81,120.0
+F1C-E2,conservative_schedule,81,81,90.0
+F1C-E2,point_schedule,81,81,75.0
+F1C-E2,threshold80,81,81,120.0
+F1C-E3,conservative_schedule,81,81,345.0
+F1C-E3,point_schedule,81,81,270.0
+F1C-E3,threshold80,81,81,195.0

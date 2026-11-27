@@ -1,0 +1,4 @@
+metric,weather_better,weather_worse,tied,mean_weather_minus_schedule
+delta_stop_h,603,133,11360,-0.06876703559931219
+delta_cost_proxy_idr,2287,953,8856,-233103.85668296303
+delta_co2_proxy_kg,2293,947,8856,-12.466152624231432

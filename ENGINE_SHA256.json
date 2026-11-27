@@ -1,0 +1,12 @@
+{
+  "engine/models.joblib": "99e71306bff4011c12d4ad54f7d38a0c0f8837cbb0ca2b41dcfef3c4a24142e3",
+  "engine/locked_policy.json": "ea3ae9cb9e57e30fc997305b2e12a498d194cce623380c08e905cfd773ba280e",
+  "engine/inference6.py": "1ad098336fb914a2755a0b7c6b2121369448a09fb12d07e757c80f049235c37e",
+  "engine/hardening.py": "fdd9f34669ac6a04aef8f2eeb82076b7da4b495acca8d235d8bc9f10782b6742",
+  "engine/phase5.py": "324f764c768aa9e8cb570b82aed426cdf12a252a63426b484beb1e3aa73df53c",
+  "engine/requirements.txt": "35d8d5d7ee6f53a28a93168ff66244e1c6f9dbb146337f2db7843444da6eab14",
+  "engine/example_input.json": "7f91fc9870540489bfe05de078a430faa8cbd5320170b89be58825090fad62a3",
+  "engine/example_output.json": "4ec0a45ef9a1c5b6c62c4b99358bbb5701be6b7dde78aebc42b6e849970a2f6e",
+  "engine/example_in_support.json": "6c038fc1ee959778fffb2efd7410ab5194fb1a3e2f34a5d7b9f95f8c4b8e9aa0",
+  "engine/example_in_support_output.json": "a3354004c17f32c2f25bf5dabd019e84c84866cbbf7ed2b02075c641c6d27e96"
+}

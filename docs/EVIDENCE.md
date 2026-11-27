@@ -1,0 +1,17 @@
+# Evidence and claim registry
+Source priority: original supplied log archive -> cleaned CSV with locator -> derived calculation -> ERA5 reanalysis -> synthetic experiment -> assumptions. Never treat one class as another. Use source names and units beside results. Blank means unknown. Source files bundled under `evidence/`, `engine/`, `archive/`. Read `engine/CLAIMS.md` for citations and prior art.
+
+| View | Source | Class / limitation |
+|---|---|---|
+| Case timelines | evidence/phase3/episodes.csv, activity_clean.csv, logistics_events.csv; evidence/raw/Volve_extracted_reports.zip | historical log copy; 6.5h F15, 14/48.25/6h F1C no-drill intervals, not fully avoidable downtime; slurry distinct from skip |
+| Geology | drilling_intervals.csv, formation_tops.csv, lithology_segments.csv, lithShowInfo_clean.csv, fluid_clean.csv | nominal geometry derived; F1C overlap; F15 marker correlation not direct lithology; 27 intervals, 198.78 m3 nominal; verify sums from CSV |
+| Weather | metocean_integrated.csv, era5_corrected.csv, well_locations.csv | 274 hourly ERA5 reanalysis records, 168/106; corrected wind direction; WOW from logs; no local instrument measurement, issued weather forecast or actual safe envelope |
+| Historical replay | phase3/replay_summary.csv, rop_hindcast.csv | conditioned simulations and retrospective ROP, no independent validation |
+| Phase4 | evidence/phase4/*summary.csv, economic_sensitivity.csv | 12,096 simulated scenarios, matched alternatives; use exact CSV numbers and split labels |
+| Phase5 | evidence/phase5/*.csv, run_metadata.json | 132k synthetic option rows (33k scenarios); 7 trained LightGBM components; pure ML/hybrid vs physics; SHAP aggregate only |
+| Phase6 | engine/regression_validation.csv, alarm_validation.csv, decision_validation.csv, support_audit.csv, interval_coverage.csv, gate_validation.csv, policy_handoff.csv.gz | 12k new simulated scenarios + 4k validation; all 12k outside range; guarded equals physics; no field validation; actual HOLD |
+| Inference | engine/inference6.py, fixtures and locked_policy.json | generated sandbox forecast, not historical/live telemetry |
+
+Required balanced claim: Physics-based MAE lower than pure ML/hybrid on all three fresh targets in Phase6. Balanced AI classifier improves recall modestly in ungated research; not evidence of deployment improvement. Fresh pure ML reduces mean proxy cost but worsens many paired decisions. Report both. OOD all F1C tested; training support screen is a heuristic. Error bands not safety guarantees. 50t transferred (40t part of 50t); no conversion to m3 or capacity without density. F15 six skips delivered, number does not specify volume/compatibility.
+
+External source links already supplied in research: https://www.equinor.com/energy/volve-data-sharing ; https://huggingface.co/datasets/bengsoon/volve_daily_drilling_report ; https://factpages.sodir.no/en/wellbore/pageview/development/all/6184 ; https://factpages.sodir.no/en/wellbore/pageview/development/all/7405 ; https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY ; https://patents.google.com/patent/WO2022245411A1/en . Read prior art ledger for other sources. Do not claim global novelty, field deployment, actual savings or official competition score. Rubric from team brief 30/25/20/15/10, official guidebook not included. Cite exact filenames and raw report locator; do not claim independently verified external sources beyond research records.
